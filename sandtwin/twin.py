@@ -20,6 +20,8 @@ from pathlib import Path
 from typing import Any
 
 from bs4 import BeautifulSoup, NavigableString, Tag
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from jinja2 import Environment
 
 from .infer import TwinSpec, css_path, norm_route, select_path, sig, text_nodes
@@ -196,9 +198,6 @@ def route_regex(route: str) -> re.Pattern[str]:
 
 def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, prefix: str = "", secret: str | None = None):
     """FastAPI app serving one twin. ``prefix`` is the mount path when several twins share a host."""
-    from fastapi import FastAPI, Request
-    from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
-
     twin_dir = Path(twin_dir)
     spec = TwinSpec.from_json((twin_dir / "twinspec.json").read_text())
     store = TwinStore(Path(data_dir or (twin_dir / "data")), spec.fields)

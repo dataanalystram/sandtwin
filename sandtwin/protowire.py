@@ -98,20 +98,29 @@ def _printable(s: str) -> bool:
     return all(ch.isprintable() or ch in "\n\r\t" for ch in s)
 
 
+def _looks_like_message(fields: list[Field]) -> bool:
+    """Printable text that ALSO parses completely as protobuf: call it a message only if it has the shape of one
+    (small field numbers, and a nested string or message), e.g. '" a much longer…' = field 4 holding a string."""
+    return bool(fields) and all(f.num < 1000 for f in fields) and any(f.wt == LEN and f.value for f in fields)
+
+
 def _classify(v: bytes, depth: int) -> tuple[str, str | bytes | list[Field]]:
     if not v:
         return "str", ""
+    as_msg: list[Field] | None = None
+    if depth < 32:
+        try:
+            as_msg = decode(v, depth + 1).fields
+        except ValueError:
+            as_msg = None
     try:
         s = v.decode("utf-8")
-        if _printable(s):
+        if _printable(s) and not (as_msg is not None and _looks_like_message(as_msg)):
             return "str", s
     except UnicodeDecodeError:
         pass
-    if depth < 32:
-        try:
-            return "msg", decode(v, depth + 1).fields
-        except ValueError:
-            pass
+    if as_msg is not None:
+        return "msg", as_msg
     return "bytes", v
 
 

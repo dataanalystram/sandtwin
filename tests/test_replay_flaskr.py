@@ -1,4 +1,4 @@
-"""End-to-end: replay the recorded Flaskr workflow on its twin (Playwright in a child process)."""
+"""End-to-end: replay Flaskr workflows on the twin (Playwright in a child process). Run: pytest -m e2e"""
 
 import json
 import subprocess  # nosec B404
@@ -8,15 +8,28 @@ import pytest
 
 from sandtwin.recorder import chromium_path
 
-pytestmark = pytest.mark.skipif(chromium_path() is None, reason="needs chromium")
+pytestmark = [pytest.mark.e2e, pytest.mark.skipif(chromium_path() is None, reason="needs chromium")]
 
 
-def test_flaskr_twin_replays_all_20_steps(tmp_path):
-    out = tmp_path / "rp"
-    p = subprocess.run([sys.executable, "-m", "sandtwin.replay", "--rec", "examples/flaskr/recording",  # nosec B603
-                        "--workflow", "demo_apps/flaskr_workflow.json", "--out", str(out)],
+def _replay(out, *extra):
+    p = subprocess.run([sys.executable, "-m", "sandtwin.replay", *extra, "--out", str(out)],  # nosec B603
                        capture_output=True, text=True, timeout=80)
     assert p.returncode == 0, p.stderr[-2000:]
-    s = json.loads((out / "fidelity.json").read_text())["summary"]
-    assert s["steps"] == 20 and s["replayed"] == 20
-    assert s["all_pass"] == 20, s
+    return json.loads((out / "fidelity.json").read_text())
+
+
+def test_in_sample_flaskr_replay_all_20_steps(tmp_path):
+    rep = _replay(tmp_path / "rp", "--rec", "examples/flaskr/recording", "--workflow", "demo_apps/flaskr_workflow.json")
+    s = rep["summary"]
+    assert s["steps"] == 20 and s["all_pass"] == 20 and s["held_out"] is False, s
+
+
+def test_held_out_flaskr_replay_24_of_25_and_the_miss_is_the_unseen_anon_home(tmp_path):
+    """Twin built from workflow A, scored on workflow B recorded on real Flaskr (different user, 3 posts)."""
+    rep = _replay(tmp_path / "rp", "--rec", "examples/flaskr/heldout/recording", "--build-rec", "examples/flaskr/recording",
+                  "--workflow", "demo_apps/flaskr_workflow_heldout.json")
+    s = rep["summary"]
+    assert s["held_out"] is True and s["steps"] == 25 and s["all_pass"] >= 24, s
+    misses = [st for st in rep["steps"] if not st["passed"]]
+    # known gap: the anonymous home page was never recorded, so after logout the twin sends you to /auth/login
+    assert all(m["index"] == 24 and m["twin_route"] == "/auth/login" for m in misses), misses

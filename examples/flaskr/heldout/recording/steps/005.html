@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><title>Log In - Flaskr</title>
+
+<style data-sandtwin="inlined">html { font-family: sans-serif; background: rgb(238, 238, 238); padding: 1rem; }
+body { max-width: 960px; margin: 0px auto; background: white; }
+h1, h2, h3, h4, h5, h6 { font-family: serif; color: rgb(55, 123, 168); margin: 1rem 0px; }
+a { color: rgb(55, 123, 168); }
+hr { border-width: 1px medium medium; border-style: solid none none; border-color: lightgray currentcolor currentcolor; border-image: none; }
+nav { background: lightgray; display: flex; align-items: center; padding: 0px 0.5rem; }
+nav h1 { flex: 1 1 auto; margin: 0px; }
+nav h1 a { text-decoration: none; padding: 0.25rem 0.5rem; }
+nav ul { display: flex; list-style: none; margin: 0px; padding: 0px; }
+nav ul li a, nav ul li span, header .action { display: block; padding: 0.5rem; }
+.content { padding: 0px 1rem 1rem; }
+.content > header { border-bottom: 1px solid lightgray; display: flex; align-items: flex-end; }
+.content > header h1 { flex: 1 1 auto; margin: 1rem 0px 0.25rem; }
+.flash { margin: 1em 0px; padding: 1em; background: rgb(202, 230, 246); border: 1px solid rgb(55, 123, 168); }
+.post > header { display: flex; align-items: flex-end; font-size: 0.85em; }
+.post > header > div:first-of-type { flex: 1 1 auto; }
+.post > header h1 { font-size: 1.5em; margin-bottom: 0px; }
+.post .about { color: slategray; font-style: italic; }
+.post .body { white-space: pre-line; }
+.content:last-child { margin-bottom: 0px; }
+.content form { margin: 1em 0px; display: flex; flex-direction: column; }
+.content label { font-weight: bold; margin-bottom: 0.5em; }
+.content input, .content textarea { margin-bottom: 1em; }
+.content textarea { min-height: 12em; resize: vertical; }
+input.danger { color: rgb(204, 47, 46); }
+input[type="submit"] { align-self: start; min-width: 10em; }
+</style></head><body><nav>
+  <h1><a href="/">Flaskr</a></h1>
+  <ul>
+    
+      <li><a href="/auth/register">Register</a>
+      </li><li><a href="/auth/login">Log In</a>
+    
+  </li></ul>
+</nav>
+<section class="content">
+  <header>
+    
+  <h1>Log In</h1>
+
+  </header>
+  
+  
+  <form method="post">
+    <label for="username">Username</label>
+    <input name="username" id="username" required="" style="" value="grace">
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" required="" style="" value="">
+    <input type="submit" value="Log In" style="">
+  </form>
+
+</section></body></html>

@@ -1,0 +1,1192 @@
+{
+  "app": "flaskr",
+  "workflow": "flaskr-heldout-three-posts",
+  "base_url": "http://127.0.0.1:46161",
+  "viewport": [
+    1280,
+    800
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "action": "goto",
+      "selector": "/auth/register",
+      "value": "",
+      "url_before": "about:blank",
+      "url_after": "/auth/register",
+      "title": "Register - Flaskr",
+      "dom_file": "steps/000.html",
+      "screenshot_file": "steps/000.png",
+      "events": [],
+      "network": [
+        {
+          "method": "GET",
+          "url": "/auth/register",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 1,
+      "action": "fill",
+      "selector": "#username",
+      "value": "grace",
+      "url_before": "/auth/register",
+      "url_after": "/auth/register",
+      "title": "Register - Flaskr",
+      "dom_file": "steps/001.html",
+      "screenshot_file": "steps/001.png",
+      "events": [],
+      "network": [],
+      "input_type": "",
+      "field_name": "username",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "selector": "#password",
+      "value": "[SECRET_1]",
+      "url_before": "/auth/register",
+      "url_after": "/auth/register",
+      "title": "Register - Flaskr",
+      "dom_file": "steps/002.html",
+      "screenshot_file": "steps/002.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/auth/register",
+          "t": 1798651872249,
+          "value": "grace",
+          "selector": "#username",
+          "tag": "input",
+          "name": "username",
+          "input_type": "",
+          "text": "grace",
+          "box": [
+            176,
+            156,
+            928,
+            21
+          ]
+        }
+      ],
+      "network": [],
+      "input_type": "password",
+      "field_name": "password",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 3,
+      "action": "click",
+      "selector": "input[type=\"submit\"]",
+      "value": "",
+      "url_before": "/auth/register",
+      "url_after": "/auth/login",
+      "title": "Log In - Flaskr",
+      "dom_file": "steps/003.html",
+      "screenshot_file": "steps/003.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/auth/register",
+          "t": 1798651872410,
+          "value": "",
+          "selector": "#password",
+          "tag": "input",
+          "name": "password",
+          "input_type": "password",
+          "text": "[SECRET_1]",
+          "box": [
+            176,
+            217,
+            928,
+            21
+          ]
+        },
+        {
+          "type": "click",
+          "url": "/auth/register",
+          "t": 1798651872414,
+          "selector": "input[type=\"submit\"][value=\"Register\"]",
+          "tag": "input",
+          "name": "",
+          "input_type": "submit",
+          "text": "Register",
+          "box": [
+            176,
+            252,
+            133,
+            21
+          ]
+        },
+        {
+          "type": "submit",
+          "url": "/auth/register",
+          "t": 1798651872414,
+          "method": "post",
+          "action": "http://127.0.0.1:46161/auth/register",
+          "selector": "body > section > form",
+          "tag": "form",
+          "name": "",
+          "input_type": "",
+          "text": "Username\nPassword",
+          "box": [
+            176,
+            129,
+            928,
+            157
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/auth/register",
+          "status": 302,
+          "resource_type": "document",
+          "request_body": {
+            "username": "grace",
+            "password": "[SECRET_1]"
+          },
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/auth/login",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 4,
+      "action": "fill",
+      "selector": "#username",
+      "value": "grace",
+      "url_before": "/auth/login",
+      "url_after": "/auth/login",
+      "title": "Log In - Flaskr",
+      "dom_file": "steps/004.html",
+      "screenshot_file": "steps/004.png",
+      "events": [],
+      "network": [],
+      "input_type": "",
+      "field_name": "username",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 5,
+      "action": "fill",
+      "selector": "#password",
+      "value": "[SECRET_1]",
+      "url_before": "/auth/login",
+      "url_after": "/auth/login",
+      "title": "Log In - Flaskr",
+      "dom_file": "steps/005.html",
+      "screenshot_file": "steps/005.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/auth/login",
+          "t": 1798651873685,
+          "value": "grace",
+          "selector": "#username",
+          "tag": "input",
+          "name": "username",
+          "input_type": "",
+          "text": "grace",
+          "box": [
+            176,
+            156,
+            928,
+            21
+          ]
+        }
+      ],
+      "network": [],
+      "input_type": "password",
+      "field_name": "password",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 6,
+      "action": "click",
+      "selector": "input[type=\"submit\"]",
+      "value": "",
+      "url_before": "/auth/login",
+      "url_after": "/",
+      "title": "Posts - Flaskr",
+      "dom_file": "steps/006.html",
+      "screenshot_file": "steps/006.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/auth/login",
+          "t": 1798651873842,
+          "value": "",
+          "selector": "#password",
+          "tag": "input",
+          "name": "password",
+          "input_type": "password",
+          "text": "[SECRET_1]",
+          "box": [
+            176,
+            217,
+            928,
+            21
+          ]
+        },
+        {
+          "type": "click",
+          "url": "/auth/login",
+          "t": 1798651873846,
+          "selector": "input[type=\"submit\"][value=\"Log In\"]",
+          "tag": "input",
+          "name": "",
+          "input_type": "submit",
+          "text": "Log In",
+          "box": [
+            176,
+            252,
+            133,
+            21
+          ]
+        },
+        {
+          "type": "submit",
+          "url": "/auth/login",
+          "t": 1798651873847,
+          "method": "post",
+          "action": "http://127.0.0.1:46161/auth/login",
+          "selector": "body > section > form",
+          "tag": "form",
+          "name": "",
+          "input_type": "",
+          "text": "Username\nPassword",
+          "box": [
+            176,
+            129,
+            928,
+            157
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/auth/login",
+          "status": 302,
+          "resource_type": "document",
+          "request_body": {
+            "username": "grace",
+            "password": "[SECRET_1]"
+          },
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 7,
+      "action": "click",
+      "selector": "a.action",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/007.html",
+      "screenshot_file": "steps/007.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798651874916,
+          "selector": "a:text-is(\"New\")",
+          "tag": "a",
+          "name": "",
+          "input_type": "",
+          "text": "New",
+          "box": [
+            1053,
+            77,
+            51,
+            35
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "url": "/create",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 8,
+      "action": "fill",
+      "selector": "#title",
+      "value": "Standup notes",
+      "url_before": "/create",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/008.html",
+      "screenshot_file": "steps/008.png",
+      "events": [],
+      "network": [],
+      "input_type": "",
+      "field_name": "title",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 9,
+      "action": "fill",
+      "selector": "#body",
+      "value": "Blocked on the review.",
+      "url_before": "/create",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/009.html",
+      "screenshot_file": "steps/009.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/create",
+          "t": 1798651875834,
+          "value": "Standup notes",
+          "selector": "#title",
+          "tag": "input",
+          "name": "title",
+          "input_type": "",
+          "text": "Standup notes",
+          "box": [
+            176,
+            156,
+            928,
+            21
+          ]
+        }
+      ],
+      "network": [],
+      "input_type": "",
+      "field_name": "body",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 10,
+      "action": "click",
+      "selector": "input[type=\"submit\"]",
+      "value": "",
+      "url_before": "/create",
+      "url_after": "/",
+      "title": "Posts - Flaskr",
+      "dom_file": "steps/010.html",
+      "screenshot_file": "steps/010.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/create",
+          "t": 1798651875936,
+          "value": "Blocked on the review.",
+          "selector": "#body",
+          "tag": "textarea",
+          "name": "body",
+          "input_type": "",
+          "text": "Blocked on the review.",
+          "box": [
+            176,
+            217,
+            928,
+            166
+          ]
+        },
+        {
+          "type": "click",
+          "url": "/create",
+          "t": 1798651875937,
+          "selector": "input[type=\"submit\"][value=\"Save\"]",
+          "tag": "input",
+          "name": "",
+          "input_type": "submit",
+          "text": "Save",
+          "box": [
+            176,
+            397,
+            133,
+            21
+          ]
+        },
+        {
+          "type": "submit",
+          "url": "/create",
+          "t": 1798651875941,
+          "method": "post",
+          "action": "http://127.0.0.1:46161/create",
+          "selector": "body > section > form",
+          "tag": "form",
+          "name": "",
+          "input_type": "",
+          "text": "Title\nBody",
+          "box": [
+            176,
+            129,
+            928,
+            302
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/create",
+          "status": 302,
+          "resource_type": "document",
+          "request_body": {
+            "title": "Standup notes",
+            "body": "Blocked on the review."
+          },
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 11,
+      "action": "click",
+      "selector": "header > a.action",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/011.html",
+      "screenshot_file": "steps/011.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798651876609,
+          "selector": "a:text-is(\"New\")",
+          "tag": "a",
+          "name": "",
+          "input_type": "",
+          "text": "New",
+          "box": [
+            1053,
+            77,
+            51,
+            35
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "url": "/create",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 12,
+      "action": "fill",
+      "selector": "#title",
+      "value": "Groceries",
+      "url_before": "/create",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/012.html",
+      "screenshot_file": "steps/012.png",
+      "events": [],
+      "network": [],
+      "input_type": "",
+      "field_name": "title",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 13,
+      "action": "fill",
+      "selector": "#body",
+      "value": "Rice, lentils, chillies.",
+      "url_before": "/create",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/013.html",
+      "screenshot_file": "steps/013.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/create",
+          "t": 1798651877411,
+          "value": "Groceries",
+          "selector": "#title",
+          "tag": "input",
+          "name": "title",
+          "input_type": "",
+          "text": "Groceries",
+          "box": [
+            176,
+            156,
+            928,
+            21
+          ]
+        }
+      ],
+      "network": [],
+      "input_type": "",
+      "field_name": "body",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 14,
+      "action": "click",
+      "selector": "input[type=\"submit\"]",
+      "value": "",
+      "url_before": "/create",
+      "url_after": "/",
+      "title": "Posts - Flaskr",
+      "dom_file": "steps/014.html",
+      "screenshot_file": "steps/014.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/create",
+          "t": 1798651877571,
+          "value": "Rice, lentils, chillies.",
+          "selector": "#body",
+          "tag": "textarea",
+          "name": "body",
+          "input_type": "",
+          "text": "Rice, lentils, chillies.",
+          "box": [
+            176,
+            217,
+            928,
+            166
+          ]
+        },
+        {
+          "type": "click",
+          "url": "/create",
+          "t": 1798651877572,
+          "selector": "input[type=\"submit\"][value=\"Save\"]",
+          "tag": "input",
+          "name": "",
+          "input_type": "submit",
+          "text": "Save",
+          "box": [
+            176,
+            397,
+            133,
+            21
+          ]
+        },
+        {
+          "type": "submit",
+          "url": "/create",
+          "t": 1798651877573,
+          "method": "post",
+          "action": "http://127.0.0.1:46161/create",
+          "selector": "body > section > form",
+          "tag": "form",
+          "name": "",
+          "input_type": "",
+          "text": "Title\nBody",
+          "box": [
+            176,
+            129,
+            928,
+            302
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/create",
+          "status": 302,
+          "resource_type": "document",
+          "request_body": {
+            "title": "Groceries",
+            "body": "Rice, lentils, chillies."
+          },
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 15,
+      "action": "click",
+      "selector": "header > a.action",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/015.html",
+      "screenshot_file": "steps/015.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798651878273,
+          "selector": "a:text-is(\"New\")",
+          "tag": "a",
+          "name": "",
+          "input_type": "",
+          "text": "New",
+          "box": [
+            1053,
+            77,
+            51,
+            35
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "url": "/create",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 16,
+      "action": "fill",
+      "selector": "#title",
+      "value": "Trip idea",
+      "url_before": "/create",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/016.html",
+      "screenshot_file": "steps/016.png",
+      "events": [],
+      "network": [],
+      "input_type": "",
+      "field_name": "title",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 17,
+      "action": "fill",
+      "selector": "#body",
+      "value": "Galway in spring.",
+      "url_before": "/create",
+      "url_after": "/create",
+      "title": "New Post - Flaskr",
+      "dom_file": "steps/017.html",
+      "screenshot_file": "steps/017.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/create",
+          "t": 1798651879187,
+          "value": "Trip idea",
+          "selector": "#title",
+          "tag": "input",
+          "name": "title",
+          "input_type": "",
+          "text": "Trip idea",
+          "box": [
+            176,
+            156,
+            928,
+            21
+          ]
+        }
+      ],
+      "network": [],
+      "input_type": "",
+      "field_name": "body",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 18,
+      "action": "click",
+      "selector": "input[type=\"submit\"]",
+      "value": "",
+      "url_before": "/create",
+      "url_after": "/",
+      "title": "Posts - Flaskr",
+      "dom_file": "steps/018.html",
+      "screenshot_file": "steps/018.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/create",
+          "t": 1798651879320,
+          "value": "Galway in spring.",
+          "selector": "#body",
+          "tag": "textarea",
+          "name": "body",
+          "input_type": "",
+          "text": "Galway in spring.",
+          "box": [
+            176,
+            217,
+            928,
+            166
+          ]
+        },
+        {
+          "type": "click",
+          "url": "/create",
+          "t": 1798651879321,
+          "selector": "input[type=\"submit\"][value=\"Save\"]",
+          "tag": "input",
+          "name": "",
+          "input_type": "submit",
+          "text": "Save",
+          "box": [
+            176,
+            397,
+            133,
+            21
+          ]
+        },
+        {
+          "type": "submit",
+          "url": "/create",
+          "t": 1798651879321,
+          "method": "post",
+          "action": "http://127.0.0.1:46161/create",
+          "selector": "body > section > form",
+          "tag": "form",
+          "name": "",
+          "input_type": "",
+          "text": "Title\nBody",
+          "box": [
+            176,
+            129,
+            928,
+            302
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/create",
+          "status": 302,
+          "resource_type": "document",
+          "request_body": {
+            "title": "Trip idea",
+            "body": "Galway in spring."
+          },
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 19,
+      "action": "click",
+      "selector": "article:nth-of-type(3) a.action",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/1/update",
+      "title": "Edit \"Standup notes\" - Flaskr",
+      "dom_file": "steps/019.html",
+      "screenshot_file": "steps/019.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798651880088,
+          "selector": "body > section > article:nth-of-type(3) > header > a",
+          "tag": "a",
+          "name": "",
+          "input_type": "",
+          "text": "Edit",
+          "box": [
+            1062,
+            369,
+            42,
+            32
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "url": "/1/update",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 20,
+      "action": "fill",
+      "selector": "#title",
+      "value": "Standup notes (done)",
+      "url_before": "/1/update",
+      "url_after": "/1/update",
+      "title": "Edit \"Standup notes\" - Flaskr",
+      "dom_file": "steps/020.html",
+      "screenshot_file": "steps/020.png",
+      "events": [],
+      "network": [],
+      "input_type": "",
+      "field_name": "title",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 21,
+      "action": "click",
+      "selector": "input[value=\"Save\"]",
+      "value": "",
+      "url_before": "/1/update",
+      "url_after": "/",
+      "title": "Posts - Flaskr",
+      "dom_file": "steps/021.html",
+      "screenshot_file": "steps/021.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/1/update",
+          "t": 1798651881210,
+          "value": "Standup notes (done)",
+          "selector": "#title",
+          "tag": "input",
+          "name": "title",
+          "input_type": "",
+          "text": "Standup notes (done)",
+          "box": [
+            176,
+            156,
+            928,
+            21
+          ]
+        },
+        {
+          "type": "click",
+          "url": "/1/update",
+          "t": 1798651881224,
+          "selector": "input[type=\"submit\"][value=\"Save\"]",
+          "tag": "input",
+          "name": "",
+          "input_type": "submit",
+          "text": "Save",
+          "box": [
+            176,
+            397,
+            133,
+            21
+          ]
+        },
+        {
+          "type": "submit",
+          "url": "/1/update",
+          "t": 1798651881225,
+          "method": "post",
+          "action": "http://127.0.0.1:46161/1/update",
+          "selector": "body > section > form:nth-of-type(1)",
+          "tag": "form",
+          "name": "",
+          "input_type": "",
+          "text": "Title\nBody",
+          "box": [
+            176,
+            129,
+            928,
+            302
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/1/update",
+          "status": 302,
+          "resource_type": "document",
+          "request_body": {
+            "title": "Standup notes (done)",
+            "body": "Blocked on the review."
+          },
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 22,
+      "action": "click",
+      "selector": "article:nth-of-type(1) a.action",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/3/update",
+      "title": "Edit \"Trip idea\" - Flaskr",
+      "dom_file": "steps/022.html",
+      "screenshot_file": "steps/022.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798651882028,
+          "selector": "body > section > article:nth-of-type(1) > header > a",
+          "tag": "a",
+          "name": "",
+          "input_type": "",
+          "text": "Edit",
+          "box": [
+            1062,
+            137,
+            42,
+            32
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "url": "/3/update",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 23,
+      "action": "click",
+      "selector": "input.danger",
+      "value": "",
+      "url_before": "/3/update",
+      "url_after": "/",
+      "title": "Posts - Flaskr",
+      "dom_file": "steps/023.html",
+      "screenshot_file": "steps/023.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/3/update",
+          "t": 1798651882824,
+          "selector": "input[type=\"submit\"][value=\"Delete\"]",
+          "tag": "input",
+          "name": "",
+          "input_type": "submit",
+          "text": "Delete",
+          "box": [
+            176,
+            464,
+            133,
+            21
+          ]
+        },
+        {
+          "type": "dialog",
+          "text": "Are you sure?",
+          "url": ""
+        },
+        {
+          "type": "submit",
+          "url": "/3/update",
+          "t": 1798651882842,
+          "method": "post",
+          "action": "http://127.0.0.1:46161/3/delete",
+          "selector": "body > section > form:nth-of-type(2)",
+          "tag": "form",
+          "name": "",
+          "input_type": "",
+          "text": "",
+          "box": [
+            176,
+            464,
+            928,
+            34
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/3/delete",
+          "status": 302,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 24,
+      "action": "click",
+      "selector": "nav a[href$=\"logout\"]",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/",
+      "title": "Posts - Flaskr",
+      "dom_file": "steps/024.html",
+      "screenshot_file": "steps/024.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798651883524,
+          "selector": "a:text-is(\"Log Out\")",
+          "tag": "a",
+          "name": "",
+          "input_type": "",
+          "text": "Log Out",
+          "box": [
+            1033,
+            18,
+            79,
+            35
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "url": "/auth/logout",
+          "status": 302,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "redaction_counts": {
+    "SECRET": 1
+  },
+  "created_at": "2026-12-30T17:31:24+00:00"
+}

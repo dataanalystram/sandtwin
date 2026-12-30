@@ -1,0 +1,31 @@
+{
+  "name": "flaskr-heldout-three-posts",
+  "description": "Held-out workflow (never used to build the twin): different user, three posts, edit the oldest, delete the newest.",
+  "steps": [
+    {"action": "goto", "url": "/auth/register"},
+    {"action": "fill", "selector": "#username", "value": "grace"},
+    {"action": "fill", "selector": "#password", "value": "battery-staple-7"},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "fill", "selector": "#username", "value": "grace"},
+    {"action": "fill", "selector": "#password", "value": "battery-staple-7"},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "click", "selector": "a.action"},
+    {"action": "fill", "selector": "#title", "value": "Standup notes"},
+    {"action": "fill", "selector": "#body", "value": "Blocked on the review."},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "click", "selector": "header > a.action"},
+    {"action": "fill", "selector": "#title", "value": "Groceries"},
+    {"action": "fill", "selector": "#body", "value": "Rice, lentils, chillies."},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "click", "selector": "header > a.action"},
+    {"action": "fill", "selector": "#title", "value": "Trip idea"},
+    {"action": "fill", "selector": "#body", "value": "Galway in spring."},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "click", "selector": "article:nth-of-type(3) a.action"},
+    {"action": "fill", "selector": "#title", "value": "Standup notes (done)"},
+    {"action": "click", "selector": "input[value=\"Save\"]"},
+    {"action": "click", "selector": "article:nth-of-type(1) a.action"},
+    {"action": "click", "selector": "input.danger"},
+    {"action": "click", "selector": "nav a[href$=\"logout\"]"}
+  ]
+}

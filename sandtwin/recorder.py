@@ -254,3 +254,31 @@ def record(
     )
     (out / "recording.json").write_text(rec.to_json())
     return rec
+
+
+def main(argv: list[str] | None = None) -> None:
+    """python -m sandtwin.recorder --app flaskr --workflow W.json --out DIR  (starts Flaskr in its own process)
+    python -m sandtwin.recorder --url http://127.0.0.1:PORT --workflow W.json --out DIR"""
+    import argparse
+
+    from .serve import start_flaskr
+
+    ap = argparse.ArgumentParser(prog="sandtwin.recorder")
+    ap.add_argument("--workflow", required=True)
+    ap.add_argument("--out", required=True)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--app", choices=["flaskr"])
+    g.add_argument("--url")
+    ap.add_argument("--name", default="app")
+    a = ap.parse_args(argv)
+    wf = Workflow.load(a.workflow)
+    if a.url:
+        rec = record(wf, a.url, a.out, app_name=a.name)
+    else:
+        with start_flaskr(Path(a.out).resolve().parent / "flaskr.sqlite", log_dir=Path(a.out).resolve().parent) as srv:
+            rec = record(wf, srv.url, a.out, app_name="flaskr")
+    print(json.dumps({"steps": len(rec.steps), "ok": sum(s.ok for s in rec.steps), "redactions": rec.redaction_counts}))
+
+
+if __name__ == "__main__":
+    main()

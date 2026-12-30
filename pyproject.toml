@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+markers = ["e2e: drives Chromium in a child process (slow; run separately: pytest -m e2e)"]
+addopts = "-m 'not e2e'"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"

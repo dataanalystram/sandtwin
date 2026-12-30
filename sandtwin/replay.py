@@ -25,10 +25,16 @@ from .workflow import Recording, Workflow
 
 
 def replay(rec_dir: str | Path, workflow: Workflow, out_dir: str | Path, max_steps: int | None = None,
-           idle_timeout_ms: int = 1500) -> dict:
+           idle_timeout_ms: int = 1500, build_rec: str | Path | None = None) -> dict:
+    """Replay ``workflow`` on a twin and compare with the reference recording ``rec_dir``.
+
+    ``build_rec`` (default: ``rec_dir``) is the recording the twin is built from. Passing a different
+    one measures HELD-OUT fidelity: the twin never saw the workflow it is scored on.
+    """
     rec_dir, out = Path(rec_dir), Path(out_dir)
+    build = Path(build_rec or rec_dir)
     twin_dir = out / "twin"
-    compile_twin(rec_dir, infer(rec_dir), twin_dir)
+    compile_twin(build, infer(build), twin_dir)
     t0 = time.monotonic()
     with start_twin(twin_dir, data_dir=out / "twin-data", log_dir=out) as srv:
         # freeze the twin's clock at the recording date so dates shown on pages match the original
@@ -39,6 +45,7 @@ def replay(rec_dir: str | Path, workflow: Workflow, out_dir: str | Path, max_ste
     steps = compare(rec_dir, out / "replay")
     rep = write_report(steps, out / "fidelity.json")
     rep["summary"]["seconds"] = round(time.monotonic() - t0, 1)
+    rep["summary"]["held_out"] = build.resolve() != rec_dir.resolve()
     (out / "fidelity.json").write_text(json.dumps(rep, indent=2))
     return rep
 
@@ -49,8 +56,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--workflow", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-steps", type=int)
+    ap.add_argument("--build-rec", help="recording to build the twin from (default --rec); different = held-out")
     a = ap.parse_args(argv)
-    rep = replay(a.rec, Workflow.load(a.workflow), a.out, a.max_steps)
+    rep = replay(a.rec, Workflow.load(a.workflow), a.out, a.max_steps, build_rec=a.build_rec)
     print(json.dumps(rep["summary"]))
     for s in rep["steps"]:
         print(f'{s["index"]:>3} {s["action"]:<6} pass={s["passed"]!s:<5} replay={s["replay_ok"]!s:<5} route={s["route_match"]!s:<5} '

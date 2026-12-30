@@ -4,3 +4,8 @@
 - 30 Dec 14:45 Phase 1: NeMo Gym hello world PROVEN; image tokens from processor code; 1 image/request per card → composite design
 - 30 Dec 15:05 Recorder working on Flaskr (20 steps, 15.6 s, all ok, password redacted in bodies; tracing ✓; HAR ✓ but leaks password → never persisted)
 - 30 Dec 14:52–15:30 two sandbox outages; one workspace restore lost unpushed edits (re-applied, 8875e72)
+- 30 Dec 17:35 Step 1 DONE: redact catches unspaced phones (0899472197, +353899472197) + test; sandtwin/serve.py runs twin/Flaskr as separate processes on free ports, stopped by PID (process group). Twin HTTP smoke tests found + fixed a real bug: python-multipart missing → every twin form POST was HTTP 500.
+- 30 Dec 17:50 Step 2 DONE — FIRST REAL FIDELITY NUMBERS (Flaskr, per step, deterministic twin, no model):
+  - In-sample (twin built from and scored on the same 20-step workflow): 20/20 steps pass (replay+route+SSIM≥0.95+text≥0.95), SSIM min 1.0. Before the fix it was 18/20: replay caught the twin's edit page hard-coding record 1 (wrong heading; Delete posted to /1/delete → deleted the WRONG record). Fixed by slotting ids/values on {id} pages. Clock frozen at recording date.
+  - HELD-OUT (twin built from workflow A, scored on a different 25-step workflow B recorded on real Flaskr: new user, 3 posts, edit oldest, delete newest, log out): 24/25 pass (96%), SSIM mean 0.9976. The miss: step 24 logout — the anonymous home page was never recorded, so the twin redirects to /auth/login. Honest coverage gap, kept in the test.
+  - Evidence: examples/flaskr/fidelity-replay.json, examples/flaskr/heldout/fidelity-replay.json; tests/test_replay_flaskr.py (pytest -m e2e, ~40 s).

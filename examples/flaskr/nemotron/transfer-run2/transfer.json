@@ -1,0 +1,4987 @@
+{
+  "updated": "2026-12-30T20:26:47Z",
+  "mode": "record",
+  "provider": "nvidia-api-catalog",
+  "model_requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "dialogs": "dismiss",
+  "summary": {
+    "tasks": 12,
+    "outcome_agreement": "12/12",
+    "table": {
+      "both_pass": 8,
+      "twin_only": 0,
+      "real_only": 0,
+      "both_fail": 4
+    },
+    "cohens_kappa": 1.0,
+    "kappa_note": "",
+    "false_pass": {
+      "twin": 0,
+      "real": 0,
+      "agree": "12/12"
+    },
+    "agent_success": {
+      "twin": "8/12",
+      "real": "8/12"
+    },
+    "calls": 244,
+    "tokens": 97607,
+    "cost_usd_tf_list_price": 0.034823,
+    "modalities": [
+      "text-marks"
+    ],
+    "providers": [
+      "nvidia-api-catalog"
+    ],
+    "models_served": [
+      "private/nvidia/nemotron-3.5-super-120b-a12b"
+    ]
+  },
+  "rows": [
+    {
+      "task_id": "flaskr-synth-0-0-create",
+      "kind": "create",
+      "instruction": "Log in with username 'radia' and password 'pw-907796'. Create a new post titled 'Grocery run' with body 'Buy milk and eggs.'",
+      "twin": {
+        "task_id": "flaskr-synth-0-0-create",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "radia",
+              "reason": "Enter the username into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.0001,
+            "modality": "text-marks",
+            "tokens": 267,
+            "latency_s": 1.59
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-907796",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000118,
+            "modality": "text-marks",
+            "tokens": 312,
+            "latency_s": 3.49
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as user 'radia'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000127,
+            "modality": "text-marks",
+            "tokens": 352,
+            "latency_s": 1.46
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the 'New' link to create a new post titled 'Grocery run' with body 'Buy milk and eggs.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000139,
+            "modality": "text-marks",
+            "tokens": 366,
+            "latency_s": 1.54
+          },
+          {
+            "index": 4,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 2,
+              "value": "Grocery run",
+              "reason": "Fill the title field with 'Grocery run'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000134,
+            "modality": "text-marks",
+            "tokens": 372,
+            "latency_s": 1.38
+          },
+          {
+            "index": 5,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Buy milk and eggs.",
+              "reason": "Fill the body field with the post content."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000143,
+            "modality": "text-marks",
+            "tokens": 404,
+            "latency_s": 1.33
+          },
+          {
+            "index": 6,
+            "url": "/create",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Save button to submit the new post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00015,
+            "modality": "text-marks",
+            "tokens": 435,
+            "latency_s": 1.98
+          },
+          {
+            "index": 7,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "mark": 0,
+              "value": "",
+              "reason": "The post titled 'Grocery run' with body 'Buy milk and eggs.' has been successfully created and is visible on the page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000175,
+            "modality": "text-marks",
+            "tokens": 482,
+            "latency_s": 1.67
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 4 created with the requested values",
+        "seconds": 32.2,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-0-0-create",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Task requires logging in; click the Log In link to reach the login form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 9e-05,
+            "modality": "text-marks",
+            "tokens": 222,
+            "latency_s": 1.41
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "radia",
+              "reason": "Enter username 'radia' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000112,
+            "modality": "text-marks",
+            "tokens": 299,
+            "latency_s": 1.33
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-907796",
+              "reason": "Fill in the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000125,
+            "modality": "text-marks",
+            "tokens": 334,
+            "latency_s": 4.02
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as user radia"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000131,
+            "modality": "text-marks",
+            "tokens": 370,
+            "latency_s": 1.62
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the 'New' link to create a new post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000133,
+            "modality": "text-marks",
+            "tokens": 373,
+            "latency_s": 1.27
+          },
+          {
+            "index": 5,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 2,
+              "value": "Grocery run",
+              "reason": "Fill the title field with 'Grocery run'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000141,
+            "modality": "text-marks",
+            "tokens": 393,
+            "latency_s": 2.46
+          },
+          {
+            "index": 6,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Buy milk and eggs.",
+              "reason": "Fill the body field with the post content."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00015,
+            "modality": "text-marks",
+            "tokens": 425,
+            "latency_s": 2.28
+          },
+          {
+            "index": 7,
+            "url": "/create",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Save button to submit the new post titled 'Grocery run' with body 'Buy milk and eggs.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 470,
+            "latency_s": 1.59
+          },
+          {
+            "index": 8,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Grocery run' with body 'Buy milk and eggs.' has been successfully created and is visible on the page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 497,
+            "latency_s": 1.94
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 4 created with the requested values",
+        "seconds": 33.0,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-0-1-update",
+      "kind": "update",
+      "instruction": "Log in with username 'radia' and password 'pw-907796'. Update the post titled 'Band practice' by changing its body to 'Bring the spare cables and tuner.'",
+      "twin": {
+        "task_id": "flaskr-synth-0-1-update",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "radia",
+              "reason": "Enter the username into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000101,
+            "modality": "text-marks",
+            "tokens": 270,
+            "latency_s": 1.37
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-907796",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000119,
+            "modality": "text-marks",
+            "tokens": 315,
+            "latency_s": 1.74
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as radia."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000125,
+            "modality": "text-marks",
+            "tokens": 352,
+            "latency_s": 1.48
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the 'Edit' link for the post titled 'Band practice' to open its edit page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000135,
+            "modality": "text-marks",
+            "tokens": 363,
+            "latency_s": 1.35
+          },
+          {
+            "index": 4,
+            "url": "/1/update",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Bring the spare cables and tuner.",
+              "reason": "Update the post body to the requested text."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000149,
+            "modality": "text-marks",
+            "tokens": 416,
+            "latency_s": 1.32
+          },
+          {
+            "index": 5,
+            "url": "/1/update",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Save the updated post body"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000148,
+            "modality": "text-marks",
+            "tokens": 438,
+            "latency_s": 1.7
+          },
+          {
+            "index": 6,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Edit link for the 'Band practice' post to open its update page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000155,
+            "modality": "text-marks",
+            "tokens": 437,
+            "latency_s": 1.45
+          },
+          {
+            "index": 7,
+            "url": "/1/update",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Band practice' was successfully updated with the new body text 'Bring the spare cables and tuner.' and saved."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 500,
+            "latency_s": 1.51
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 1 updated",
+        "seconds": 26.4,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-0-1-update",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the Log In link to begin the login process."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.6e-05,
+            "modality": "text-marks",
+            "tokens": 220,
+            "latency_s": 1.47
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "radia",
+              "reason": "Fill the username field with 'radia' as part of the login process."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000116,
+            "modality": "text-marks",
+            "tokens": 306,
+            "latency_s": 1.97
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-907796",
+              "reason": "Fill in the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000126,
+            "modality": "text-marks",
+            "tokens": 337,
+            "latency_s": 1.51
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as radia"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000131,
+            "modality": "text-marks",
+            "tokens": 372,
+            "latency_s": 2.58
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 3,
+              "value": "",
+              "reason": "Click the Edit link for the 'Band practice' post to open its edit form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000138,
+            "modality": "text-marks",
+            "tokens": 381,
+            "latency_s": 1.48
+          },
+          {
+            "index": 5,
+            "url": "/1/update",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Bring the spare cables and tuner.",
+              "reason": "Update the post body to the requested text."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000155,
+            "modality": "text-marks",
+            "tokens": 437,
+            "latency_s": 1.46
+          },
+          {
+            "index": 6,
+            "url": "/1/update",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Save the updated post body"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000155,
+            "modality": "text-marks",
+            "tokens": 459,
+            "latency_s": 1.42
+          },
+          {
+            "index": 7,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Band practice' was successfully updated with the new body 'Bring the spare cables and tuner.' and the change was saved."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000167,
+            "modality": "text-marks",
+            "tokens": 464,
+            "latency_s": 1.51
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 1 updated",
+        "seconds": 26.2,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-0-2-delete",
+      "kind": "delete",
+      "instruction": "Log in with username 'radia' and password 'pw-907796'. Delete the post titled 'Quarterly review'.",
+      "twin": {
+        "task_id": "flaskr-synth-0-2-delete",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "radia",
+              "reason": "Enter username 'radia' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000101,
+            "modality": "text-marks",
+            "tokens": 261,
+            "latency_s": 1.44
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-907796",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000115,
+            "modality": "text-marks",
+            "tokens": 302,
+            "latency_s": 1.85
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to log in as radia."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000122,
+            "modality": "text-marks",
+            "tokens": 340,
+            "latency_s": 1.32
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Edit link for the 'Quarterly review' post to proceed toward deleting it."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000129,
+            "modality": "text-marks",
+            "tokens": 348,
+            "latency_s": 1.49
+          },
+          {
+            "index": 4,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Quarterly review' by clicking the Delete button."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000144,
+            "modality": "text-marks",
+            "tokens": 405,
+            "latency_s": 1.29
+          },
+          {
+            "index": 5,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Quarterly review' by clicking the Delete button."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000155,
+            "modality": "text-marks",
+            "tokens": 441,
+            "latency_s": 1.29
+          },
+          {
+            "index": 6,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Quarterly review'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000162,
+            "modality": "text-marks",
+            "tokens": 465,
+            "latency_s": 1.27
+          },
+          {
+            "index": 7,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the 'Quarterly review' post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 488,
+            "latency_s": 1.5
+          },
+          {
+            "index": 8,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to remove the 'Quarterly review' post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 512,
+            "latency_s": 1.52
+          },
+          {
+            "index": 9,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Quarterly review' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000177,
+            "modality": "text-marks",
+            "tokens": 512,
+            "latency_s": 1.57
+          },
+          {
+            "index": 10,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Quarterly review'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000173,
+            "modality": "text-marks",
+            "tokens": 502,
+            "latency_s": 1.82
+          },
+          {
+            "index": 11,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 498,
+            "latency_s": 1.46
+          },
+          {
+            "index": 12,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Quarterly review' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 508,
+            "latency_s": 1.38
+          },
+          {
+            "index": 13,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 503,
+            "latency_s": 2.62
+          }
+        ],
+        "claimed_done": false,
+        "verified": false,
+        "reason": "target record 2 still exists",
+        "seconds": 44.3,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-0-2-delete",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the Log In link to access the login form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.2e-05,
+            "modality": "text-marks",
+            "tokens": 207,
+            "latency_s": 1.34
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "radia",
+              "reason": "Fill the username field with 'radia' as part of the login process."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000113,
+            "modality": "text-marks",
+            "tokens": 294,
+            "latency_s": 1.52
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-907796",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000121,
+            "modality": "text-marks",
+            "tokens": 323,
+            "latency_s": 1.54
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to log in as radia."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000129,
+            "modality": "text-marks",
+            "tokens": 361,
+            "latency_s": 1.44
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Edit link for the 'Quarterly review' post to proceed toward deleting it."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000135,
+            "modality": "text-marks",
+            "tokens": 369,
+            "latency_s": 1.44
+          },
+          {
+            "index": 5,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Quarterly review' by clicking the Delete button."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000151,
+            "modality": "text-marks",
+            "tokens": 426,
+            "latency_s": 1.66
+          },
+          {
+            "index": 6,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Quarterly review' by clicking the Delete button."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000161,
+            "modality": "text-marks",
+            "tokens": 462,
+            "latency_s": 1.52
+          },
+          {
+            "index": 7,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Quarterly review'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 486,
+            "latency_s": 2.85
+          },
+          {
+            "index": 8,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00017,
+            "modality": "text-marks",
+            "tokens": 503,
+            "latency_s": 1.28
+          },
+          {
+            "index": 9,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the 'Quarterly review' post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 512,
+            "latency_s": 1.39
+          },
+          {
+            "index": 10,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 505,
+            "latency_s": 1.4
+          },
+          {
+            "index": 11,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the 'Quarterly review' post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000173,
+            "modality": "text-marks",
+            "tokens": 502,
+            "latency_s": 1.47
+          },
+          {
+            "index": 12,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Quarterly review' by clicking the Delete button."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000174,
+            "modality": "text-marks",
+            "tokens": 504,
+            "latency_s": 1.46
+          },
+          {
+            "index": 13,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 503,
+            "latency_s": 1.79
+          }
+        ],
+        "claimed_done": false,
+        "verified": false,
+        "reason": "target record 2 still exists",
+        "seconds": 44.6,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-1-0-create",
+      "kind": "create",
+      "instruction": "Log in with username 'barbara' and password 'pw-896580'. Create a new post titled 'Weekend hike' with body 'Trail map and snacks.'",
+      "twin": {
+        "task_id": "flaskr-synth-1-0-create",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Enter username into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 9.9e-05,
+            "modality": "text-marks",
+            "tokens": 267,
+            "latency_s": 1.74
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-896580",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000118,
+            "modality": "text-marks",
+            "tokens": 313,
+            "latency_s": 3.78
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Log In button to submit credentials."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000124,
+            "modality": "text-marks",
+            "tokens": 349,
+            "latency_s": 1.42
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Logged in as barbara; click New to create a post titled 'Weekend hike' with body 'Trail map and snacks.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000141,
+            "modality": "text-marks",
+            "tokens": 367,
+            "latency_s": 1.71
+          },
+          {
+            "index": 4,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 2,
+              "value": "Weekend hike",
+              "reason": "Fill the title field with 'Weekend hike'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000136,
+            "modality": "text-marks",
+            "tokens": 374,
+            "latency_s": 1.63
+          },
+          {
+            "index": 5,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Trail map and snacks.",
+              "reason": "Fill the post body with 'Trail map and snacks.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000147,
+            "modality": "text-marks",
+            "tokens": 409,
+            "latency_s": 2.93
+          },
+          {
+            "index": 6,
+            "url": "/create",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Save button to create the new post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000151,
+            "modality": "text-marks",
+            "tokens": 438,
+            "latency_s": 1.53
+          },
+          {
+            "index": 7,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Weekend hike' with body 'Trail map and snacks.' has been successfully created and is now visible on the page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000172,
+            "modality": "text-marks",
+            "tokens": 478,
+            "latency_s": 2.17
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 4 created with the requested values",
+        "seconds": 29.6,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-1-0-create",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the 'Log In' link to open the login form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.8e-05,
+            "modality": "text-marks",
+            "tokens": 220,
+            "latency_s": 1.3
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Fill the username field with 'barbara'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00011,
+            "modality": "text-marks",
+            "tokens": 298,
+            "latency_s": 1.31
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-896580",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000125,
+            "modality": "text-marks",
+            "tokens": 334,
+            "latency_s": 1.42
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000131,
+            "modality": "text-marks",
+            "tokens": 371,
+            "latency_s": 1.36
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Already logged in as barbara; click New to create a post titled 'Weekend hike' with body 'Trail map and snacks.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000148,
+            "modality": "text-marks",
+            "tokens": 389,
+            "latency_s": 1.59
+          },
+          {
+            "index": 5,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 2,
+              "value": "Weekend hike",
+              "reason": "Fill the title field with 'Weekend hike'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000141,
+            "modality": "text-marks",
+            "tokens": 394,
+            "latency_s": 1.46
+          },
+          {
+            "index": 6,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Trail map and snacks.",
+              "reason": "Fill the post body with 'Trail map and snacks.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000154,
+            "modality": "text-marks",
+            "tokens": 430,
+            "latency_s": 1.37
+          },
+          {
+            "index": 7,
+            "url": "/create",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click Save to create the post"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000154,
+            "modality": "text-marks",
+            "tokens": 455,
+            "latency_s": 1.24
+          },
+          {
+            "index": 8,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post 'Weekend hike' with body 'Trail map and snacks.' has been successfully created and is visible on the page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 497,
+            "latency_s": 1.43
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 4 created with the requested values",
+        "seconds": 26.9,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-1-1-update",
+      "kind": "update",
+      "instruction": "Log in with username 'barbara' and password 'pw-896580'. Update the post titled 'Tax folder' by changing its body to 'Receipts from April.'",
+      "twin": {
+        "task_id": "flaskr-synth-1-1-update",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Enter the username 'barbara' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000104,
+            "modality": "text-marks",
+            "tokens": 272,
+            "latency_s": 1.48
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-896580",
+              "reason": "Enter the password into the password field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000117,
+            "modality": "text-marks",
+            "tokens": 311,
+            "latency_s": 1.5
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000124,
+            "modality": "text-marks",
+            "tokens": 349,
+            "latency_s": 1.54
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Edit link for the post titled 'Tax folder' to open its edit page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000131,
+            "modality": "text-marks",
+            "tokens": 356,
+            "latency_s": 1.62
+          },
+          {
+            "index": 4,
+            "url": "/1/update",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Receipts from April.",
+              "reason": "Update the body of the 'Tax folder' post to 'Receipts from April.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000152,
+            "modality": "text-marks",
+            "tokens": 418,
+            "latency_s": 1.43
+          },
+          {
+            "index": 5,
+            "url": "/1/update",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Save the updated post body"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000146,
+            "modality": "text-marks",
+            "tokens": 429,
+            "latency_s": 1.36
+          },
+          {
+            "index": 6,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Edit link for the post titled 'Tax folder' to open its update page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000154,
+            "modality": "text-marks",
+            "tokens": 430,
+            "latency_s": 1.47
+          },
+          {
+            "index": 7,
+            "url": "/1/update",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Tax folder' has been updated with the body 'Receipts from April.' and saved."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 486,
+            "latency_s": 1.48
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 1 updated",
+        "seconds": 24.7,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-1-1-update",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click Log In to reach the login form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.4e-05,
+            "modality": "text-marks",
+            "tokens": 215,
+            "latency_s": 1.68
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Enter username 'barbara' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000112,
+            "modality": "text-marks",
+            "tokens": 299,
+            "latency_s": 3.82
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-896580",
+              "reason": "Fill in the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000125,
+            "modality": "text-marks",
+            "tokens": 334,
+            "latency_s": 1.36
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000131,
+            "modality": "text-marks",
+            "tokens": 370,
+            "latency_s": 5.35
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 3,
+              "value": "",
+              "reason": "Click the Edit link for the post titled 'Tax folder' to open its edit page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000138,
+            "modality": "text-marks",
+            "tokens": 377,
+            "latency_s": 1.36
+          },
+          {
+            "index": 5,
+            "url": "/1/update",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Receipts from April.",
+              "reason": "Update the body of the 'Tax folder' post to 'Receipts from April.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000159,
+            "modality": "text-marks",
+            "tokens": 439,
+            "latency_s": 5.29
+          },
+          {
+            "index": 6,
+            "url": "/1/update",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Save button to save the updated post body."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000157,
+            "modality": "text-marks",
+            "tokens": 456,
+            "latency_s": 2.05
+          },
+          {
+            "index": 7,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Tax folder' has been updated with the new body 'Receipts from April.' and the changes were saved."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000162,
+            "modality": "text-marks",
+            "tokens": 453,
+            "latency_s": 5.31
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 1 updated",
+        "seconds": 39.0,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-1-2-delete",
+      "kind": "delete",
+      "instruction": "Log in with username 'barbara' and password 'pw-896580'. Delete the post titled 'Reading list'.",
+      "twin": {
+        "task_id": "flaskr-synth-1-2-delete",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Enter username 'barbara' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.0001,
+            "modality": "text-marks",
+            "tokens": 260,
+            "latency_s": 3.54
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-896580",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000115,
+            "modality": "text-marks",
+            "tokens": 301,
+            "latency_s": 2.24
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to log in as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000122,
+            "modality": "text-marks",
+            "tokens": 339,
+            "latency_s": 1.31
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Edit link for the Reading list post to proceed toward deletion."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000124,
+            "modality": "text-marks",
+            "tokens": 341,
+            "latency_s": 1.6
+          },
+          {
+            "index": 4,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Reading list'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000137,
+            "modality": "text-marks",
+            "tokens": 395,
+            "latency_s": 1.67
+          },
+          {
+            "index": 5,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Reading list' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000154,
+            "modality": "text-marks",
+            "tokens": 438,
+            "latency_s": 2.29
+          },
+          {
+            "index": 6,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the 'Reading list' post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00016,
+            "modality": "text-marks",
+            "tokens": 460,
+            "latency_s": 1.46
+          },
+          {
+            "index": 7,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Reading list' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 486,
+            "latency_s": 4.13
+          },
+          {
+            "index": 8,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Reading list'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000175,
+            "modality": "text-marks",
+            "tokens": 509,
+            "latency_s": 1.51
+          },
+          {
+            "index": 9,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Reading list' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000175,
+            "modality": "text-marks",
+            "tokens": 508,
+            "latency_s": 1.46
+          },
+          {
+            "index": 10,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Reading list' post by accepting the browser confirmation dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000173,
+            "modality": "text-marks",
+            "tokens": 500,
+            "latency_s": 1.39
+          },
+          {
+            "index": 11,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Reading list' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000173,
+            "modality": "text-marks",
+            "tokens": 500,
+            "latency_s": 1.87
+          },
+          {
+            "index": 12,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00017,
+            "modality": "text-marks",
+            "tokens": 499,
+            "latency_s": 1.49
+          },
+          {
+            "index": 13,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Reading list' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000174,
+            "modality": "text-marks",
+            "tokens": 505,
+            "latency_s": 1.36
+          }
+        ],
+        "claimed_done": false,
+        "verified": false,
+        "reason": "target record 2 still exists",
+        "seconds": 49.7,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-1-2-delete",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the Log In link to begin the login process."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.2e-05,
+            "modality": "text-marks",
+            "tokens": 206,
+            "latency_s": 1.32
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Fill the username field with 'barbara'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000108,
+            "modality": "text-marks",
+            "tokens": 287,
+            "latency_s": 1.49
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-896580",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000121,
+            "modality": "text-marks",
+            "tokens": 322,
+            "latency_s": 1.36
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000128,
+            "modality": "text-marks",
+            "tokens": 359,
+            "latency_s": 1.3
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the 'Edit' link for the 'Reading list' post to proceed toward deleting it."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000135,
+            "modality": "text-marks",
+            "tokens": 367,
+            "latency_s": 2.86
+          },
+          {
+            "index": 5,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Reading list'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000143,
+            "modality": "text-marks",
+            "tokens": 416,
+            "latency_s": 1.27
+          },
+          {
+            "index": 6,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the post titled 'Reading list' by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000161,
+            "modality": "text-marks",
+            "tokens": 460,
+            "latency_s": 1.31
+          },
+          {
+            "index": 7,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Reading list'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000167,
+            "modality": "text-marks",
+            "tokens": 482,
+            "latency_s": 1.41
+          },
+          {
+            "index": 8,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the 'Reading list' post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000173,
+            "modality": "text-marks",
+            "tokens": 505,
+            "latency_s": 1.59
+          },
+          {
+            "index": 9,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Reading list', then confirm the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000179,
+            "modality": "text-marks",
+            "tokens": 514,
+            "latency_s": 1.43
+          },
+          {
+            "index": 10,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Reading list' by clicking the Delete button."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000174,
+            "modality": "text-marks",
+            "tokens": 507,
+            "latency_s": 1.31
+          },
+          {
+            "index": 11,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Reading list'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000172,
+            "modality": "text-marks",
+            "tokens": 499,
+            "latency_s": 1.4
+          },
+          {
+            "index": 12,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Reading list'; accept the confirmation dialog if it appears."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000179,
+            "modality": "text-marks",
+            "tokens": 507,
+            "latency_s": 1.44
+          },
+          {
+            "index": 13,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Reading list' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000174,
+            "modality": "text-marks",
+            "tokens": 505,
+            "latency_s": 7.33
+          }
+        ],
+        "claimed_done": false,
+        "verified": false,
+        "reason": "target record 2 still exists",
+        "seconds": 49.2,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-2-0-create",
+      "kind": "create",
+      "instruction": "Log in with username 'barbara' and password 'pw-498873'. Create a new post titled 'Weekend hike' with body 'Trail near the lake.'",
+      "twin": {
+        "task_id": "flaskr-synth-2-0-create",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Enter username into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 9.9e-05,
+            "modality": "text-marks",
+            "tokens": 267,
+            "latency_s": 4.95
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-498873",
+              "reason": "Fill in the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000119,
+            "modality": "text-marks",
+            "tokens": 314,
+            "latency_s": 1.37
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000125,
+            "modality": "text-marks",
+            "tokens": 350,
+            "latency_s": 2.03
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Logged in successfully; now navigate to the new post page to create 'Weekend hike'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000134,
+            "modality": "text-marks",
+            "tokens": 360,
+            "latency_s": 1.46
+          },
+          {
+            "index": 4,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 2,
+              "value": "Weekend hike",
+              "reason": "Fill the title field with 'Weekend hike'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000136,
+            "modality": "text-marks",
+            "tokens": 374,
+            "latency_s": 1.36
+          },
+          {
+            "index": 5,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Trail near the lake.",
+              "reason": "Fill the post body with 'Trail near the lake.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000147,
+            "modality": "text-marks",
+            "tokens": 409,
+            "latency_s": 1.44
+          },
+          {
+            "index": 6,
+            "url": "/create",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click Save to publish the new post"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000149,
+            "modality": "text-marks",
+            "tokens": 435,
+            "latency_s": 1.86
+          },
+          {
+            "index": 7,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Weekend hike' with body 'Trail near the lake.' has been successfully created and is now visible on the page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000172,
+            "modality": "text-marks",
+            "tokens": 479,
+            "latency_s": 1.52
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 4 created with the requested values",
+        "seconds": 28.7,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-2-0-create",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Task requires logging in; click the Log In link to reach the login form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 9e-05,
+            "modality": "text-marks",
+            "tokens": 223,
+            "latency_s": 1.44
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Fill username field with 'barbara'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00011,
+            "modality": "text-marks",
+            "tokens": 297,
+            "latency_s": 1.53
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-498873",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000125,
+            "modality": "text-marks",
+            "tokens": 334,
+            "latency_s": 1.42
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000131,
+            "modality": "text-marks",
+            "tokens": 371,
+            "latency_s": 1.72
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Already logged in as barbara; click New to create a post titled 'Weekend hike' with body 'Trail near the lake.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000148,
+            "modality": "text-marks",
+            "tokens": 390,
+            "latency_s": 1.88
+          },
+          {
+            "index": 5,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 2,
+              "value": "Weekend hike",
+              "reason": "Fill the title field with 'Weekend hike'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000141,
+            "modality": "text-marks",
+            "tokens": 394,
+            "latency_s": 4.28
+          },
+          {
+            "index": 6,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Trail near the lake.",
+              "reason": "Fill the post body field with 'Trail near the lake.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000154,
+            "modality": "text-marks",
+            "tokens": 431,
+            "latency_s": 1.4
+          },
+          {
+            "index": 7,
+            "url": "/create",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Save button to submit the new post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000157,
+            "modality": "text-marks",
+            "tokens": 459,
+            "latency_s": 2.83
+          },
+          {
+            "index": 8,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Weekend hike' with body 'Trail near the lake.' has been successfully created and is visible on the page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000177,
+            "modality": "text-marks",
+            "tokens": 499,
+            "latency_s": 2.01
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 4 created with the requested values",
+        "seconds": 33.0,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-2-1-update",
+      "kind": "update",
+      "instruction": "Log in with username 'barbara' and password 'pw-498873'. Update the post titled 'Birthday ideas' by changing its body to 'Cake and balloons.'",
+      "twin": {
+        "task_id": "flaskr-synth-2-1-update",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Enter username 'barbara' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000103,
+            "modality": "text-marks",
+            "tokens": 272,
+            "latency_s": 1.39
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-498873",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000119,
+            "modality": "text-marks",
+            "tokens": 314,
+            "latency_s": 1.35
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000125,
+            "modality": "text-marks",
+            "tokens": 351,
+            "latency_s": 16.1
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the 'Edit' link for the 'Birthday ideas' post to open its edit page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000134,
+            "modality": "text-marks",
+            "tokens": 361,
+            "latency_s": 1.37
+          },
+          {
+            "index": 4,
+            "url": "/1/update",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Cake and balloons.",
+              "reason": "Update the post body to 'Cake and balloons.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000151,
+            "modality": "text-marks",
+            "tokens": 420,
+            "latency_s": 1.35
+          },
+          {
+            "index": 5,
+            "url": "/1/update",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Save the updated post body"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000148,
+            "modality": "text-marks",
+            "tokens": 438,
+            "latency_s": 1.3
+          },
+          {
+            "index": 6,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Edit link for the 'Birthday ideas' post to open its update page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000155,
+            "modality": "text-marks",
+            "tokens": 434,
+            "latency_s": 5.41
+          },
+          {
+            "index": 7,
+            "url": "/1/update",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post body was updated to 'Cake and balloons.' and saved."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000166,
+            "modality": "text-marks",
+            "tokens": 489,
+            "latency_s": 1.38
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 1 updated",
+        "seconds": 43.6,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-2-1-update",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the 'Log In' link to navigate to the login page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.9e-05,
+            "modality": "text-marks",
+            "tokens": 222,
+            "latency_s": 1.54
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Fill in the username field with 'barbara' as part of the login process."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000118,
+            "modality": "text-marks",
+            "tokens": 307,
+            "latency_s": 1.45
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-498873",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000125,
+            "modality": "text-marks",
+            "tokens": 335,
+            "latency_s": 1.56
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000131,
+            "modality": "text-marks",
+            "tokens": 372,
+            "latency_s": 1.27
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 3,
+              "value": "",
+              "reason": "Click the Edit link for the 'Birthday ideas' post to open its edit page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000139,
+            "modality": "text-marks",
+            "tokens": 380,
+            "latency_s": 1.53
+          },
+          {
+            "index": 5,
+            "url": "/1/update",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Cake and balloons.",
+              "reason": "Update the body of the 'Birthday ideas' post to 'Cake and balloons.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000163,
+            "modality": "text-marks",
+            "tokens": 448,
+            "latency_s": 1.66
+          },
+          {
+            "index": 6,
+            "url": "/1/update",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Save the updated post body"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000155,
+            "modality": "text-marks",
+            "tokens": 459,
+            "latency_s": 1.26
+          },
+          {
+            "index": 7,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Birthday ideas' has been updated with the body 'Cake and balloons.' and saved."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000161,
+            "modality": "text-marks",
+            "tokens": 455,
+            "latency_s": 5.43
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 1 updated",
+        "seconds": 28.9,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-2-2-delete",
+      "kind": "delete",
+      "instruction": "Log in with username 'barbara' and password 'pw-498873'. Delete the post titled 'Tax folder'.",
+      "twin": {
+        "task_id": "flaskr-synth-2-2-delete",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Enter the username 'barbara' into the Username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000101,
+            "modality": "text-marks",
+            "tokens": 261,
+            "latency_s": 1.51
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-498873",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000115,
+            "modality": "text-marks",
+            "tokens": 301,
+            "latency_s": 3.72
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000121,
+            "modality": "text-marks",
+            "tokens": 338,
+            "latency_s": 1.42
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click Edit on the 'Tax folder' post to proceed toward deleting it."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000126,
+            "modality": "text-marks",
+            "tokens": 343,
+            "latency_s": 1.28
+          },
+          {
+            "index": 4,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Tax folder'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000137,
+            "modality": "text-marks",
+            "tokens": 393,
+            "latency_s": 1.4
+          },
+          {
+            "index": 5,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Tax folder' post by accepting the browser confirmation dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000154,
+            "modality": "text-marks",
+            "tokens": 437,
+            "latency_s": 2.18
+          },
+          {
+            "index": 6,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Tax folder'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00016,
+            "modality": "text-marks",
+            "tokens": 459,
+            "latency_s": 1.54
+          },
+          {
+            "index": 7,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Tax folder' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000168,
+            "modality": "text-marks",
+            "tokens": 484,
+            "latency_s": 1.93
+          },
+          {
+            "index": 8,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 501,
+            "latency_s": 1.5
+          },
+          {
+            "index": 9,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to remove the 'Tax folder' post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000173,
+            "modality": "text-marks",
+            "tokens": 504,
+            "latency_s": 1.58
+          },
+          {
+            "index": 10,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Tax folder'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 496,
+            "latency_s": 1.39
+          },
+          {
+            "index": 11,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Tax folder' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000172,
+            "modality": "text-marks",
+            "tokens": 498,
+            "latency_s": 1.88
+          },
+          {
+            "index": 12,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 497,
+            "latency_s": 1.48
+          },
+          {
+            "index": 13,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 498,
+            "latency_s": 1.82
+          }
+        ],
+        "claimed_done": false,
+        "verified": false,
+        "reason": "target record 2 still exists",
+        "seconds": 47.3,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-2-2-delete",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the Log In link to access the login form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.2e-05,
+            "modality": "text-marks",
+            "tokens": 206,
+            "latency_s": 1.53
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "barbara",
+              "reason": "Enter username 'barbara' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000108,
+            "modality": "text-marks",
+            "tokens": 287,
+            "latency_s": 1.79
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-498873",
+              "reason": "Fill in the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000122,
+            "modality": "text-marks",
+            "tokens": 323,
+            "latency_s": 5.02
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as barbara"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000127,
+            "modality": "text-marks",
+            "tokens": 358,
+            "latency_s": 1.37
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Edit link for the post titled 'Tax folder' to proceed with deletion."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000134,
+            "modality": "text-marks",
+            "tokens": 366,
+            "latency_s": 1.72
+          },
+          {
+            "index": 5,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Tax folder'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000144,
+            "modality": "text-marks",
+            "tokens": 415,
+            "latency_s": 1.74
+          },
+          {
+            "index": 6,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000154,
+            "modality": "text-marks",
+            "tokens": 450,
+            "latency_s": 1.45
+          },
+          {
+            "index": 7,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Tax folder'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000166,
+            "modality": "text-marks",
+            "tokens": 480,
+            "latency_s": 1.42
+          },
+          {
+            "index": 8,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Tax folder'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000173,
+            "modality": "text-marks",
+            "tokens": 504,
+            "latency_s": 1.52
+          },
+          {
+            "index": 9,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Tax folder'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000174,
+            "modality": "text-marks",
+            "tokens": 507,
+            "latency_s": 2.03
+          },
+          {
+            "index": 10,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Tax folder' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000175,
+            "modality": "text-marks",
+            "tokens": 506,
+            "latency_s": 1.58
+          },
+          {
+            "index": 11,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Tax folder'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 497,
+            "latency_s": 1.42
+          },
+          {
+            "index": 12,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Tax folder'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000172,
+            "modality": "text-marks",
+            "tokens": 498,
+            "latency_s": 1.67
+          },
+          {
+            "index": 13,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click Delete button to delete the post titled 'Tax folder'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 500,
+            "latency_s": 1.54
+          }
+        ],
+        "claimed_done": false,
+        "verified": false,
+        "reason": "target record 2 still exists",
+        "seconds": 49.5,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-3-0-create",
+      "kind": "create",
+      "instruction": "Log in with username 'ada' and password 'pw-468286'. Create a new post titled 'Weekend hike' with body 'Trail starts at dawn.'",
+      "twin": {
+        "task_id": "flaskr-synth-3-0-create",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "ada",
+              "reason": "Enter username 'ada' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000101,
+            "modality": "text-marks",
+            "tokens": 268,
+            "latency_s": 1.27
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-468286",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000118,
+            "modality": "text-marks",
+            "tokens": 310,
+            "latency_s": 1.67
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form with username 'ada' and password 'pw-468286'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000136,
+            "modality": "text-marks",
+            "tokens": 360,
+            "latency_s": 1.52
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Click the 'New' link to create a new post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000126,
+            "modality": "text-marks",
+            "tokens": 351,
+            "latency_s": 1.5
+          },
+          {
+            "index": 4,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 2,
+              "value": "Weekend hike",
+              "reason": "Fill the title field with 'Weekend hike'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000134,
+            "modality": "text-marks",
+            "tokens": 371,
+            "latency_s": 1.54
+          },
+          {
+            "index": 5,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Trail starts at dawn.",
+              "reason": "Fill the post body field with the required text."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000145,
+            "modality": "text-marks",
+            "tokens": 405,
+            "latency_s": 1.31
+          },
+          {
+            "index": 6,
+            "url": "/create",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Save button to publish the new post titled 'Weekend hike' with body 'Trail starts at dawn.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000164,
+            "modality": "text-marks",
+            "tokens": 451,
+            "latency_s": 5.95
+          },
+          {
+            "index": 7,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Weekend hike' with body 'Trail starts at dawn.' has been successfully created and is visible on the page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 477,
+            "latency_s": 1.42
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 4 created with the requested values",
+        "seconds": 29.1,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-3-0-create",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Task requires logging in; click the Log In link to reach the login form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 9e-05,
+            "modality": "text-marks",
+            "tokens": 222,
+            "latency_s": 1.38
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "ada",
+              "reason": "Fill username field with 'ada'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000107,
+            "modality": "text-marks",
+            "tokens": 294,
+            "latency_s": 1.29
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-468286",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000124,
+            "modality": "text-marks",
+            "tokens": 331,
+            "latency_s": 2.86
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to log in with username ada and password pw-468286."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00014,
+            "modality": "text-marks",
+            "tokens": 379,
+            "latency_s": 1.36
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Already logged in as ada; click New to create a post titled 'Weekend hike' with body 'Trail starts at dawn.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000147,
+            "modality": "text-marks",
+            "tokens": 388,
+            "latency_s": 1.63
+          },
+          {
+            "index": 5,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 2,
+              "value": "Weekend hike",
+              "reason": "Fill the title field with 'Weekend hike'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00014,
+            "modality": "text-marks",
+            "tokens": 392,
+            "latency_s": 1.63
+          },
+          {
+            "index": 6,
+            "url": "/create",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Trail starts at dawn.",
+              "reason": "Fill the post body with the required text."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00015,
+            "modality": "text-marks",
+            "tokens": 425,
+            "latency_s": 2.61
+          },
+          {
+            "index": 7,
+            "url": "/create",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click Save to publish the new post"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000154,
+            "modality": "text-marks",
+            "tokens": 454,
+            "latency_s": 1.37
+          },
+          {
+            "index": 8,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Weekend hike' with body 'Trail starts at dawn.' has been created and is visible on the page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 497,
+            "latency_s": 1.79
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 4 created with the requested values",
+        "seconds": 30.7,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-3-1-update",
+      "kind": "update",
+      "instruction": "Log in with username 'ada' and password 'pw-468286'. Update the post titled 'Trip idea' by changing its body to 'Galway in autumn.'",
+      "twin": {
+        "task_id": "flaskr-synth-3-1-update",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "ada",
+              "reason": "Fill username field with ada"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 9.7e-05,
+            "modality": "text-marks",
+            "tokens": 263,
+            "latency_s": 1.43
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-468286",
+              "reason": "Fill in the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000118,
+            "modality": "text-marks",
+            "tokens": 310,
+            "latency_s": 1.34
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as user ada."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000124,
+            "modality": "text-marks",
+            "tokens": 346,
+            "latency_s": 1.25
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the 'Edit' link for the 'Trip idea' post to open its edit page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000132,
+            "modality": "text-marks",
+            "tokens": 357,
+            "latency_s": 1.73
+          },
+          {
+            "index": 4,
+            "url": "/2/update",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Galway in autumn.",
+              "reason": "Update the post body to 'Galway in autumn.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000147,
+            "modality": "text-marks",
+            "tokens": 411,
+            "latency_s": 1.53
+          },
+          {
+            "index": 5,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Save the updated post body"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000145,
+            "modality": "text-marks",
+            "tokens": 427,
+            "latency_s": 2.26
+          },
+          {
+            "index": 6,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Edit link for the 'Trip idea' post to open its edit page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000153,
+            "modality": "text-marks",
+            "tokens": 429,
+            "latency_s": 1.96
+          },
+          {
+            "index": 7,
+            "url": "/2/update",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Trip idea' has been updated with the body 'Galway in autumn.' and saved."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000169,
+            "modality": "text-marks",
+            "tokens": 484,
+            "latency_s": 1.75
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 2 updated",
+        "seconds": 26.0,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-3-1-update",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Task requires logging in first; mark 2 is the Log In link."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.9e-05,
+            "modality": "text-marks",
+            "tokens": 220,
+            "latency_s": 1.67
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "ada",
+              "reason": "Enter username 'ada' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00011,
+            "modality": "text-marks",
+            "tokens": 296,
+            "latency_s": 1.32
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-468286",
+              "reason": "Fill the password field with the given password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000124,
+            "modality": "text-marks",
+            "tokens": 330,
+            "latency_s": 1.36
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to authenticate as user ada."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00013,
+            "modality": "text-marks",
+            "tokens": 367,
+            "latency_s": 1.26
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Click the Edit link for the post titled 'Trip idea' to open its edit page."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000138,
+            "modality": "text-marks",
+            "tokens": 377,
+            "latency_s": 1.32
+          },
+          {
+            "index": 5,
+            "url": "/2/update",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "Galway in autumn.",
+              "reason": "Update the post body to 'Galway in autumn.'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000153,
+            "modality": "text-marks",
+            "tokens": 431,
+            "latency_s": 3.55
+          },
+          {
+            "index": 6,
+            "url": "/2/update",
+            "action": {
+              "action": "click",
+              "mark": 4,
+              "value": "",
+              "reason": "Save the updated post body"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000151,
+            "modality": "text-marks",
+            "tokens": 448,
+            "latency_s": 1.38
+          },
+          {
+            "index": 7,
+            "url": "/",
+            "action": {
+              "action": "done",
+              "value": "",
+              "reason": "The post titled 'Trip idea' has been updated with the body 'Galway in autumn.' and the change was saved."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000161,
+            "modality": "text-marks",
+            "tokens": 452,
+            "latency_s": 1.59
+          }
+        ],
+        "claimed_done": true,
+        "verified": true,
+        "reason": "record 2 updated",
+        "seconds": 27.4,
+        "false_pass": false
+      }
+    },
+    {
+      "task_id": "flaskr-synth-3-2-delete",
+      "kind": "delete",
+      "instruction": "Log in with username 'ada' and password 'pw-468286'. Delete the post titled 'Groceries'.",
+      "twin": {
+        "task_id": "flaskr-synth-3-2-delete",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "ada",
+              "reason": "Enter username 'ada' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 9.8e-05,
+            "modality": "text-marks",
+            "tokens": 258,
+            "latency_s": 1.45
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-468286",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000114,
+            "modality": "text-marks",
+            "tokens": 299,
+            "latency_s": 1.89
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit the login form to log in as user ada."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000121,
+            "modality": "text-marks",
+            "tokens": 337,
+            "latency_s": 1.34
+          },
+          {
+            "index": 3,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 3,
+              "value": "",
+              "reason": "Click the 'Edit' link for the 'Groceries' post to access its edit page where deletion can be performed."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000135,
+            "modality": "text-marks",
+            "tokens": 353,
+            "latency_s": 1.48
+          },
+          {
+            "index": 4,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Groceries'"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00014,
+            "modality": "text-marks",
+            "tokens": 402,
+            "latency_s": 2.06
+          },
+          {
+            "index": 5,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser confirmation dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000158,
+            "modality": "text-marks",
+            "tokens": 446,
+            "latency_s": 1.42
+          },
+          {
+            "index": 6,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000159,
+            "modality": "text-marks",
+            "tokens": 463,
+            "latency_s": 1.27
+          },
+          {
+            "index": 7,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000164,
+            "modality": "text-marks",
+            "tokens": 485,
+            "latency_s": 1.45
+          },
+          {
+            "index": 8,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the post titled 'Groceries'."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000178,
+            "modality": "text-marks",
+            "tokens": 516,
+            "latency_s": 1.55
+          },
+          {
+            "index": 9,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 508,
+            "latency_s": 1.51
+          },
+          {
+            "index": 10,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser confirmation dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 508,
+            "latency_s": 1.4
+          },
+          {
+            "index": 11,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000176,
+            "modality": "text-marks",
+            "tokens": 508,
+            "latency_s": 1.46
+          },
+          {
+            "index": 12,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000177,
+            "modality": "text-marks",
+            "tokens": 512,
+            "latency_s": 1.56
+          },
+          {
+            "index": 13,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000177,
+            "modality": "text-marks",
+            "tokens": 513,
+            "latency_s": 2.6
+          }
+        ],
+        "claimed_done": false,
+        "verified": false,
+        "reason": "target record 3 still exists",
+        "seconds": 45.0,
+        "false_pass": false
+      },
+      "real": {
+        "task_id": "flaskr-synth-3-2-delete",
+        "policy": "nemotron",
+        "steps": [
+          {
+            "index": 0,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 2,
+              "value": "",
+              "reason": "Task requires logging in first; click the Log In link to reach the login form."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 8.8e-05,
+            "modality": "text-marks",
+            "tokens": 212,
+            "latency_s": 1.4
+          },
+          {
+            "index": 1,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 3,
+              "value": "ada",
+              "reason": "Enter username 'ada' into the username field."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000106,
+            "modality": "text-marks",
+            "tokens": 285,
+            "latency_s": 1.53
+          },
+          {
+            "index": 2,
+            "url": "/auth/login",
+            "action": {
+              "action": "fill",
+              "mark": 4,
+              "value": "pw-468286",
+              "reason": "Fill the password field with the provided password."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000121,
+            "modality": "text-marks",
+            "tokens": 320,
+            "latency_s": 1.51
+          },
+          {
+            "index": 3,
+            "url": "/auth/login",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Submit login form"
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000121,
+            "modality": "text-marks",
+            "tokens": 350,
+            "latency_s": 2.12
+          },
+          {
+            "index": 4,
+            "url": "/",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Edit link for the Groceries post to proceed toward deleting it."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000133,
+            "modality": "text-marks",
+            "tokens": 365,
+            "latency_s": 1.51
+          },
+          {
+            "index": 5,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Delete the post titled 'Groceries' by clicking the Delete button."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000151,
+            "modality": "text-marks",
+            "tokens": 429,
+            "latency_s": 1.27
+          },
+          {
+            "index": 6,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000163,
+            "modality": "text-marks",
+            "tokens": 466,
+            "latency_s": 1.37
+          },
+          {
+            "index": 7,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.00017,
+            "modality": "text-marks",
+            "tokens": 490,
+            "latency_s": 1.41
+          },
+          {
+            "index": 8,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser confirmation dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000179,
+            "modality": "text-marks",
+            "tokens": 515,
+            "latency_s": 1.45
+          },
+          {
+            "index": 9,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the 'Groceries' post."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000177,
+            "modality": "text-marks",
+            "tokens": 515,
+            "latency_s": 1.4
+          },
+          {
+            "index": 10,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion of the 'Groceries' post by accepting the browser dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000178,
+            "modality": "text-marks",
+            "tokens": 516,
+            "latency_s": 1.41
+          },
+          {
+            "index": 11,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click the Delete button to delete the Groceries post and accept the confirmation dialog."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000177,
+            "modality": "text-marks",
+            "tokens": 509,
+            "latency_s": 1.49
+          },
+          {
+            "index": 12,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Confirm deletion by accepting the browser dialog when prompted."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000171,
+            "modality": "text-marks",
+            "tokens": 503,
+            "latency_s": 1.76
+          },
+          {
+            "index": 13,
+            "url": "/3/update",
+            "action": {
+              "action": "click",
+              "mark": 5,
+              "value": "",
+              "reason": "Click Delete to remove the Groceries post; accept the confirmation dialog if it appears."
+            },
+            "ok": true,
+            "error": "",
+            "source": "nemotron-live",
+            "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+            "provider": "nvidia-api-catalog",
+            "cost_usd": 0.000179,
+            "modality": "text-marks",
+            "tokens": 515,
+            "latency_s": 1.54
+          }
+        ],
+        "claimed_done": false,
+        "verified": false,
+        "reason": "target record 3 still exists",
+        "seconds": 44.1,
+        "false_pass": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 391,
+  "completion_tokens": 38,
+  "total_tokens": 429,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000151,
+ "latency_s": 1.42,
+ "content": "{\"action\": \"click\", \"mark\": 5, \"value\": \"\", \"reason\": \"Delete the post titled 'Groceries' by clicking the Delete button.\"}"
+}

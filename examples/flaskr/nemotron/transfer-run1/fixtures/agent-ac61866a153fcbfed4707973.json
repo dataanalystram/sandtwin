@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 392,
+  "completion_tokens": 45,
+  "total_tokens": 437,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000158,
+ "latency_s": 1.51,
+ "content": "{\"action\": \"fill\", \"mark\": 3, \"value\": \"Galway in autumn.\", \"reason\": \"Update the body of the 'Trip idea' post to 'Galway in autumn.'\"}"
+}

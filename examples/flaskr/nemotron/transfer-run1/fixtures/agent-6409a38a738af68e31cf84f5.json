@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 223,
+  "completion_tokens": 37,
+  "total_tokens": 260,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.0001,
+ "latency_s": 1.37,
+ "content": "{\"action\": \"fill\", \"mark\": 3, \"value\": \"barbara\", \"reason\": \"Enter username 'barbara' into the username field.\"}"
+}

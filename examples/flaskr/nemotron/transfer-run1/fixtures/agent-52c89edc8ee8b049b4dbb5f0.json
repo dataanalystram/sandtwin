@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 337,
+  "completion_tokens": 51,
+  "total_tokens": 388,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000147,
+ "latency_s": 1.48,
+ "content": "{\"action\": \"click\", \"mark\": 2, \"value\": \"\", \"reason\": \"Already logged in as ada; click New to create a post titled 'Weekend hike' with body 'Trail starts at dawn.'\"}"
+}

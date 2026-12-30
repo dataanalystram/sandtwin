@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 369,
+  "completion_tokens": 43,
+  "total_tokens": 412,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000149,
+ "latency_s": 2.03,
+ "content": "{\"action\": \"click\", \"mark\": 3, \"value\": \"\", \"reason\": \"Click the 'Edit' link for the 'Band practice' post to navigate to its update page.\"}"
+}

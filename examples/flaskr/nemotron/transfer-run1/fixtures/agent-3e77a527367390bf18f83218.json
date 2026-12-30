@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 401,
+  "completion_tokens": 28,
+  "total_tokens": 429,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000146,
+ "latency_s": 1.29,
+ "content": "{\"action\": \"click\", \"mark\": 4, \"value\": \"\", \"reason\": \"Save the updated post body\"}"
+}

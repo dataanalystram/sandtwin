@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 456,
+  "completion_tokens": 44,
+  "total_tokens": 500,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000176,
+ "latency_s": 7.09,
+ "content": "{\"action\": \"done\", \"value\": \"\", \"reason\": \"The post titled 'Band practice' has been updated with the new body text 'Bring the spare cables and tuner.' and saved.\"}"
+}

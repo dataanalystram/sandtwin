@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 394,
+  "completion_tokens": 39,
+  "total_tokens": 433,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000153,
+ "latency_s": 1.43,
+ "content": "{\"action\": \"fill\", \"mark\": 3, \"value\": \"Receipts from April.\", \"reason\": \"Update the post body to 'Receipts from April.'\"}"
+}

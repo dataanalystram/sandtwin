@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 186,
+  "completion_tokens": 60,
+  "total_tokens": 246,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.00011,
+ "latency_s": 2.53,
+ "content": "{\"action\": \"click\", \"mark\": 2, \"value\": \"\", \"reason\": \"Task requires logging in with username 'radia' and password 'pw-907796'. The 'Log In' link is visible at mark [2].\"}"
+}

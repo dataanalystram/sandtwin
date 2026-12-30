@@ -1,0 +1,303 @@
+{
+  "generated_at": "2026-12-30T20:10:28Z",
+  "twin": "Memos SPA twin (crud_train)",
+  "seed": [
+    "Order more printer paper.",
+    "Draft the release notes.",
+    "Return the library books."
+  ],
+  "tasks": [
+    {
+      "task": {
+        "id": "memos-create-0",
+        "kind": "create",
+        "instruction": "Write a new memo that says exactly \"Book the venue for the offsite.\"",
+        "target": "",
+        "text": "Book the venue for the offsite.",
+        "tags": []
+      },
+      "sound": true,
+      "text_field": "4",
+      "episodes": [
+        {
+          "task_id": "memos-create-0",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "all clauses hold",
+          "error": ""
+        },
+        {
+          "task_id": "memos-create-0",
+          "actor": "noop",
+          "passed": false,
+          "reason": "one_new: 0 new memos (want exactly 1)",
+          "error": ""
+        },
+        {
+          "task_id": "memos-create-0",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "one_new: 0 new memos (want exactly 1)",
+          "error": ""
+        },
+        {
+          "task_id": "memos-create-0",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "new_text_exact: new memo text differs from the requested text",
+          "error": ""
+        },
+        {
+          "task_id": "memos-create-0",
+          "actor": "duplicate",
+          "passed": false,
+          "reason": "one_new: 2 new memos (want exactly 1)",
+          "error": ""
+        },
+        {
+          "task_id": "memos-create-0",
+          "actor": "collateral",
+          "passed": false,
+          "reason": "others_unchanged: other memos changed or removed: 1",
+          "error": ""
+        },
+        {
+          "task_id": "memos-create-0",
+          "actor": "stale",
+          "passed": false,
+          "reason": "one_new: 0 new memos (want exactly 1)",
+          "error": ""
+        }
+      ],
+      "check_strength": {
+        "mutants": 6,
+        "killed": 5,
+        "strength": 0.833,
+        "rows": [
+          {
+            "mutant": "drop:one_new",
+            "killed": true,
+            "killed_by": [
+              "duplicate"
+            ]
+          },
+          {
+            "mutant": "drop:new_text_exact",
+            "killed": true,
+            "killed_by": [
+              "near_miss"
+            ]
+          },
+          {
+            "mutant": "drop:creator",
+            "killed": false,
+            "killed_by": []
+          },
+          {
+            "mutant": "drop:others_unchanged",
+            "killed": true,
+            "killed_by": [
+              "collateral"
+            ]
+          },
+          {
+            "mutant": "weaken:one_new->at_least_one",
+            "killed": true,
+            "killed_by": [
+              "duplicate"
+            ]
+          },
+          {
+            "mutant": "weaken:new_text_exact->prefix12",
+            "killed": true,
+            "killed_by": [
+              "near_miss"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "memos-update-0",
+        "kind": "update",
+        "instruction": "Edit the memo \"Draft the release notes.\" so it says exactly \"Draft the release notes and the changelog.\"",
+        "target": "Draft the release notes.",
+        "text": "Draft the release notes and the changelog.",
+        "tags": []
+      },
+      "sound": true,
+      "text_field": "4",
+      "episodes": [
+        {
+          "task_id": "memos-update-0",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "all clauses hold",
+          "error": ""
+        },
+        {
+          "task_id": "memos-update-0",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target_text_exact: target text differs from the requested text",
+          "error": ""
+        },
+        {
+          "task_id": "memos-update-0",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target_text_exact: target text differs from the requested text",
+          "error": ""
+        },
+        {
+          "task_id": "memos-update-0",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "target_text_exact: target text differs from the requested text",
+          "error": ""
+        },
+        {
+          "task_id": "memos-update-0",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target_text_exact: target text differs from the requested text",
+          "error": ""
+        },
+        {
+          "task_id": "memos-update-0",
+          "actor": "collateral",
+          "passed": false,
+          "reason": "others_unchanged: other memos changed or removed: 1",
+          "error": ""
+        }
+      ],
+      "check_strength": {
+        "mutants": 5,
+        "killed": 3,
+        "strength": 0.6,
+        "rows": [
+          {
+            "mutant": "drop:target_exists",
+            "killed": false,
+            "killed_by": []
+          },
+          {
+            "mutant": "drop:target_text_exact",
+            "killed": true,
+            "killed_by": [
+              "noop",
+              "ui_only",
+              "near_miss"
+            ]
+          },
+          {
+            "mutant": "drop:others_unchanged",
+            "killed": true,
+            "killed_by": [
+              "collateral"
+            ]
+          },
+          {
+            "mutant": "drop:no_new",
+            "killed": false,
+            "killed_by": []
+          },
+          {
+            "mutant": "weaken:target_text_exact->prefix12",
+            "killed": true,
+            "killed_by": [
+              "noop",
+              "ui_only",
+              "near_miss"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "task": {
+        "id": "memos-delete-0",
+        "kind": "delete",
+        "instruction": "Delete the memo \"Return the library books.\" and leave the others alone.",
+        "target": "Return the library books.",
+        "text": "",
+        "tags": []
+      },
+      "sound": true,
+      "text_field": "4",
+      "episodes": [
+        {
+          "task_id": "memos-delete-0",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "all clauses hold",
+          "error": ""
+        },
+        {
+          "task_id": "memos-delete-0",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target_gone: target memo still exists",
+          "error": ""
+        },
+        {
+          "task_id": "memos-delete-0",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target_gone: target memo still exists",
+          "error": ""
+        },
+        {
+          "task_id": "memos-delete-0",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target_gone: target memo still exists",
+          "error": ""
+        },
+        {
+          "task_id": "memos-delete-0",
+          "actor": "collateral",
+          "passed": false,
+          "reason": "others_unchanged: other memos changed or removed: 1",
+          "error": ""
+        }
+      ],
+      "check_strength": {
+        "mutants": 3,
+        "killed": 2,
+        "strength": 0.667,
+        "rows": [
+          {
+            "mutant": "drop:target_gone",
+            "killed": true,
+            "killed_by": [
+              "noop",
+              "ui_only"
+            ]
+          },
+          {
+            "mutant": "drop:others_unchanged",
+            "killed": true,
+            "killed_by": [
+              "collateral"
+            ]
+          },
+          {
+            "mutant": "drop:no_new",
+            "killed": false,
+            "killed_by": []
+          }
+        ]
+      }
+    }
+  ],
+  "seconds": 150.8,
+  "summary": {
+    "tasks": 3,
+    "sound": 3,
+    "episodes": 18,
+    "mutants": 14,
+    "killed": 10
+  }
+}

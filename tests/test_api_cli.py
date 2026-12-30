@@ -11,10 +11,14 @@ from sandtwin.api import create_api
 def test_subjects_report_real_numbers_with_sources():
     c = TestClient(create_api("."))
     rows = {r["subject"]: r for r in c.get("/api/subjects").json()}
-    assert rows["flaskr"]["in_sample"] == {"passed": 20, "steps": 20}
-    assert rows["flaskr"]["held_out"] == {"passed": 24, "steps": 25}
+    pick = lambda r: {k: r[k] for k in ("passed", "steps")}  # noqa: E731
+    assert pick(rows["flaskr"]["in_sample"]) == {"passed": 20, "steps": 20}
+    assert pick(rows["flaskr"]["held_out"]) == {"passed": 24, "steps": 25}
     assert rows["flaskr"]["tasks"] == {"sound": 12, "rejected": 0}
-    assert rows["memos"]["in_sample"] == {"passed": 0, "steps": 10}
+    m = rows["memos"]
+    assert pick(m["form_twin"]) == {"passed": 0, "steps": 10}  # the honest "before"
+    assert pick(m["held_out"]) == {"passed": 13, "steps": 13} and m["held_out"]["text_exact"] == 13
+    assert pick(m["ablation_replay_only"]) == {"passed": 7, "steps": 13} and m["ablation_replay_only"]["text_exact"] == 3
     assert rows["flaskr"]["sources"]["held_out"] == "examples/flaskr/heldout/fidelity-replay.json"
 
 

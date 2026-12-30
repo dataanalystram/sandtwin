@@ -99,8 +99,9 @@ export default function App() {
   const [d, setD] = useState(null)
   const [err, setErr] = useState('')
   useEffect(() => {
-    Promise.all([get('/api/subjects'), get('/api/fidelity/flaskr/held_out'), get('/api/tasks/flaskr'), get('/api/episodes/flaskr')])
-      .then(([subjects, held, suite, eps]) => setD({ subjects, held, suite, eps }))
+    Promise.all([get('/api/subjects'), get('/api/fidelity/flaskr/held_out'), get('/api/tasks/flaskr'), get('/api/episodes/flaskr'),
+      get('/api/fidelity/memos/held_out')])
+      .then(([subjects, held, suite, eps, memosHeld]) => setD({ subjects, held, suite, eps, memosHeld }))
       .catch((e) => setErr(String(e)))
   }, [])
   if (err) return <main className="wrap"><Top /><p role="alert">Could not load results: {err}</p></main>
@@ -116,10 +117,22 @@ export default function App() {
           <Reading value={fl.held_out.passed} of={fl.held_out.steps} label="steps reproduce on the twin (held-out workflow)" source={fl.sources.held_out} />
           <Reading value={fl.in_sample.passed} of={fl.in_sample.steps} label="steps reproduce (in-sample)" source={fl.sources.in_sample} />
           <Reading value={fl.tasks.sound} of={fl.tasks.sound + fl.tasks.rejected} label="generated tasks passed the soundness gate" source={fl.sources.tasks} />
-          {me && <Reading value={me.in_sample.passed} of={me.in_sample.steps} label="Memos steps (SPA + binary RPC: not covered yet)" source={me.sources.in_sample} />}
         </div>
         <StepTable report={d.held} />
       </section>
+      {me && me.held_out && (
+        <section aria-labelledby="h-spa" className="bench">
+          <h2 id="h-spa">Bench · Memos (single-page app, binary protobuf RPC)</h2>
+          <p className="note">The twin serves Memos&apos; own recorded frontend and answers its RPC calls from recorded traffic. Held-out: built from one workflow, scored on another user, other memos and a reload, against the real app in the same browser.</p>
+          <div className="readings">
+            <Reading value={me.held_out.passed} of={me.held_out.steps} label="steps reproduce on the SPA twin (held-out workflow)" source={me.sources.held_out} />
+            <Reading value={me.ablation_replay_only.passed} of={me.ablation_replay_only.steps} label="ablation: replay recorded responses only (held-out)" source={me.sources.ablation_replay_only} />
+            <Reading value={me.form_twin.passed} of={me.form_twin.steps} label="before: the form-app twin on this SPA" source={me.sources.form_twin} />
+            <Reading value={me.in_sample.passed} of={me.in_sample.steps} label="steps reproduce (in-sample)" source={me.sources.in_sample} />
+          </div>
+          <StepTable report={d.memosHeld} />
+        </section>
+      )}
       <section aria-labelledby="h-tasks">
         <h2 id="h-tasks">Tasks · three-way soundness checks</h2>
         <Tasks suite={d.suite} />

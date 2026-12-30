@@ -5,7 +5,7 @@
 Endpoints (GET only; every name is checked against a fixed allow-list, never used as a raw path):
   /api/health                       → {"ok": true, "version"}
   /api/subjects                     → subjects with their headline numbers and source files
-  /api/fidelity/{subject}/{split}   → per-step fidelity report (split: in_sample | held_out)
+  /api/fidelity/{subject}/{split}   → per-step fidelity report (split: in_sample | held_out | form_twin | ablation_replay_only)
   /api/tasks/{subject}              → task suite with soundness checks
   /api/episodes/{subject}           → agent episodes (labelled by response source)
   /api/export/{subject}             → NeMo Gym export evidence (markdown)
@@ -33,8 +33,14 @@ FILES: dict[str, dict[str, str]] = {
         "episodes": "examples/flaskr/agent/episodes.json",
         "export": "exports/nemo_gym/sandtwin_flaskr/EVIDENCE.md",
     },
-    "memos": {"in_sample": "examples/memos/fidelity-replay.json"},
+    "memos": {
+        "form_twin": "examples/memos/fidelity-replay.json",  # the honest "before": form-app twin on an SPA
+        "in_sample": "examples/memos/spa/in_sample/fidelity-replay.json",
+        "held_out": "examples/memos/spa/heldout/fidelity-replay.json",
+        "ablation_replay_only": "examples/memos/spa/ablation_replay_only/fidelity-replay.json",
+    },
 }
+SPLITS = ("in_sample", "held_out", "form_twin", "ablation_replay_only")
 
 
 class RateLimiter:
@@ -95,10 +101,13 @@ def create_api(root: str | Path = ".", per_minute: int = 60) -> FastAPI:
         out = []
         for name, files in FILES.items():
             row: dict[str, Any] = {"subject": name, "sources": {}}
-            for split in ("in_sample", "held_out"):
+            for split in SPLITS:
                 if split in files and (root / files[split]).exists():
-                    s = load(name, split)["summary"]
-                    row[split] = {"passed": s["all_pass"], "steps": s["steps"]}
+                    rep = load(name, split)
+                    s = rep["summary"]
+                    exact = sum(st["text_sim"] >= 0.9995 for st in rep["steps"])
+                    row[split] = {"passed": s["all_pass"], "steps": s["steps"], "text_exact": exact,
+                                  "twin": s.get("twin", "form")}
                     row["sources"][split] = files[split]
             if "tasks" in files and (root / files["tasks"]).exists():
                 t = load(name, "tasks")
@@ -109,8 +118,8 @@ def create_api(root: str | Path = ".", per_minute: int = 60) -> FastAPI:
 
     @app.get("/api/fidelity/{subject}/{split}")
     def fidelity(subject: str, split: str) -> Any:
-        if split not in {"in_sample", "held_out"}:
-            raise HTTPException(400, "split must be in_sample or held_out")
+        if split not in SPLITS:
+            raise HTTPException(400, f"split must be one of {', '.join(SPLITS)}")
         return load(subject, split)
 
     @app.get("/api/tasks/{subject}")

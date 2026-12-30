@@ -120,14 +120,16 @@ def test_d5_every_reading_has_a_denominator(browser, base):
 
 def test_numbers_on_screen_match_the_api(browser, base):
     subj = {s["subject"]: s for s in httpx.get(api_base(base) + "/api/subjects", timeout=20, trust_env="127.0.0.1" not in base).json()}
-    held = subj["flaskr"]["held_out"]
+    held, memos = subj["flaskr"]["held_out"], subj["memos"]
     c, p, _ = open_page(browser, base)
     body = p.inner_text("main")
-    rows = p.locator("table.steps tbody tr").count()
+    rows = [p.locator(f"#{sec} ~ table.steps tbody tr").count() for sec in ("h-bench", "h-spa")]
     c.close()
     assert f"{held['passed']} / {held['steps']}" in body
     assert subj["flaskr"]["sources"]["held_out"] in body
-    assert rows == held["steps"]
+    for split in ("held_out", "ablation_replay_only", "form_twin"):
+        assert f"{memos[split]['passed']} / {memos[split]['steps']}" in body and memos["sources"][split] in body
+    assert rows == [held["steps"], memos["held_out"]["steps"]]
     assert "placeholder" in body.lower()  # honesty label: episodes are not model output
 
 

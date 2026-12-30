@@ -116,6 +116,7 @@ def summarize(steps: list[StepFidelity]) -> dict:
         "replayed": sum(s.replay_ok and s.route_match for s in steps),
         "visual_pass": sum(s.ssim >= 0.95 for s in steps),
         "text_pass": sum(s.text_sim >= 0.95 for s in steps),
+        "text_exact": sum(s.text_sim >= 0.9995 for s in steps),  # stricter than the 0.95 pass bar (a 1-word slip passes 0.95)
         "all_pass": sum(s.passed for s in steps),
         "ssim_mean": round(sum(s.ssim for s in steps) / n, 4),
         "ssim_min": round(min((s.ssim for s in steps), default=0.0), 4),

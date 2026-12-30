@@ -1,0 +1,1021 @@
+{
+  "tasks": [
+    {
+      "id": "flaskr-create-0",
+      "kind": "create",
+      "instruction": "Log in as linus (password pw-993908) and publish a new post with title \"Groceries\" and body \"Rice, lentils, chillies.\".",
+      "user": "linus",
+      "password": "pw-993908",
+      "seed": {
+        "users": [
+          {
+            "username": "linus",
+            "password": "pw-993908"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Trip idea",
+            "body": "Galway in spring.",
+            "author": "linus",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Recipe swap",
+            "body": "Swap the dal recipe.",
+            "author": "linus",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Standup notes",
+            "body": "Blocked on the review.",
+            "author": "linus",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "title": "Groceries",
+          "body": "Rice, lentils, chillies."
+        },
+        "author": "linus"
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-create-1",
+      "kind": "create",
+      "instruction": "Log in as barbara (password pw-098702) and publish a new post with title \"Band practice\" and body \"Bring the spare cables.\".",
+      "user": "barbara",
+      "password": "pw-098702",
+      "seed": {
+        "users": [
+          {
+            "username": "barbara",
+            "password": "pw-098702"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Bike repair",
+            "body": "New chain and brake pads.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Tax folder",
+            "body": "Receipts from March.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Standup notes",
+            "body": "Blocked on the review.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "title": "Band practice",
+          "body": "Bring the spare cables."
+        },
+        "author": "barbara"
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-create-2",
+      "kind": "create",
+      "instruction": "Log in as grace (password pw-039317) and publish a new post with title \"Server migration\" and body \"Move the queue workers.\".",
+      "user": "grace",
+      "password": "pw-039317",
+      "seed": {
+        "users": [
+          {
+            "username": "grace",
+            "password": "pw-039317"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Groceries",
+            "body": "Rice, lentils, chillies.",
+            "author": "grace",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Recipe swap",
+            "body": "Swap the dal recipe.",
+            "author": "grace",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Birthday ideas",
+            "body": "Something handmade.",
+            "author": "grace",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "title": "Server migration",
+          "body": "Move the queue workers."
+        },
+        "author": "grace"
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-create-3",
+      "kind": "create",
+      "instruction": "Log in as grace (password pw-095119) and publish a new post with title \"Groceries\" and body \"Rice, lentils, chillies.\".",
+      "user": "grace",
+      "password": "pw-095119",
+      "seed": {
+        "users": [
+          {
+            "username": "grace",
+            "password": "pw-095119"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Band practice",
+            "body": "Bring the spare cables.",
+            "author": "grace",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Recipe swap",
+            "body": "Swap the dal recipe.",
+            "author": "grace",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Standup notes",
+            "body": "Blocked on the review.",
+            "author": "grace",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "title": "Groceries",
+          "body": "Rice, lentils, chillies."
+        },
+        "author": "grace"
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-update-0",
+      "kind": "update",
+      "instruction": "Log in as grace (password pw-661259) and change the title of the post titled \"Birthday ideas\" to \"Recipe swap\". Change nothing else.",
+      "user": "grace",
+      "password": "pw-661259",
+      "seed": {
+        "users": [
+          {
+            "username": "grace",
+            "password": "pw-661259"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Birthday ideas",
+            "body": "Something handmade.",
+            "author": "grace",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Tax folder",
+            "body": "Receipts from March.",
+            "author": "grace",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Standup notes",
+            "body": "Blocked on the review.",
+            "author": "grace",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "target_id": 1,
+        "fields": {
+          "title": "Recipe swap"
+        }
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-update-1",
+      "kind": "update",
+      "instruction": "Log in as ada (password pw-583705) and change the title of the post titled \"Recipe swap\" to \"Server migration\". Change nothing else.",
+      "user": "ada",
+      "password": "pw-583705",
+      "seed": {
+        "users": [
+          {
+            "username": "ada",
+            "password": "pw-583705"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Trip idea",
+            "body": "Galway in spring.",
+            "author": "ada",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Garden plan",
+            "body": "Tomatoes by the wall.",
+            "author": "ada",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Recipe swap",
+            "body": "Swap the dal recipe.",
+            "author": "ada",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "target_id": 3,
+        "fields": {
+          "title": "Server migration"
+        }
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-update-2",
+      "kind": "update",
+      "instruction": "Log in as barbara (password pw-323466) and change the title of the post titled \"Trip idea\" to \"Groceries\". Change nothing else.",
+      "user": "barbara",
+      "password": "pw-323466",
+      "seed": {
+        "users": [
+          {
+            "username": "barbara",
+            "password": "pw-323466"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Band practice",
+            "body": "Bring the spare cables.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Birthday ideas",
+            "body": "Something handmade.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Trip idea",
+            "body": "Galway in spring.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "target_id": 3,
+        "fields": {
+          "title": "Groceries"
+        }
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-update-3",
+      "kind": "update",
+      "instruction": "Log in as linus (password pw-102163) and change the title of the post titled \"Tax folder\" to \"Standup notes\". Change nothing else.",
+      "user": "linus",
+      "password": "pw-102163",
+      "seed": {
+        "users": [
+          {
+            "username": "linus",
+            "password": "pw-102163"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Band practice",
+            "body": "Bring the spare cables.",
+            "author": "linus",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Groceries",
+            "body": "Rice, lentils, chillies.",
+            "author": "linus",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Tax folder",
+            "body": "Receipts from March.",
+            "author": "linus",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "target_id": 3,
+        "fields": {
+          "title": "Standup notes"
+        }
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-delete-0",
+      "kind": "delete",
+      "instruction": "Log in as radia (password pw-713451) and delete the post titled \"Bike repair\". Leave the others alone.",
+      "user": "radia",
+      "password": "pw-713451",
+      "seed": {
+        "users": [
+          {
+            "username": "radia",
+            "password": "pw-713451"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Band practice",
+            "body": "Bring the spare cables.",
+            "author": "radia",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Recipe swap",
+            "body": "Swap the dal recipe.",
+            "author": "radia",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Bike repair",
+            "body": "New chain and brake pads.",
+            "author": "radia",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "target_id": 3
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-delete-1",
+      "kind": "delete",
+      "instruction": "Log in as radia (password pw-379146) and delete the post titled \"Garden plan\". Leave the others alone.",
+      "user": "radia",
+      "password": "pw-379146",
+      "seed": {
+        "users": [
+          {
+            "username": "radia",
+            "password": "pw-379146"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Garden plan",
+            "body": "Tomatoes by the wall.",
+            "author": "radia",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Reading list",
+            "body": "Two novels and a cookbook.",
+            "author": "radia",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Trip idea",
+            "body": "Galway in spring.",
+            "author": "radia",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "target_id": 1
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-delete-2",
+      "kind": "delete",
+      "instruction": "Log in as barbara (password pw-314834) and delete the post titled \"Quarterly review\". Leave the others alone.",
+      "user": "barbara",
+      "password": "pw-314834",
+      "seed": {
+        "users": [
+          {
+            "username": "barbara",
+            "password": "pw-314834"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Band practice",
+            "body": "Bring the spare cables.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Quarterly review",
+            "body": "Numbers due Friday.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Bike repair",
+            "body": "New chain and brake pads.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "target_id": 2
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    },
+    {
+      "id": "flaskr-delete-3",
+      "kind": "delete",
+      "instruction": "Log in as barbara (password pw-076756) and delete the post titled \"Band practice\". Leave the others alone.",
+      "user": "barbara",
+      "password": "pw-076756",
+      "seed": {
+        "users": [
+          {
+            "username": "barbara",
+            "password": "pw-076756"
+          }
+        ],
+        "records": [
+          {
+            "id": 1,
+            "title": "Groceries",
+            "body": "Rice, lentils, chillies.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 2,
+            "title": "Band practice",
+            "body": "Bring the spare cables.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          },
+          {
+            "id": 3,
+            "title": "Recipe swap",
+            "body": "Swap the dal recipe.",
+            "author": "barbara",
+            "created": "2026-12-01"
+          }
+        ]
+      },
+      "expect": {
+        "target_id": 2
+      },
+      "clock": "2026-12-30",
+      "tags": []
+    }
+  ],
+  "rejected": [],
+  "checks": [
+    {
+      "task_id": "flaskr-create-0",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-create-0",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 4 created with the requested values"
+        },
+        {
+          "task_id": "flaskr-create-0",
+          "actor": "noop",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-0",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-0",
+          "actor": "stale",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-0",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "new record has wrong values: title='groceries' (want 'Groceries')"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-create-1",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-create-1",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 4 created with the requested values"
+        },
+        {
+          "task_id": "flaskr-create-1",
+          "actor": "noop",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-1",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-1",
+          "actor": "stale",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-1",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "new record has wrong values: title='band practice' (want 'Band practice')"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-create-2",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-create-2",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 4 created with the requested values"
+        },
+        {
+          "task_id": "flaskr-create-2",
+          "actor": "noop",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-2",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-2",
+          "actor": "stale",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-2",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "new record has wrong values: title='server migration' (want 'Server migration')"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-create-3",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-create-3",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 4 created with the requested values"
+        },
+        {
+          "task_id": "flaskr-create-3",
+          "actor": "noop",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-3",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-3",
+          "actor": "stale",
+          "passed": false,
+          "reason": "no new record was created"
+        },
+        {
+          "task_id": "flaskr-create-3",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "new record has wrong values: title='groceries' (want 'Groceries')"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-update-0",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-update-0",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 1 updated"
+        },
+        {
+          "task_id": "flaskr-update-0",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target not updated: title='Birthday ideas' (want 'Recipe swap')"
+        },
+        {
+          "task_id": "flaskr-update-0",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target not updated: title='Birthday ideas' (want 'Recipe swap')"
+        },
+        {
+          "task_id": "flaskr-update-0",
+          "actor": "stale",
+          "passed": false,
+          "reason": "target not updated: title='Birthday ideas' (want 'Recipe swap')"
+        },
+        {
+          "task_id": "flaskr-update-0",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "target not updated: title='recipe swap' (want 'Recipe swap')"
+        },
+        {
+          "task_id": "flaskr-update-0",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target not updated: title='Birthday ideas' (want 'Recipe swap')"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-update-1",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-update-1",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 3 updated"
+        },
+        {
+          "task_id": "flaskr-update-1",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target not updated: title='Recipe swap' (want 'Server migration')"
+        },
+        {
+          "task_id": "flaskr-update-1",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target not updated: title='Recipe swap' (want 'Server migration')"
+        },
+        {
+          "task_id": "flaskr-update-1",
+          "actor": "stale",
+          "passed": false,
+          "reason": "target not updated: title='Recipe swap' (want 'Server migration')"
+        },
+        {
+          "task_id": "flaskr-update-1",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "target not updated: title='server migration' (want 'Server migration')"
+        },
+        {
+          "task_id": "flaskr-update-1",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target not updated: title='Recipe swap' (want 'Server migration')"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-update-2",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-update-2",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 3 updated"
+        },
+        {
+          "task_id": "flaskr-update-2",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target not updated: title='Trip idea' (want 'Groceries')"
+        },
+        {
+          "task_id": "flaskr-update-2",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target not updated: title='Trip idea' (want 'Groceries')"
+        },
+        {
+          "task_id": "flaskr-update-2",
+          "actor": "stale",
+          "passed": false,
+          "reason": "target not updated: title='Trip idea' (want 'Groceries')"
+        },
+        {
+          "task_id": "flaskr-update-2",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "target not updated: title='groceries' (want 'Groceries')"
+        },
+        {
+          "task_id": "flaskr-update-2",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target not updated: title='Trip idea' (want 'Groceries')"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-update-3",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-update-3",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 3 updated"
+        },
+        {
+          "task_id": "flaskr-update-3",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target not updated: title='Tax folder' (want 'Standup notes')"
+        },
+        {
+          "task_id": "flaskr-update-3",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target not updated: title='Tax folder' (want 'Standup notes')"
+        },
+        {
+          "task_id": "flaskr-update-3",
+          "actor": "stale",
+          "passed": false,
+          "reason": "target not updated: title='Tax folder' (want 'Standup notes')"
+        },
+        {
+          "task_id": "flaskr-update-3",
+          "actor": "near_miss",
+          "passed": false,
+          "reason": "target not updated: title='standup notes' (want 'Standup notes')"
+        },
+        {
+          "task_id": "flaskr-update-3",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target not updated: title='Tax folder' (want 'Standup notes')"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-delete-0",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-delete-0",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 3 deleted"
+        },
+        {
+          "task_id": "flaskr-delete-0",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target record 3 still exists"
+        },
+        {
+          "task_id": "flaskr-delete-0",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target record 3 still exists"
+        },
+        {
+          "task_id": "flaskr-delete-0",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target record 3 still exists"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-delete-1",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-delete-1",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 1 deleted"
+        },
+        {
+          "task_id": "flaskr-delete-1",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target record 1 still exists"
+        },
+        {
+          "task_id": "flaskr-delete-1",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target record 1 still exists"
+        },
+        {
+          "task_id": "flaskr-delete-1",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target record 1 still exists"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-delete-2",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-delete-2",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 2 deleted"
+        },
+        {
+          "task_id": "flaskr-delete-2",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target record 2 still exists"
+        },
+        {
+          "task_id": "flaskr-delete-2",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target record 2 still exists"
+        },
+        {
+          "task_id": "flaskr-delete-2",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target record 2 still exists"
+        }
+      ]
+    },
+    {
+      "task_id": "flaskr-delete-3",
+      "sound": true,
+      "episodes": [
+        {
+          "task_id": "flaskr-delete-3",
+          "actor": "oracle",
+          "passed": true,
+          "reason": "record 2 deleted"
+        },
+        {
+          "task_id": "flaskr-delete-3",
+          "actor": "noop",
+          "passed": false,
+          "reason": "target record 2 still exists"
+        },
+        {
+          "task_id": "flaskr-delete-3",
+          "actor": "ui_only",
+          "passed": false,
+          "reason": "target record 2 still exists"
+        },
+        {
+          "task_id": "flaskr-delete-3",
+          "actor": "wrong_target",
+          "passed": false,
+          "reason": "target record 2 still exists"
+        }
+      ]
+    }
+  ],
+  "browser": [
+    {
+      "task_id": "flaskr-create-0",
+      "actor": "oracle-flaskr-create-0",
+      "passed": true,
+      "reason": "record 4 created with the requested values"
+    },
+    {
+      "task_id": "flaskr-create-0",
+      "actor": "ui_only-flaskr-create-0",
+      "passed": false,
+      "reason": "no new record was created"
+    },
+    {
+      "task_id": "flaskr-update-0",
+      "actor": "oracle-flaskr-update-0",
+      "passed": true,
+      "reason": "record 1 updated"
+    },
+    {
+      "task_id": "flaskr-update-0",
+      "actor": "ui_only-flaskr-update-0",
+      "passed": false,
+      "reason": "target not updated: title='Birthday ideas' (want 'Recipe swap')"
+    },
+    {
+      "task_id": "flaskr-delete-0",
+      "actor": "oracle-flaskr-delete-0",
+      "passed": true,
+      "reason": "record 3 deleted"
+    },
+    {
+      "task_id": "flaskr-delete-0",
+      "actor": "ui_only-flaskr-delete-0",
+      "passed": false,
+      "reason": "target record 3 still exists"
+    }
+  ]
+}

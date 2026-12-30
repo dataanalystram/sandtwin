@@ -235,8 +235,13 @@ def route_regex(route: str) -> re.Pattern[str]:
     return re.compile("^" + re.escape(route).replace(re.escape("{id}"), r"(?P<id>\d+)") + "$")
 
 
-def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, prefix: str = "", secret: str | None = None):
-    """FastAPI app serving one twin. ``prefix`` is the mount path when several twins share a host."""
+def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, prefix: str = "", secret: str | None = None,
+                    control_token: str | None = None):
+    """FastAPI app serving one twin. ``prefix`` is the mount path when several twins share a host.
+
+    ``control_token``: when set, ``/__twin/state`` and ``/__twin/reset`` require header ``X-Twin-Control``.
+    The agent's browser never has it, so an agent cannot peek at the verifier's state or reset its way
+    to a pass (reward-hacking guard)."""
     twin_dir = Path(twin_dir)
     spec = TwinSpec.from_json((twin_dir / "twinspec.json").read_text())
     store = TwinStore(Path(data_dir or (twin_dir / "data")), spec.fields)
@@ -293,12 +298,21 @@ def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, pr
     def health() -> dict[str, Any]:
         return {"ok": True, "app": spec.app, "entity": spec.entity, "fields": spec.fields}
 
+    def control_ok(req: Request) -> bool:
+        if not control_token:
+            return True
+        return hmac.compare_digest(req.headers.get("x-twin-control", ""), control_token)
+
     @app.get("/__twin/state")
     def state(request: Request) -> JSONResponse:
+        if not control_ok(request):
+            return JSONResponse({"error": "control token required"}, status_code=403)
         return JSONResponse(store.state(sid_of(request)))
 
     @app.post("/__twin/reset")
     async def reset(request: Request) -> JSONResponse:
+        if not control_ok(request):
+            return JSONResponse({"error": "control token required"}, status_code=403)
         sid = sid_of(request)
         try:
             body = await request.json()

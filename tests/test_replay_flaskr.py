@@ -33,3 +33,16 @@ def test_held_out_flaskr_replay_24_of_25_and_the_miss_is_the_unseen_anon_home(tm
     misses = [st for st in rep["steps"] if not st["passed"]]
     # known gap: the anonymous home page was never recorded, so after logout the twin sends you to /auth/login
     assert all(m["index"] == 24 and m["twin_route"] == "/auth/login" for m in misses), misses
+
+
+def test_browser_oracle_passes_and_browser_fake_success_fails(tmp_path):
+    out = tmp_path / "suite"
+    p = subprocess.run([sys.executable, "-m", "sandtwin.tasks", "--rec", "examples/flaskr/recording", "--out", str(out),  # nosec B603
+                        "--browser"], capture_output=True, text=True, timeout=85)
+    assert p.returncode == 0, p.stderr[-2000:]
+    suite = json.loads((out / "suite.json").read_text())
+    assert len(suite["tasks"]) == 12 and suite["rejected"] == []
+    b = suite["browser"]
+    assert len(b) == 6
+    assert all(e["passed"] for e in b if e["actor"].startswith("oracle-"))
+    assert not any(e["passed"] for e in b if e["actor"].startswith("ui_only-"))

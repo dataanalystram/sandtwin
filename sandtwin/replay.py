@@ -39,7 +39,8 @@ def replay(rec_dir: str | Path, workflow: Workflow, out_dir: str | Path, max_ste
     with start_twin(twin_dir, data_dir=out / "twin-data", log_dir=out) as srv:
         # freeze the twin's clock at the recording date so dates shown on pages match the original
         clock = Recording.load(rec_dir / "recording.json").created_at[:10] or None
-        r = httpx.post(srv.url + "/__twin/reset", json={"clock": clock} if clock else {}, timeout=5, trust_env=False)
+        r = httpx.post(srv.url + "/__twin/reset", json={"clock": clock} if clock else {}, timeout=5, trust_env=False,
+                       headers=srv.control_headers())
         r.raise_for_status()
         record(workflow, srv.url, out / "replay", app_name="twin", idle_timeout_ms=idle_timeout_ms, max_steps=max_steps)
     steps = compare(rec_dir, out / "replay")

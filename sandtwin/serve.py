@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import secrets
 import signal
 import socket
 import subprocess  # nosec B404 - fixed argv, no shell
@@ -37,6 +38,13 @@ class Server:
     proc: subprocess.Popen
     url: str
     log_path: Path
+    control_token: str = ""
+
+    def control_headers(self, sid: str = "default") -> dict[str, str]:
+        h = {"X-Twin-Sid": sid}
+        if self.control_token:
+            h["X-Twin-Control"] = self.control_token
+        return h
 
     @property
     def pid(self) -> int:
@@ -79,7 +87,8 @@ def wait_ready(url: str, timeout: float = 20.0, proc: subprocess.Popen | None = 
     raise TimeoutError(f"{url} not ready after {timeout}s ({last})")
 
 
-def _spawn(argv: list[str], url: str, ready_path: str, log_dir: Path | None, env: dict[str, str] | None, timeout: float) -> Server:
+def _spawn(argv: list[str], url: str, ready_path: str, log_dir: Path | None, env: dict[str, str] | None, timeout: float,
+           control_token: str = "") -> Server:
     log_dir = Path(log_dir or tempfile.mkdtemp(prefix="sdtw_srv_"))
     log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / f"server-{url.rsplit(':', 1)[1]}.log"
@@ -87,7 +96,7 @@ def _spawn(argv: list[str], url: str, ready_path: str, log_dir: Path | None, env
     proc = subprocess.Popen(argv, stdout=fh, stderr=subprocess.STDOUT, cwd=ROOT, env={**os.environ, **(env or {})},  # nosec B603
                             start_new_session=True)
     fh.close()
-    srv = Server(proc, url, log_path)
+    srv = Server(proc, url, log_path, control_token)
     try:
         wait_ready(url + ready_path, timeout, proc)
     except Exception:
@@ -102,7 +111,8 @@ def start_twin(twin_dir: str | Path, data_dir: str | Path | None = None, port: i
     argv = [sys.executable, "-m", "sandtwin.serve", "twin", "--dir", str(Path(twin_dir).resolve()), "--port", str(port)]
     if data_dir:
         argv += ["--data", str(Path(data_dir).resolve())]
-    return _spawn(argv, f"http://127.0.0.1:{port}", "/__twin/health", log_dir, None, timeout)
+    token = secrets.token_urlsafe(24)  # passed by env, never on argv (argv is visible in ps)
+    return _spawn(argv, f"http://127.0.0.1:{port}", "/__twin/health", log_dir, {"SANDTWIN_CONTROL_TOKEN": token}, timeout, token)
 
 
 def start_flaskr(db: str | Path | None = None, port: int | None = None, log_dir: Path | None = None, timeout: float = 20.0) -> Server:
@@ -129,7 +139,8 @@ def main(argv: list[str] | None = None) -> None:
 
         from .twin import create_twin_app
 
-        app = create_twin_app(a.dir, a.data, secret=os.environ.get("SANDTWIN_SECRET"))
+        app = create_twin_app(a.dir, a.data, secret=os.environ.get("SANDTWIN_SECRET"),
+                              control_token=os.environ.get("SANDTWIN_CONTROL_TOKEN") or None)
         print(f"twin on http://127.0.0.1:{port}", flush=True)
         uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
     else:

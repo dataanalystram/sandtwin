@@ -21,7 +21,16 @@ def twin(tmp_path_factory):
 
 
 def _client(srv, sid):
-    return httpx.Client(base_url=srv.url, headers={"X-Twin-Sid": sid}, timeout=5.0, follow_redirects=False, trust_env=False)
+    return httpx.Client(base_url=srv.url, headers=srv.control_headers(sid), timeout=5.0, follow_redirects=False, trust_env=False)
+
+
+def test_control_endpoints_need_the_token(twin):
+    """Reward-hacking guard: the agent's browser has no control token, so it can't read state or reset."""
+    with httpx.Client(base_url=twin.url, timeout=5.0, trust_env=False) as anon:
+        assert anon.get("/__twin/state").status_code == 403
+        assert anon.post("/__twin/reset", json={}).status_code == 403
+        assert anon.post("/__twin/reset", json={}, headers={"X-Twin-Control": "guess"}).status_code == 403
+        assert anon.get("/__twin/health").status_code == 200
 
 
 def test_register_login_create_shows_in_state_and_page(twin):

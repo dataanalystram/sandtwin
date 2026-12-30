@@ -4,13 +4,15 @@
     "replayed": 10,
     "visual_pass": 10,
     "text_pass": 10,
+    "text_exact": 10,
     "all_pass": 10,
     "ssim_mean": 1.0,
     "ssim_min": 1.0,
     "text_sim_mean": 1.0,
-    "seconds": 12.9,
+    "seconds": 11.4,
     "twin": "spa (recorded frontend + faked RPC backend), mode=full",
     "reference": "examples/memos/spa/train/recording",
+    "twin_url": "local process",
     "coverage_gaps": [],
     "twin_state": {
       "collections": {

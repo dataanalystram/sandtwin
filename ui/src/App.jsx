@@ -131,7 +131,9 @@ export default function App() {
             <Reading value={me.ablation_replay_only.passed} of={me.ablation_replay_only.steps} label="ablation: replay recorded responses only (held-out)" source={me.sources.ablation_replay_only} />
             <Reading value={me.form_twin.passed} of={me.form_twin.steps} label="before: the form-app twin on this SPA" source={me.sources.form_twin} />
             <Reading value={me.in_sample.passed} of={me.in_sample.steps} label="steps reproduce (in-sample)" source={me.sources.in_sample} />
+            {me.deployed && <Reading value={me.deployed.passed} of={me.deployed.steps} label="the public twin, scored over the internet (held-out)" source={me.sources.deployed} />}
           </div>
+          <p className="note">Try the twin yourself (your own private session; free instance, first load can take ~50 s): <a className="link" href="https://sandtwin-memos-twin.onrender.com/">sandtwin-memos-twin.onrender.com</a></p>
           <StepTable report={d.memosHeld} />
         </section>
       )}

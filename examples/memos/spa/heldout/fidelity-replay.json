@@ -4,13 +4,15 @@
     "replayed": 13,
     "visual_pass": 13,
     "text_pass": 13,
+    "text_exact": 13,
     "all_pass": 13,
     "ssim_mean": 1.0,
     "ssim_min": 1.0,
     "text_sim_mean": 1.0,
-    "seconds": 31.0,
+    "seconds": 27.8,
     "twin": "spa (recorded frontend + faked RPC backend), mode=full",
     "reference": "live re-recording in this environment",
+    "twin_url": "local process",
     "coverage_gaps": [],
     "twin_state": {
       "collections": {

@@ -5,7 +5,7 @@
 Endpoints (GET only; every name is checked against a fixed allow-list, never used as a raw path):
   /api/health                       → {"ok": true, "version"}
   /api/subjects                     → subjects with their headline numbers and source files
-  /api/fidelity/{subject}/{split}   → per-step fidelity report (split: in_sample | held_out | form_twin | ablation_replay_only)
+  /api/fidelity/{subject}/{split}   → per-step fidelity report (split: in_sample | held_out | form_twin | ablation_replay_only | deployed)
   /api/tasks/{subject}              → task suite with soundness checks
   /api/episodes/{subject}           → agent episodes (labelled by response source)
   /api/export/{subject}             → NeMo Gym export evidence (markdown)
@@ -39,9 +39,10 @@ FILES: dict[str, dict[str, str]] = {
         "in_sample": "examples/memos/spa/in_sample/fidelity-replay.json",
         "held_out": "examples/memos/spa/heldout/fidelity-replay.json",
         "ablation_replay_only": "examples/memos/spa/ablation_replay_only/fidelity-replay.json",
+        "deployed": "examples/memos/spa/deployed/fidelity-replay.json",  # the public Render twin, scored over the internet
     },
 }
-SPLITS = ("in_sample", "held_out", "form_twin", "ablation_replay_only")
+SPLITS = ("in_sample", "held_out", "form_twin", "ablation_replay_only", "deployed")
 
 
 class RateLimiter:

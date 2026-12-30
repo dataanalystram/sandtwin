@@ -33,13 +33,21 @@ PII_LOCATE_JS = r"""
 }
 """
 
-# DOM-quiet settle: SPAs keep rendering after the network goes idle (e.g. a list re-rendered from a cache update).
-# Snapshots wait until the DOM has not changed for 300 ms (max 2 s), the same rule on the real app and the twin.
+# Settle rule before each snapshot, the same on the real app and the twin: no fetch() in flight and the DOM unchanged
+# for 300 ms (max 8 s). Playwright's "networkidle" never fires on apps that hold an event stream open (Memos /api/sse),
+# and SPAs keep rendering after the last response (e.g. a list re-rendered from a cache update).
 DOM_QUIET_JS = """
 window.__sdtwLastMut = performance.now();
+window.__sdtwInflight = 0;
 new MutationObserver(() => { window.__sdtwLastMut = performance.now(); })
   .observe(document, {subtree: true, childList: true, attributes: true, characterData: true});
+const __sdtwFetch = window.fetch;
+window.fetch = function (...args) {
+  window.__sdtwInflight++;
+  return __sdtwFetch.apply(this, args).finally(() => { window.__sdtwInflight--; window.__sdtwLastMut = performance.now(); });
+};
 """
+SETTLED_JS = "() => window.__sdtwInflight === 0 && performance.now() - (window.__sdtwLastMut || 0) > 300"
 
 MAX_BODY = 200_000  # bytes kept per request/response body
 
@@ -47,6 +55,19 @@ MAX_BODY = 200_000  # bytes kept per request/response body
 def chromium_path() -> str | None:
     p = os.environ.get("CHROMIUM_PATH", "/usr/bin/chromium")
     return p if Path(p).exists() else None
+
+
+def egress_proxy(url: str) -> dict[str, str] | None:
+    """Playwright proxy settings for a non-local URL when the machine sits behind HTTPS_PROXY (user:pass@host:port)."""
+    host = urlparse(url).hostname or ""
+    raw = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    if not raw or host in ("127.0.0.1", "localhost"):
+        return None
+    u = urlparse(raw)
+    px = {"server": f"{u.scheme}://{u.hostname}:{u.port}"}
+    if u.username:
+        px.update(username=u.username, password=u.password or "")
+    return px
 
 
 def relativize(url: str, base_url: str) -> str:
@@ -184,7 +205,7 @@ def record(
     events: list[dict[str, Any]] = []
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=chromium_path(), args=["--no-sandbox"])
+        browser = pw.chromium.launch(executable_path=chromium_path(), args=["--no-sandbox"], proxy=egress_proxy(base_url))
         ctx = browser.new_context(viewport={"width": viewport[0], "height": viewport[1]}, device_scale_factor=1)
         if trace:  # raw trace is unredacted: local debugging only, never uploaded
             ctx.tracing.start(screenshots=True, snapshots=True)
@@ -238,7 +259,7 @@ def record(
                 except Exception:  # noqa: BLE001 - long-polling apps never go idle
                     time.sleep(0.3)
                 try:
-                    page.wait_for_function("() => performance.now() - (window.__sdtwLastMut || 0) > 300", timeout=2000, polling=100)
+                    page.wait_for_function(SETTLED_JS, timeout=8000, polling=100)
                 except Exception:  # noqa: BLE001 - an animated page never goes quiet; snapshot anyway
                     pass
             except Exception as e:  # noqa: BLE001 - recorded as a failed step, not a crash

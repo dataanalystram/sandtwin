@@ -32,3 +32,4 @@ table.steps { width: 100%; border-collapse: collapse; font-size: 14px; }
 .stamp-big { margin-top: 8px; display: inline-block; border: 2px solid var(--signal); color: var(--signal-ink); font: 700 14px var(--mono); padding: 4px 8px; letter-spacing: 0.06em; }
 .note { color: var(--muted); } .foot { margin-top: 48px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
 @media (max-width: 640px) { .task { grid-template-columns: 1fr; } .steps th:nth-child(3), .steps td:nth-child(3) { display: none; } }
+.link { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }

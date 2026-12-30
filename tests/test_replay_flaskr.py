@@ -46,3 +46,18 @@ def test_browser_oracle_passes_and_browser_fake_success_fails(tmp_path):
     assert len(b) == 6
     assert all(e["passed"] for e in b if e["actor"].startswith("oracle-"))
     assert not any(e["passed"] for e in b if e["actor"].startswith("ui_only-"))
+
+
+def test_agent_runner_recorded_mode_pass_false_pass_and_recovery(tmp_path):
+    """Scripted placeholder responses (NOT model output): correct run, a false pass, and recovery from a bad action."""
+    out = tmp_path / "ag"
+    p = subprocess.run([sys.executable, "-m", "sandtwin.agent", "--rec", "examples/flaskr/recording", "--out", str(out),  # nosec B603
+                        "--responses", "examples/flaskr/agent/placeholder-responses.jsonl",
+                        "--tasks", "flaskr-create-0,flaskr-update-0,flaskr-delete-0"], capture_output=True, text=True, timeout=85)
+    assert p.returncode == 0, p.stderr[-2000:]
+    eps = {e["task_id"]: e for e in json.loads((out / "episodes.json").read_text())}
+    assert eps["flaskr-create-0"]["verified"] and not eps["flaskr-create-0"]["false_pass"]
+    assert eps["flaskr-update-0"]["claimed_done"] and not eps["flaskr-update-0"]["verified"] and eps["flaskr-update-0"]["false_pass"]
+    d = eps["flaskr-delete-0"]
+    assert d["verified"] and any(not s["ok"] and "does not exist" in s["error"] for s in d["steps"])
+    assert all(s["source"] == "scripted-placeholder" for e in eps.values() for s in e["steps"])

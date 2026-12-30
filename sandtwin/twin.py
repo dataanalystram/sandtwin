@@ -24,7 +24,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from jinja2 import Environment
 
-from .infer import TwinSpec, css_path, norm_route, select_path, sig, text_nodes
+from .infer import TwinSpec, route_id, select_path, sig, text_nodes
+from .workflow import Recording
 
 LB, RB = "\x00LB\x00", "\x00RB\x00"
 SLOT = re.compile(r"⟦(\w+)⟧")
@@ -59,13 +60,47 @@ def page_key(route: str, authed: bool) -> str:
     return f"{slug}.{'auth' if authed else 'anon'}"
 
 
+def _slot_detail(soup: BeautifulSoup, rid: int, prefill: dict[str, str]) -> None:
+    """On a per-record page (route with {id}), the snapshot hard-codes ONE record: its id in links and
+    form actions, and its field values in headings. Turn both into slots so /2/update shows record 2
+    and its Delete form posts to /2/delete (found by the replay: the twin deleted the wrong record)."""
+    id_re = re.compile(rf"(?<=/){rid}(?=/|$|\?|#)")
+    for el in soup.find_all(True):
+        for attr in ("href", "action", "formaction"):
+            v = el.get(attr)
+            if isinstance(v, str) and id_re.search(v):
+                el[attr] = id_re.sub("⟦id⟧", v)
+    values: dict[str, str] = {}
+    for path, fld in prefill.items():
+        el = select_path(soup, path)
+        if el is None:
+            continue
+        v = el.get_text() if el.name == "textarea" else (el.get("value") or "")
+        if len(v.strip()) >= 3:
+            values[fld] = v
+    for t in text_nodes(soup):
+        if t.parent is not None and t.parent.name in ("textarea", "option", "title"):
+            continue
+        new = str(t)
+        for fld, v in sorted(values.items(), key=lambda kv: -len(kv[1])):
+            if v in new:
+                new = new.replace(v, f"⟦{fld}⟧")
+        if new != str(t):
+            t.replace_with(NavigableString(new))
+
+
 def compile_twin(rec_dir: str | Path, spec: TwinSpec, out_dir: str | Path) -> Path:
     rec_dir, out = Path(rec_dir), Path(out_dir)
     (out / "templates").mkdir(parents=True, exist_ok=True)
     tpl = spec.items
+    rec = Recording.load(rec_dir / "recording.json")
     for pv in spec.pages:
         soup = BeautifulSoup((rec_dir / pv.dom_file).read_text(), "html.parser")
         _escape_braces(soup)
+        if "{id}" in pv.route:
+            rid = route_id(rec.steps[pv.step].url_after)
+            if rid is not None:
+                _slot_detail(soup, rid, spec.edit_prefill.get(pv.route, {}))
         loop_html = ""
         if tpl and pv.route == tpl.route:
             par = select_path(soup, tpl.container_path)
@@ -152,18 +187,21 @@ class TwinStore:
             f"""
             CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS records (id INTEGER PRIMARY KEY AUTOINCREMENT{', ' + cols if cols else ''});
+            CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
             CREATE TABLE IF NOT EXISTS log (seq INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, action TEXT, record_id INTEGER, before TEXT, after TEXT);
             """
         )
         c.commit()
 
-    def reset(self, sid: str, seed: dict[str, Any] | None = None) -> None:
+    def reset(self, sid: str, seed: dict[str, Any] | None = None, clock: str | None = None) -> None:
         with self.lock:
             p = self._path(sid)
             if p.exists():
                 p.unlink()
             c = self.conn(sid)
             seed = seed or {}
+            if clock:
+                c.execute("INSERT INTO meta (k, v) VALUES ('clock', ?)", (clock,))
             for u in seed.get("users", []):
                 c.execute("INSERT INTO users (username, password_hash) VALUES (?, ?)", (u["username"], _hash(u["password"])))
             for r in seed.get("records", []):
@@ -273,7 +311,10 @@ def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, pr
             return JSONResponse({"error": "seed.users and seed.records must be lists"}, status_code=400)
         if len(seed.get("records", [])) > 500 or len(seed.get("users", [])) > 100:
             return JSONResponse({"error": "seed too large"}, status_code=413)
-        store.reset(sid, seed)
+        clock = body.get("clock")
+        if clock is not None and not (isinstance(clock, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", clock)):
+            return JSONResponse({"error": "clock must be YYYY-MM-DD"}, status_code=400)
+        store.reset(sid, seed, clock)
         return with_sid(JSONResponse({"ok": True, "sid": sid}), sid)
 
     @app.api_route("/{path:path}", methods=["GET", "POST"])
@@ -346,7 +387,8 @@ def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, pr
             return RedirectResponse(prefix + (login_route or "/"), status_code=302)
         if sub.kind == "create":
             vals = {f: form.get(f, "") for f in sub.field_map}
-            vals.update({"author": user, "created": date.today().isoformat()})
+            frozen = conn.execute("SELECT v FROM meta WHERE k = 'clock'").fetchone()
+            vals.update({"author": user, "created": frozen["v"] if frozen else date.today().isoformat()})
             cols = [f for f in store.fields if f in vals]
             cur = conn.execute(f'INSERT INTO records ({", ".join(chr(34) + c + chr(34) for c in cols)}) VALUES ({", ".join("?" * len(cols))})', [vals[c] for c in cols])
             conn.execute("INSERT INTO log (ts, action, record_id, before, after) VALUES (?, 'create', ?, NULL, ?)", (now, cur.lastrowid, json.dumps(vals)))

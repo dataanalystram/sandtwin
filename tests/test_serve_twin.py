@@ -71,3 +71,26 @@ def test_flaskr_starts_and_stops_by_pid(tmp_path):
     finally:
         srv.stop()
     assert srv.proc.poll() is not None
+
+
+def test_detail_page_is_bound_to_its_own_record(twin):
+    """Regression: /2/update showed record 1's title and its Delete form posted to /1/delete."""
+    with _client(twin, "detail") as c:
+        c.post("/__twin/reset", json={"seed": {"users": [{"username": "ada", "password": "pw-123456"}], "records": [
+            {"id": 1, "title": "First post", "body": "b1", "author": "ada", "created": "2026-01-01"},
+            {"id": 2, "title": "Second post", "body": "b2", "author": "ada", "created": "2026-01-02"}]}})
+        c.post("/auth/login", data={"username": "ada", "password": "pw-123456"})
+        html = c.get("/2/update").text
+        assert 'Edit "Second post"' in html and "First post" not in html
+        assert 'action="/2/delete"' in html and "/1/delete" not in html
+        assert c.post("/2/delete").status_code == 302
+        assert [r["id"] for r in c.get("/__twin/state").json()["records"]] == [1]
+
+
+def test_clock_freezes_created_date_and_is_validated(twin):
+    with _client(twin, "clock") as c:
+        assert c.post("/__twin/reset", json={"clock": "30-12-2026"}).status_code == 400
+        c.post("/__twin/reset", json={"clock": "2026-12-30", "seed": {"users": [{"username": "ada", "password": "pw-123456"}]}})
+        c.post("/auth/login", data={"username": "ada", "password": "pw-123456"})
+        c.post("/create", data={"title": "dated", "body": "x"})
+        assert c.get("/__twin/state").json()["records"][0]["created"] == "2026-12-30"

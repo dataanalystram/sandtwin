@@ -127,8 +127,14 @@ def record(
     app_name: str = "app",
     viewport: tuple[int, int] = (1280, 800),
     trace: bool = False,
+    idle_timeout_ms: int = 5000,
+    max_steps: int | None = None,
 ) -> Recording:
-    """Run ``workflow`` against ``base_url`` and write a redacted recording to ``out_dir``."""
+    """Run ``workflow`` against ``base_url`` and write a redacted recording to ``out_dir``.
+
+    ``idle_timeout_ms`` caps the network-idle wait after each action (use ~1500 on twins, which
+    have no background traffic). ``max_steps`` replays only a prefix, for debugging in pieces.
+    """
     from playwright.sync_api import sync_playwright
 
     out = Path(out_dir)
@@ -149,7 +155,7 @@ def record(
         page.on("response", net.on_response)
         page.on("dialog", lambda d: (events.append({"type": "dialog", "text": d.message[:200]}), d.accept()))
 
-        for i, st in enumerate(workflow.steps):
+        for i, st in enumerate(workflow.steps[:max_steps]):
             url_before = page.url
             events.clear()
             ok, err = True, ""
@@ -176,7 +182,7 @@ def record(
                     elif st.action == "press":
                         loc.press(st.value or "Enter")
                 try:
-                    page.wait_for_load_state("networkidle", timeout=5000)
+                    page.wait_for_load_state("networkidle", timeout=idle_timeout_ms)
                 except Exception:  # noqa: BLE001 - long-polling apps never go idle
                     time.sleep(0.3)
             except Exception as e:  # noqa: BLE001 - recorded as a failed step, not a crash

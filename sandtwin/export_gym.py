@@ -239,6 +239,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", default="exports/nemo_gym")
     ap.add_argument("--work", default="/tmp/sdtw_export")
     a = ap.parse_args(argv)
+    from .serve import exit_on_sigterm
+
+    exit_on_sigterm()
     print(json.dumps(export(a.rec, a.gym, a.name, a.out, a.work)))
 
 

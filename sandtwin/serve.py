@@ -122,6 +122,42 @@ def start_flaskr(db: str | Path | None = None, port: int | None = None, log_dir:
     return _spawn(argv, f"http://127.0.0.1:{port}", "/auth/login", log_dir, None, timeout)
 
 
+def start_memos(binary: str | Path | None = None, data_dir: str | Path | None = None, port: int | None = None,
+                log_dir: Path | None = None, timeout: float = 30.0) -> Server:
+    """Memos (MIT, usememos/memos) single binary as a second demo subject. Default port 5230 if free."""
+    binary = Path(binary or os.environ.get("MEMOS_BIN", ROOT.parent / "tools" / "memos" / "memos"))
+    if not binary.exists():
+        raise FileNotFoundError(f"memos binary not found at {binary} (set MEMOS_BIN)")
+    if port is None:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            port = 5230 if s.connect_ex(("127.0.0.1", 5230)) != 0 else free_port()
+    data = Path(data_dir or tempfile.mkdtemp(prefix="sdtw_memos_"))
+    data.mkdir(parents=True, exist_ok=True)
+    argv = [str(binary), "--addr", "127.0.0.1", "--port", str(port), "--data", str(data), "--config-apply", "off",
+            "--rate-limit=false", "--log-level", "warn"]
+    return _spawn(argv, f"http://127.0.0.1:{port}", "/", log_dir, None, timeout)
+
+
+def exit_on_sigterm() -> None:
+    """Turn SIGTERM (what `timeout` sends) into SystemExit so `with start_twin(...)` blocks stop their servers."""
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit(143)))
+
+
+def _die_with_parent() -> None:
+    """Child-side guard: if the process that started us dies (even by SIGKILL), exit instead of lingering."""
+    import threading
+
+    parent = os.getppid()
+
+    def watch() -> None:
+        while True:
+            time.sleep(1.0)
+            if os.getppid() != parent:
+                os._exit(0)
+
+    threading.Thread(target=watch, daemon=True).start()
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="sandtwin.serve")
     sub = ap.add_subparsers(dest="kind", required=True)
@@ -137,6 +173,7 @@ def main(argv: list[str] | None = None) -> None:
     if a.kind == "twin":
         import uvicorn
 
+        _die_with_parent()
         from .twin import create_twin_app
 
         app = create_twin_app(a.dir, a.data, secret=os.environ.get("SANDTWIN_SECRET"),

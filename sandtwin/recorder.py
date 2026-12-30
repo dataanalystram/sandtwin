@@ -83,6 +83,33 @@ def _evaluate_settled(page, script: str, tries: int = 6):  # noqa: ANN001
     raise RuntimeError(f"page never settled: {last}")
 
 
+TEXT_TYPES = ("json", "x-www-form-urlencoded", "text/")
+
+
+def request_body(req) -> Any:  # noqa: ANN001 - playwright Request (or a test double)
+    """Parsed text body, or a size-only stub for binary bodies.
+
+    Binary bodies (e.g. Connect/gRPC ``application/proto`` in Memos) are NEVER stored: text redaction cannot see
+    inside them, and Memos' sign-up request carries the password in clear inside the protobuf. Playwright's
+    ``post_data`` also raises UnicodeDecodeError on them, which used to abort the step.
+    """
+    try:
+        raw = req.post_data_buffer
+    except Exception:  # noqa: BLE001
+        return None
+    if not raw:
+        return None
+    ctype = (req.headers.get("content-type") or "").lower()
+    if len(raw) > MAX_BODY:
+        return {"_omitted": "too large", "bytes": len(raw), "content_type": ctype}
+    if any(t in ctype for t in TEXT_TYPES) or not ctype:
+        try:
+            return _form_body(raw.decode("utf-8"))
+        except UnicodeDecodeError:
+            pass
+    return {"_binary": True, "bytes": len(raw), "content_type": ctype}
+
+
 class StepNetwork:
     """Collects same-origin document/xhr/fetch traffic for the current step."""
 
@@ -110,7 +137,7 @@ class StepNetwork:
                 "url": req.url,
                 "status": resp.status,
                 "resource_type": req.resource_type,
-                "request_body": _form_body(req.post_data or "") if req.post_data and len(req.post_data) <= MAX_BODY else None,
+                "request_body": request_body(req),
                 "response_json": body,
             }
         )
@@ -129,6 +156,7 @@ def record(
     trace: bool = False,
     idle_timeout_ms: int = 5000,
     max_steps: int | None = None,
+    action_timeout_ms: int = 30000,
 ) -> Recording:
     """Run ``workflow`` against ``base_url`` and write a redacted recording to ``out_dir``.
 
@@ -151,6 +179,7 @@ def record(
         ctx.expose_binding("__sandtwin_push", lambda source, ev: events.append(ev))
         ctx.add_init_script(RECORDER_JS)
         page = ctx.new_page()
+        page.set_default_timeout(action_timeout_ms)  # twins: a missing element should fail fast, not hang 30 s
         net = StepNetwork(base_url)
         page.on("response", net.on_response)
         page.on("dialog", lambda d: (events.append({"type": "dialog", "text": d.message[:200]}), d.accept()))
@@ -190,7 +219,7 @@ def record(
 
             snap = _evaluate_settled(page, SNAPSHOT_JS)
             dom_file = f"steps/{i:03d}.html"
-            (out / dom_file).write_text(red.text(snap["html"]))
+            (out / dom_file).write_text(red.html(snap["html"]))
             shot_file = f"steps/{i:03d}.png"
             try:
                 sels = _evaluate_settled(page, PII_LOCATE_JS)
@@ -261,19 +290,25 @@ def main(argv: list[str] | None = None) -> None:
     python -m sandtwin.recorder --url http://127.0.0.1:PORT --workflow W.json --out DIR"""
     import argparse
 
-    from .serve import start_flaskr
+    from .serve import start_flaskr, start_memos
 
     ap = argparse.ArgumentParser(prog="sandtwin.recorder")
     ap.add_argument("--workflow", required=True)
     ap.add_argument("--out", required=True)
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--app", choices=["flaskr"])
+    g.add_argument("--app", choices=["flaskr", "memos"])
     g.add_argument("--url")
     ap.add_argument("--name", default="app")
     a = ap.parse_args(argv)
+    from .serve import exit_on_sigterm
+
+    exit_on_sigterm()
     wf = Workflow.load(a.workflow)
     if a.url:
         rec = record(wf, a.url, a.out, app_name=a.name)
+    elif a.app == "memos":
+        with start_memos(data_dir=Path(a.out).resolve().parent / "memos-data", log_dir=Path(a.out).resolve().parent) as srv:
+            rec = record(wf, srv.url, a.out, app_name="memos", idle_timeout_ms=2500)
     else:
         with start_flaskr(Path(a.out).resolve().parent / "flaskr.sqlite", log_dir=Path(a.out).resolve().parent) as srv:
             rec = record(wf, srv.url, a.out, app_name="flaskr")

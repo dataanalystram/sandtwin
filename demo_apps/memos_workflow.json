@@ -1,0 +1,16 @@
+{
+  "name": "memos-signup-and-two-memos",
+  "description": "Memos 26.11.3 (MIT): create the admin account, dismiss the welcome guide, write two memos.",
+  "steps": [
+    {"action": "goto", "url": "/"},
+    {"action": "fill", "selector": "input[type=\"text\"]", "value": "ada"},
+    {"action": "fill", "selector": "input[type=\"password\"]", "value": "correct-horse-42"},
+    {"action": "click", "selector": "button[type=\"submit\"]"},
+    {"action": "click", "selector": "[role=\"dialog\"] button:has-text(\"Skip\")"},
+    {"action": "click", "selector": ".memo-editor-root"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Ship the twin builder by Friday."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Two veggie wraps for lunch."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"}
+  ]
+}

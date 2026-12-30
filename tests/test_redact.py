@@ -48,3 +48,16 @@ def test_unspaced_phone_numbers_are_redacted():
     # things that must survive: dates, short ids, years, a 16-digit non-Luhn order number
     for keep in ("2026-12-30", "order 12345", "in 2027", "order 4111111111111112", "v1.2.3"):
         assert Redactor().text(keep) == keep
+
+
+def test_html_redaction_keeps_svg_geometry_but_redacts_text_and_attributes():
+    """Regression from Memos: SVG path numbers were turned into [PHONE_n]/[CARD_n]."""
+    d = "M126 35 C142 26 162 27 178 35 C195 44 204 63 204 84 C205 104 197 130 4111 1111 1111 1111"
+    html = (f'<svg viewBox="0 0 320 240"><path d="{d}"/></svg><p>call 0899472197</p>'
+            '<a href="mailto:ada@example.com" title="+353 89 947 2197">mail</a><input value="z@z.co">')
+    r = Redactor()
+    out = r.html(html)
+    assert d in out and 'viewbox="0 0 320 240"' in out.lower()
+    for leak in ("0899472197", "ada@example.com", "947 2197", "z@z.co"):
+        assert leak not in out
+    assert "[PHONE_" in out and "[EMAIL_" in out

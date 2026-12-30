@@ -25,6 +25,11 @@ _PHONE = re.compile(r"(?<![\w])(?:\+\d{1,3}[ .-]?)?(?:\(\d{2,4}\)[ .-]?)?\d{2,4}
 _PHONE_UNSPACED = re.compile(r"(?<![\w+])(?:\+\d{10,14}|0\d{8,10})(?![\w])")
 _IPV4 = re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b")
 
+# SVG/geometry attributes are pure numbers; text redaction turned Memos' SVG path data into [PHONE_n]/[CARD_n]
+# (34 + 5 false positives on one recording) and broke the drawing. They cannot carry user data, so they are skipped.
+GEOMETRY_ATTRS = {"d", "points", "viewbox", "transform", "x", "y", "x1", "x2", "y1", "y2", "cx", "cy", "r", "rx", "ry",
+                  "fx", "fy", "width", "height", "offset", "stroke-dasharray", "stroke-dashoffset", "stroke-width",
+                  "gradienttransform", "patterntransform"}
 SENSITIVE_HEADERS = {"authorization", "cookie", "set-cookie", "x-api-key", "proxy-authorization", "x-csrf-token"}
 SENSITIVE_FIELD_HINTS = ("password", "passwd", "secret", "token", "otp", "cvv", "cvc", "ssn", "pin")
 
@@ -83,6 +88,28 @@ class Redactor:
         s = _PHONE_UNSPACED.sub(lambda m: self._token("PHONE", m.group(0)), s)
         s = _IPV4.sub(lambda m: self._token("IP", m.group(0)), s)
         return s
+
+    def html(self, markup: str) -> str:
+        """Redact an HTML snapshot structurally: text nodes and attribute values, but not <style>/<script>
+        bodies or numeric geometry attributes (see GEOMETRY_ATTRS)."""
+        from bs4 import BeautifulSoup, NavigableString
+
+        soup = BeautifulSoup(markup, "html.parser")
+        for t in soup.find_all(string=True):
+            if t.parent is not None and t.parent.name in ("style", "script"):
+                continue
+            new = self.text(str(t))
+            if new != str(t):
+                t.replace_with(NavigableString(new))
+        for el in soup.find_all(True):
+            for k, v in list(el.attrs.items()):
+                if k.lower() in GEOMETRY_ATTRS:
+                    continue
+                if isinstance(v, str):
+                    el[k] = self.text(v)
+                elif isinstance(v, list):
+                    el[k] = [self.text(x) for x in v]
+        return str(soup)
 
     def headers(self, headers: dict[str, str]) -> dict[str, str]:
         return {k: ("[REDACTED]" if k.lower() in SENSITIVE_HEADERS else self.text(v)) for k, v in headers.items()}

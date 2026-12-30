@@ -298,6 +298,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--browser", action="store_true", help="also run oracle + ui_only in Chromium for one task per kind")
     a = ap.parse_args(argv)
+    from .serve import exit_on_sigterm
+
+    exit_on_sigterm()
     out = Path(a.out)
     spec = infer(a.rec)
     compile_twin(a.rec, spec, out / "twin")

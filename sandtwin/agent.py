@@ -286,6 +286,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--tasks", default="")
     ap.add_argument("--max-steps", type=int, default=20)
     a = ap.parse_args(argv)
+    from .serve import exit_on_sigterm
+
+    exit_on_sigterm()
     if bool(a.responses) == bool(a.live):
         ap.error("choose exactly one of --responses (recorded) or --live")
     if a.live:

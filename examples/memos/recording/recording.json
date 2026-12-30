@@ -1,0 +1,747 @@
+{
+  "app": "memos",
+  "workflow": "memos-signup-and-two-memos",
+  "base_url": "http://127.0.0.1:5230",
+  "viewport": [
+    1280,
+    800
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "action": "goto",
+      "selector": "/",
+      "value": "",
+      "url_before": "about:blank",
+      "url_after": "/auth/signup",
+      "title": "Memos",
+      "dom_file": "steps/000.html",
+      "screenshot_file": "steps/000.png",
+      "events": [],
+      "network": [
+        {
+          "method": "GET",
+          "url": "/",
+          "status": 200,
+          "resource_type": "document",
+          "request_body": null,
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.InstanceService/GetInstanceProfile",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": null,
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.InstanceService/BatchGetInstanceSettings",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 27,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.InstanceService/GetInstanceSetting",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 26,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.AuthService/RefreshToken",
+          "status": 401,
+          "resource_type": "fetch",
+          "request_body": null,
+          "response_json": {
+            "code": "unauthenticated",
+            "message": "refresh token not found"
+          }
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 1,
+      "action": "fill",
+      "selector": "input[type=\"text\"]",
+      "value": "ada",
+      "url_before": "/auth/signup",
+      "url_after": "/auth/signup",
+      "title": "Memos",
+      "dom_file": "steps/001.html",
+      "screenshot_file": "steps/001.png",
+      "events": [],
+      "network": [],
+      "input_type": "text",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "selector": "input[type=\"password\"]",
+      "value": "[SECRET_1]",
+      "url_before": "/auth/signup",
+      "url_after": "/auth/signup",
+      "title": "Memos",
+      "dom_file": "steps/002.html",
+      "screenshot_file": "steps/002.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/auth/signup",
+          "t": 1798654431280,
+          "value": "ada",
+          "selector": "#signup-username",
+          "tag": "input",
+          "name": "",
+          "input_type": "text",
+          "text": "ada",
+          "box": [
+            501,
+            398,
+            278,
+            30
+          ]
+        }
+      ],
+      "network": [],
+      "input_type": "password",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 3,
+      "action": "click",
+      "selector": "button[type=\"submit\"]",
+      "value": "",
+      "url_before": "/auth/signup",
+      "url_after": "/auth/signup",
+      "title": "Memos",
+      "dom_file": "steps/003.html",
+      "screenshot_file": "steps/003.png",
+      "events": [
+        {
+          "type": "fill",
+          "url": "/auth/signup",
+          "t": 1798654431457,
+          "value": "",
+          "selector": "#signup-password",
+          "tag": "input",
+          "name": "",
+          "input_type": "password",
+          "text": "[SECRET_1]",
+          "box": [
+            501,
+            470,
+            254,
+            30
+          ]
+        },
+        {
+          "type": "click",
+          "url": "/auth/signup",
+          "t": 1798654431459,
+          "selector": "button:text-is(\"Create admin account\")",
+          "tag": "button",
+          "name": "",
+          "input_type": "submit",
+          "text": "Create admin account",
+          "box": [
+            489,
+            517,
+            302,
+            32
+          ]
+        },
+        {
+          "type": "submit",
+          "url": "/auth/signup",
+          "t": 1798654431460,
+          "method": "get",
+          "action": "http://127.0.0.1:5230/auth/signup",
+          "selector": "#root > div > main > div:nth-of-type(1) > div:nth-of-type(2) > form",
+          "tag": "form",
+          "name": "",
+          "input_type": "",
+          "text": "Username\nPassword\nCreate admin account",
+          "box": [
+            489,
+            373,
+            302,
+            176
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/CreateUser",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 27,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 4,
+      "action": "click",
+      "selector": "[role=\"dialog\"] button:has-text(\"Skip\")",
+      "value": "",
+      "url_before": "/auth/signup",
+      "url_after": "/",
+      "title": "Memos",
+      "dom_file": "steps/004.html",
+      "screenshot_file": "steps/004.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798654432634,
+          "selector": "button:text-is(\"Skip\")",
+          "tag": "button",
+          "name": "",
+          "input_type": "button",
+          "text": "Skip",
+          "box": [
+            449,
+            633,
+            44,
+            24
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/memos.api.AuthService/SignIn",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 25,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.AuthService/GetCurrentUser",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": null,
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/ListUserSettings",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 11,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.InstanceService/GetInstanceProfile",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": null,
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.InstanceService/GetInstanceProfile",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": null,
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.InstanceService/BatchGetInstanceSettings",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 27,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "GET",
+          "url": "/api/sse",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": null,
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/ListMemoViews",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 11,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 11,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/ListUserNotifications",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 11,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.SpaceService/ListSpaces",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 3,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/ListUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 59,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.MemoService/ListMemos",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 85,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 27,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 5,
+      "action": "click",
+      "selector": ".memo-editor-root",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/",
+      "title": "Memos",
+      "dom_file": "steps/005.html",
+      "screenshot_file": "steps/005.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798654432930,
+          "selector": "#root > div > main > section > div > div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > p",
+          "tag": "p",
+          "name": "",
+          "input_type": "",
+          "text": "",
+          "box": [
+            457,
+            37,
+            638,
+            24
+          ]
+        }
+      ],
+      "network": [],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 6,
+      "action": "fill",
+      "selector": ".memo-editor-root",
+      "value": "Ship the twin builder by Friday.",
+      "url_before": "/",
+      "url_after": "/",
+      "title": "Memos",
+      "dom_file": "steps/006.html",
+      "screenshot_file": "steps/006.png",
+      "events": [],
+      "network": [],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 7,
+      "action": "click",
+      "selector": "button:has-text(\"Save\")",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/",
+      "title": "Memos",
+      "dom_file": "steps/007.html",
+      "screenshot_file": "steps/007.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798654433258,
+          "selector": "#base-ui-_r_37_",
+          "tag": "button",
+          "name": "",
+          "input_type": "button",
+          "text": "Save",
+          "box": [
+            1037,
+            77,
+            58,
+            28
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/memos.api.MemoService/CreateMemo",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 39,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/ListUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 59,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 27,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 11,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.MemoService/ListMemos",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 85,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/ListUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 59,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 27,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 11,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 8,
+      "action": "fill",
+      "selector": ".memo-editor-root",
+      "value": "Two veggie wraps for lunch.",
+      "url_before": "/",
+      "url_after": "/",
+      "title": "Memos",
+      "dom_file": "steps/008.html",
+      "screenshot_file": "steps/008.png",
+      "events": [],
+      "network": [],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "index": 9,
+      "action": "click",
+      "selector": "button:has-text(\"Save\")",
+      "value": "",
+      "url_before": "/",
+      "url_after": "/",
+      "title": "Memos",
+      "dom_file": "steps/009.html",
+      "screenshot_file": "steps/009.png",
+      "events": [
+        {
+          "type": "click",
+          "url": "/",
+          "t": 1798654433795,
+          "selector": "#base-ui-_r_37_",
+          "tag": "button",
+          "name": "",
+          "input_type": "button",
+          "text": "Save",
+          "box": [
+            1037,
+            77,
+            58,
+            28
+          ]
+        }
+      ],
+      "network": [
+        {
+          "method": "POST",
+          "url": "/memos.api.MemoService/CreateMemo",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 34,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.MemoService/ListMemos",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 85,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/ListUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 59,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 27,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 11,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.MemoService/ListMemos",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 85,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/ListUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 59,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 11,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        },
+        {
+          "method": "POST",
+          "url": "/memos.api.UserService/GetUserStats",
+          "status": 200,
+          "resource_type": "fetch",
+          "request_body": {
+            "_binary": true,
+            "bytes": 27,
+            "content_type": "application/proto"
+          },
+          "response_json": null
+        }
+      ],
+      "input_type": "",
+      "field_name": "",
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "redaction_counts": {
+    "SECRET": 1
+  },
+  "created_at": "2026-12-30T18:13:54+00:00"
+}

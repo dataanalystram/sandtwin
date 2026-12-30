@@ -42,7 +42,8 @@ def replay(rec_dir: str | Path, workflow: Workflow, out_dir: str | Path, max_ste
         r = httpx.post(srv.url + "/__twin/reset", json={"clock": clock} if clock else {}, timeout=5, trust_env=False,
                        headers=srv.control_headers())
         r.raise_for_status()
-        record(workflow, srv.url, out / "replay", app_name="twin", idle_timeout_ms=idle_timeout_ms, max_steps=max_steps)
+        record(workflow, srv.url, out / "replay", app_name="twin", idle_timeout_ms=idle_timeout_ms, max_steps=max_steps,
+               action_timeout_ms=3000)
     steps = compare(rec_dir, out / "replay")
     rep = write_report(steps, out / "fidelity.json")
     rep["summary"]["seconds"] = round(time.monotonic() - t0, 1)
@@ -59,6 +60,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--max-steps", type=int)
     ap.add_argument("--build-rec", help="recording to build the twin from (default --rec); different = held-out")
     a = ap.parse_args(argv)
+    from .serve import exit_on_sigterm
+
+    exit_on_sigterm()
     rep = replay(a.rec, Workflow.load(a.workflow), a.out, a.max_steps, build_rec=a.build_rec)
     print(json.dumps(rep["summary"]))
     for s in rep["steps"]:

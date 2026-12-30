@@ -278,7 +278,10 @@ class NemotronClient:
             raise RuntimeError(f"no API key for {self.provider}")
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         last = ""
-        with httpx.Client(base_url=self.base_url, timeout=120.0, transport=self.transport, trust_env=False) as c:
+        # trust_env stays off by default (no proxy can see the prompt); SANDTWIN_LLM_TRUST_ENV=1 opts in for sandboxes
+        # whose egress is an authenticating proxy.
+        trust = os.environ.get("SANDTWIN_LLM_TRUST_ENV") == "1"
+        with httpx.Client(base_url=self.base_url, timeout=120.0, transport=self.transport, trust_env=trust) as c:
             for attempt in range(self.max_retries + 1):
                 r = c.post("chat/completions", headers=headers, json=payload)
                 if r.status_code == 200:

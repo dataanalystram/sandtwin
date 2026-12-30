@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 584,
+  "completion_tokens": 201,
+  "total_tokens": 785,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000356,
+ "latency_s": 3.39,
+ "content": "{\"tasks\": [{\"kind\": \"create\", \"instruction\": \"Log in with username 'barbara' and password 'pw-896580', then create a post titled 'Grocery list' with body 'Milk, eggs, and bread.'.\", \"fields\": {\"title\": \"Grocery list\", \"body\": \"Milk, eggs, and bread.\"}}, {\"kind\": \"update\", \"instruction\": \"Log in with username 'barbara' and password 'pw-896580', then update the post titled 'Trip idea' by changing its body to 'Dublin in autumn.'.\", \"fields\": {\"body\": \"Dublin in autumn.\"}}, {\"kind\": \"delete\", \"instruction\": \"Log in with username 'barbara' and password 'pw-896580', then delete the post titled 'Reading list'.\", \"fields\": {}}]}"
+}

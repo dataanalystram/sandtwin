@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 582,
+  "completion_tokens": 201,
+  "total_tokens": 783,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000356,
+ "latency_s": 3.3,
+ "content": "{\"tasks\": [{\"kind\": \"create\", \"instruction\": \"Log in with username 'radia' and password 'pw-907796', then create a post titled 'Grocery run' with body 'Milk, eggs, and bread.'\", \"fields\": {\"title\": \"Grocery run\", \"body\": \"Milk, eggs, and bread.\"}}, {\"kind\": \"update\", \"instruction\": \"Log in with username 'radia' and password 'pw-907796', then update the post titled 'Band practice' changing its body to 'Bring the tuner too.'\", \"fields\": {\"body\": \"Bring the tuner too.\"}}, {\"kind\": \"delete\", \"instruction\": \"Log in with username 'radia' and password 'pw-907796', then delete the post titled 'Quarterly review'.\", \"fields\": {}}]}"
+}

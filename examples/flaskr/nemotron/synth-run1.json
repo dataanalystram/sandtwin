@@ -1,0 +1,268 @@
+{
+  "generated_at": "2026-12-30T19:52:13Z",
+  "provider": "nvidia-api-catalog",
+  "model_requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "model_served": [
+    "private/nvidia/nemotron-3.5-super-120b-a12b"
+  ],
+  "mode": "record",
+  "proposed": 12,
+  "passed_consistency": 0,
+  "kept": 0,
+  "acceptance_rate": 0.0,
+  "calls": [
+    {
+      "role": "synth",
+      "mode": "record",
+      "provider": "nvidia-api-catalog",
+      "host": "integrate.api.nvidia.com",
+      "model_requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "model_served": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "usage": {
+        "prompt_tokens": 582,
+        "completion_tokens": 201,
+        "total_tokens": 783,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "cost_usd": 0.000356,
+      "cost_basis": "Token Factory list price ($0.30/$0.06/$0.90 per 1M in/cached/out)",
+      "billed_usd": 0.0,
+      "projected_usd": 0.000952,
+      "latency_s": 3.3,
+      "image": false,
+      "key": "f6d3f7c76ef5a7eab744cd9c"
+    },
+    {
+      "role": "synth",
+      "mode": "record",
+      "provider": "nvidia-api-catalog",
+      "host": "integrate.api.nvidia.com",
+      "model_requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "model_served": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 201,
+        "total_tokens": 785,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "cost_usd": 0.000356,
+      "cost_basis": "Token Factory list price ($0.30/$0.06/$0.90 per 1M in/cached/out)",
+      "billed_usd": 0.0,
+      "projected_usd": 0.000952,
+      "latency_s": 3.39,
+      "image": false,
+      "key": "fbbd35ff176203fd2b2db176"
+    },
+    {
+      "role": "synth",
+      "mode": "record",
+      "provider": "nvidia-api-catalog",
+      "host": "integrate.api.nvidia.com",
+      "model_requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "model_served": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "usage": {
+        "prompt_tokens": 582,
+        "completion_tokens": 190,
+        "total_tokens": 772,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "cost_usd": 0.000346,
+      "cost_basis": "Token Factory list price ($0.30/$0.06/$0.90 per 1M in/cached/out)",
+      "billed_usd": 0.0,
+      "projected_usd": 0.000951,
+      "latency_s": 3.02,
+      "image": false,
+      "key": "c4821b358d93f5fc06a73af2"
+    },
+    {
+      "role": "synth",
+      "mode": "record",
+      "provider": "nvidia-api-catalog",
+      "host": "integrate.api.nvidia.com",
+      "model_requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "model_served": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "usage": {
+        "prompt_tokens": 585,
+        "completion_tokens": 190,
+        "total_tokens": 775,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "cost_usd": 0.000347,
+      "cost_basis": "Token Factory list price ($0.30/$0.06/$0.90 per 1M in/cached/out)",
+      "billed_usd": 0.0,
+      "projected_usd": 0.00095,
+      "latency_s": 2.66,
+      "image": false,
+      "key": "7f492a2e6c93e7e893c81762"
+    }
+  ],
+  "tokens": 3115,
+  "cost_usd_tf_list_price": 0.001405,
+  "proposals": [
+    {
+      "id": "flaskr-synth-0-0-create",
+      "proposal": {
+        "kind": "create",
+        "instruction": "Log in with username 'radia' and password 'pw-907796', then create a post titled 'Grocery run' with body 'Milk, eggs, and bread.'",
+        "fields": {
+          "title": "Grocery run",
+          "body": "Milk, eggs, and bread."
+        }
+      },
+      "consistency": "fail: instruction does not quote the expected title value verbatim",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-0-1-update",
+      "proposal": {
+        "kind": "update",
+        "instruction": "Log in with username 'radia' and password 'pw-907796', then update the post titled 'Band practice' changing its body to 'Bring the tuner too.'",
+        "fields": {
+          "body": "Bring the tuner too."
+        }
+      },
+      "consistency": "fail: instruction does not quote the expected body value verbatim",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-0-2-delete",
+      "proposal": {
+        "kind": "delete",
+        "instruction": "Log in with username 'radia' and password 'pw-907796', then delete the post titled 'Quarterly review'.",
+        "fields": {}
+      },
+      "consistency": "fail: target '' not in the seed",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-1-0-create",
+      "proposal": {
+        "kind": "create",
+        "instruction": "Log in with username 'barbara' and password 'pw-896580', then create a post titled 'Grocery list' with body 'Milk, eggs, and bread.'.",
+        "fields": {
+          "title": "Grocery list",
+          "body": "Milk, eggs, and bread."
+        }
+      },
+      "consistency": "fail: instruction does not quote the expected title value verbatim",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-1-1-update",
+      "proposal": {
+        "kind": "update",
+        "instruction": "Log in with username 'barbara' and password 'pw-896580', then update the post titled 'Trip idea' by changing its body to 'Dublin in autumn.'.",
+        "fields": {
+          "body": "Dublin in autumn."
+        }
+      },
+      "consistency": "fail: instruction does not quote the expected body value verbatim",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-1-2-delete",
+      "proposal": {
+        "kind": "delete",
+        "instruction": "Log in with username 'barbara' and password 'pw-896580', then delete the post titled 'Reading list'.",
+        "fields": {}
+      },
+      "consistency": "fail: target '' not in the seed",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-2-0-create",
+      "proposal": {
+        "kind": "create",
+        "instruction": "Log in with username 'barbara' and password 'pw-498873'. Create a new post titled 'Weekend hike' with body 'Pack water and snacks.'",
+        "fields": {
+          "title": "Weekend hike",
+          "body": "Pack water and snacks."
+        }
+      },
+      "consistency": "fail: instruction does not quote the expected title value verbatim",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-2-1-update",
+      "proposal": {
+        "kind": "update",
+        "instruction": "Log in with username 'barbara' and password 'pw-498873'. Update the post titled 'Tax folder' changing its body to 'Receipts from April.'",
+        "fields": {
+          "body": "Receipts from April."
+        }
+      },
+      "consistency": "fail: instruction does not quote the expected body value verbatim",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-2-2-delete",
+      "proposal": {
+        "kind": "delete",
+        "instruction": "Log in with username 'barbara' and password 'pw-498873'. Delete the post titled 'Trip idea'.",
+        "fields": {}
+      },
+      "consistency": "fail: target '' not in the seed",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-3-0-create",
+      "proposal": {
+        "kind": "create",
+        "instruction": "Log in with username 'ada' and password 'pw-468286'. Create a new post with title 'Weekend hike' and body 'Trail to the lake.'",
+        "fields": {
+          "title": "Weekend hike",
+          "body": "Trail to the lake."
+        }
+      },
+      "consistency": "fail: instruction does not quote the expected title value verbatim",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-3-1-update",
+      "proposal": {
+        "kind": "update",
+        "instruction": "Log in with username 'ada' and password 'pw-468286'. Update the post titled 'Trip idea' by changing its title to 'Trip to Galway'.",
+        "fields": {
+          "title": "Trip to Galway"
+        }
+      },
+      "consistency": "fail: instruction does not quote the expected title value verbatim",
+      "kept": false
+    },
+    {
+      "id": "flaskr-synth-3-2-delete",
+      "proposal": {
+        "kind": "delete",
+        "instruction": "Log in with username 'ada' and password 'pw-468286'. Delete the post titled 'Groceries'.",
+        "fields": {}
+      },
+      "consistency": "fail: target '' not in the seed",
+      "kept": false
+    }
+  ],
+  "tasks": []
+}

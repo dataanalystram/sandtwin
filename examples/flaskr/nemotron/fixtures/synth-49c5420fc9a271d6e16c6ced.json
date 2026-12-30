@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 595,
+  "completion_tokens": 214,
+  "total_tokens": 809,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000371,
+ "latency_s": 2.9,
+ "content": "{\"tasks\": [{\"kind\": \"create\", \"instruction\": \"Log in with username 'barbara' and password 'pw-896580'. Create a new post titled 'Weekend hike' with body 'Trail map and snacks.'\", \"target_title\": \"\", \"fields\": {\"title\": \"Weekend hike\", \"body\": \"Trail map and snacks.\"}}, {\"kind\": \"update\", \"instruction\": \"Log in with username 'barbara' and password 'pw-896580'. Update the post titled 'Tax folder' by changing its body to 'Receipts from April.'\", \"target_title\": \"Tax folder\", \"fields\": {\"body\": \"Receipts from April.\"}}, {\"kind\": \"delete\", \"instruction\": \"Log in with username 'barbara' and password 'pw-896580'. Delete the post titled 'Reading list'.\", \"target_title\": \"Reading list\", \"fields\": {}}]}"
+}

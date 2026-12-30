@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 593,
+  "completion_tokens": 220,
+  "total_tokens": 813,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000376,
+ "latency_s": 2.79,
+ "content": "{\"tasks\": [{\"kind\": \"create\", \"instruction\": \"Log in with username 'radia' and password 'pw-907796'. Create a new post titled 'Grocery run' with body 'Buy milk and eggs.'\", \"target_title\": \"\", \"fields\": {\"title\": \"Grocery run\", \"body\": \"Buy milk and eggs.\"}}, {\"kind\": \"update\", \"instruction\": \"Log in with username 'radia' and password 'pw-907796'. Update the post titled 'Band practice' by changing its body to 'Bring the spare cables and tuner.'\", \"target_title\": \"Band practice\", \"fields\": {\"body\": \"Bring the spare cables and tuner.\"}}, {\"kind\": \"delete\", \"instruction\": \"Log in with username 'radia' and password 'pw-907796'. Delete the post titled 'Quarterly review'.\", \"target_title\": \"Quarterly review\", \"fields\": {}}]}"
+}

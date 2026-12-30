@@ -47,6 +47,8 @@ MARKS_JS = r"""
     out.push({mark: i, tag: el.tagName.toLowerCase(), type: (el.getAttribute('type') || '').toLowerCase(),
               name: el.getAttribute('name') || el.id || '', text: (el.innerText || el.value || '').trim().slice(0, 60),
               label: (el.labels && el.labels[0] ? el.labels[0].innerText.trim() : (el.getAttribute('aria-label') || '')).slice(0, 40),
+              context: (() => { const c = el.closest('article, li, tr, section'); const h = c && c.querySelector('h1, h2, h3, .title');
+                                return h && h !== el ? h.innerText.trim().slice(0, 50) : ''; })(),
               box: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]});
     i++;
     if (i >= 80) break;
@@ -146,7 +148,7 @@ def prompt_text(task: Task, obs: Observation) -> str:
     lines = [f"TASK: {task.instruction}", f"URL: {obs.url}", "MARKS:"]
     for m in obs.marks:
         desc = " ".join(x for x in (m["tag"], m["type"], f'name={m["name"]}' if m["name"] else "", f'label="{m["label"]}"' if m["label"] else "",
-                                    f'text="{m["text"]}"' if m["text"] else "") if x)
+                                    f'text="{m["text"]}"' if m["text"] else "", f'in="{m["context"]}"' if m.get("context") else "") if x)
         lines.append(f'[{m["mark"]}] {desc}')
     if obs.error:
         lines.append(f"LAST ERROR: {obs.error}")

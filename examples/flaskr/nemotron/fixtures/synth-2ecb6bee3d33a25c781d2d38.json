@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 596,
+  "completion_tokens": 213,
+  "total_tokens": 809,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000371,
+ "latency_s": 3.06,
+ "content": "{\"tasks\": [{\"kind\": \"create\", \"instruction\": \"Log in with username 'ada' and password 'pw-468286'. Create a new post titled 'Weekend hike' with body 'Trail starts at dawn.'\", \"target_title\": \"\", \"fields\": {\"title\": \"Weekend hike\", \"body\": \"Trail starts at dawn.\"}}, {\"kind\": \"update\", \"instruction\": \"Log in with username 'ada' and password 'pw-468286'. Update the post titled 'Trip idea' by changing its body to 'Galway in autumn.'\", \"target_title\": \"Trip idea\", \"fields\": {\"body\": \"Galway in autumn.\"}}, {\"kind\": \"delete\", \"instruction\": \"Log in with username 'ada' and password 'pw-468286'. Delete the post titled 'Groceries'.\", \"target_title\": \"Groceries\", \"fields\": {}}]}"
+}

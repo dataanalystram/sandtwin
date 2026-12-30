@@ -31,7 +31,7 @@ def base():
         return
     assert (ROOT / "ui" / "dist" / "index.html").exists(), "build the UI first: cd ui && npm ci && npm run build"
     port = free_port()
-    srv = _spawn([sys.executable, "-m", "sandtwin", "api", "--port", str(port)], f"http://127.0.0.1:{port}", "/api/health", None, None, 20)
+    srv = _spawn([sys.executable, "-m", "sandtwin", "api", "--port", str(port), "--per-minute", "600"], f"http://127.0.0.1:{port}", "/api/health", None, None, 20)
     try:
         yield srv.url
     finally:

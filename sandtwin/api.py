@@ -93,7 +93,9 @@ def create_api(root: str | Path = ".", per_minute: int = 60) -> FastAPI:
 
     @app.middleware("http")
     async def limit(request: Request, call_next):  # noqa: ANN001, ANN202
-        ok, wait = limiter.allow(request.client.host if request.client else "?")
+        # only the JSON API is metered: one page load also pulls ~50 static files (assets, step strips), and counting
+        # those let a single visit exhaust the bucket and blank the page (found by the e2e suite)
+        ok, wait = limiter.allow(request.client.host if request.client else "?") if request.url.path.startswith("/api/") else (True, 0.0)
         if not ok:
             return JSONResponse({"error": "rate limited"}, status_code=429, headers={"Retry-After": str(int(wait) + 1)})
         resp = await call_next(request)
@@ -192,6 +194,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--root", default=".")
     ap.add_argument("--port", type=int, default=8090)
     ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--per-minute", type=int, default=60, help="API requests per client IP per minute")
     a = ap.parse_args(argv)
     port = int(os.environ.get("PORT", a.port))  # hosting platforms (Render) pass the port in $PORT
-    uvicorn.run(create_api(a.root), host=a.host, port=port, log_level="warning", proxy_headers=True)
+    uvicorn.run(create_api(a.root, per_minute=a.per_minute), host=a.host, port=port, log_level="warning", proxy_headers=True)

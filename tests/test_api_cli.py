@@ -41,6 +41,12 @@ def test_rate_limit_returns_429_with_retry_after():
     assert int(c.get("/api/health").headers["retry-after"]) >= 1
 
 
+def test_rate_limit_meters_only_the_api():
+    c = TestClient(create_api(".", per_minute=2))
+    assert [c.get("/api/health").status_code for _ in range(3)][-1] == 429
+    assert all(c.get("/media/no-such/x.jpg").status_code != 429 for _ in range(5))
+
+
 def test_cli_help_and_build(tmp_path):
     out = subprocess.run([sys.executable, "-m", "sandtwin", "--help"], capture_output=True, text=True, timeout=30)  # nosec B603
     assert out.returncode == 0 and "replay" in out.stdout

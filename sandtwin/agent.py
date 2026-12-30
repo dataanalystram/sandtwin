@@ -27,7 +27,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-import httpx
 from PIL import Image, ImageDraw
 
 from .infer import TwinSpec

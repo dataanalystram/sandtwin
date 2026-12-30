@@ -25,14 +25,27 @@ from .workflow import Recording, Workflow
 
 
 def replay(rec_dir: str | Path, workflow: Workflow, out_dir: str | Path, max_steps: int | None = None,
-           idle_timeout_ms: int = 1500, build_rec: str | Path | None = None) -> dict:
+           idle_timeout_ms: int = 1500, build_rec: str | Path | None = None, live_reference: bool = False) -> dict:
     """Replay ``workflow`` on a twin and compare with the reference recording ``rec_dir``.
 
     ``build_rec`` (default: ``rec_dir``) is the recording the twin is built from. Passing a different
     one measures HELD-OUT fidelity: the twin never saw the workflow it is scored on.
+
+    ``live_reference``: instead of the stored screenshots in ``rec_dir``, re-record ``workflow`` on a fresh real
+    Flaskr in THIS browser/OS first. Screenshots then differ only by app (real vs twin), never by machine (fonts,
+    GPU, Chromium build), which is what made stored-reference SSIM fail on a different CI runner.
     """
     rec_dir, out = Path(rec_dir), Path(out_dir)
     build = Path(build_rec or rec_dir)
+    held_out = build.resolve() != rec_dir.resolve()
+    if live_reference:
+        from .serve import start_flaskr
+
+        (out / "real").mkdir(parents=True, exist_ok=True)
+        with start_flaskr(db=out / "real" / "flaskr.sqlite", log_dir=out) as real:
+            record(workflow, real.url, out / "reference", app_name="flaskr", idle_timeout_ms=idle_timeout_ms,
+                   max_steps=max_steps, action_timeout_ms=3000)
+        rec_dir = out / "reference"
     twin_dir = out / "twin"
     compile_twin(build, infer(build), twin_dir)
     t0 = time.monotonic()
@@ -47,7 +60,8 @@ def replay(rec_dir: str | Path, workflow: Workflow, out_dir: str | Path, max_ste
     steps = compare(rec_dir, out / "replay")
     rep = write_report(steps, out / "fidelity.json")
     rep["summary"]["seconds"] = round(time.monotonic() - t0, 1)
-    rep["summary"]["held_out"] = build.resolve() != rec_dir.resolve()
+    rep["summary"]["held_out"] = held_out
+    rep["summary"]["reference"] = "live re-recording in this environment" if live_reference else "stored recording"
     (out / "fidelity.json").write_text(json.dumps(rep, indent=2))
     return rep
 
@@ -59,11 +73,12 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-steps", type=int)
     ap.add_argument("--build-rec", help="recording to build the twin from (default --rec); different = held-out")
+    ap.add_argument("--live-reference", action="store_true", help="re-record the reference on real Flaskr here (machine-independent SSIM)")
     a = ap.parse_args(argv)
     from .serve import exit_on_sigterm
 
     exit_on_sigterm()
-    rep = replay(a.rec, Workflow.load(a.workflow), a.out, a.max_steps, build_rec=a.build_rec)
+    rep = replay(a.rec, Workflow.load(a.workflow), a.out, a.max_steps, build_rec=a.build_rec, live_reference=a.live_reference)
     print(json.dumps(rep["summary"]))
     for s in rep["steps"]:
         print(f'{s["index"]:>3} {s["action"]:<6} pass={s["passed"]!s:<5} replay={s["replay_ok"]!s:<5} route={s["route_match"]!s:<5} '

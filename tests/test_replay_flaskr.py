@@ -18,8 +18,12 @@ def _replay(out, *extra):
     return json.loads((out / "fidelity.json").read_text())
 
 
+# --live-reference: real Flaskr is re-recorded in the same browser first, so SSIM compares real vs twin, not
+# machine vs machine (stored arm64 screenshots scored 3/20 on the x86 CI runner purely from font rendering).
+
+
 def test_in_sample_flaskr_replay_all_20_steps(tmp_path):
-    rep = _replay(tmp_path / "rp", "--rec", "examples/flaskr/recording", "--workflow", "demo_apps/flaskr_workflow.json")
+    rep = _replay(tmp_path / "rp", "--rec", "examples/flaskr/recording", "--workflow", "demo_apps/flaskr_workflow.json", "--live-reference")
     s = rep["summary"]
     assert s["steps"] == 20 and s["all_pass"] == 20 and s["held_out"] is False, s
 
@@ -27,7 +31,7 @@ def test_in_sample_flaskr_replay_all_20_steps(tmp_path):
 def test_held_out_flaskr_replay_24_of_25_and_the_miss_is_the_unseen_anon_home(tmp_path):
     """Twin built from workflow A, scored on workflow B recorded on real Flaskr (different user, 3 posts)."""
     rep = _replay(tmp_path / "rp", "--rec", "examples/flaskr/heldout/recording", "--build-rec", "examples/flaskr/recording",
-                  "--workflow", "demo_apps/flaskr_workflow_heldout.json")
+                  "--workflow", "demo_apps/flaskr_workflow_heldout.json", "--live-reference")
     s = rep["summary"]
     assert s["held_out"] is True and s["steps"] == 25 and s["all_pass"] >= 24, s
     misses = [st for st in rep["steps"] if not st["passed"]]

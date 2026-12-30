@@ -2,6 +2,7 @@
 
 Runs against a local API child process by default, or against a deployed site:
     SANDTWIN_URL=https://… pytest -m e2e tests/test_ui_e2e.py
+    SANDTWIN_URL=https://dataanalystram.github.io/sandtwin SANDTWIN_STATIC=1 pytest -m e2e tests/test_ui_e2e.py  (static build)
 """
 
 import json
@@ -119,7 +120,8 @@ def test_d5_every_reading_has_a_denominator(browser, base):
 
 
 def test_numbers_on_screen_match_the_api(browser, base):
-    subj = {s["subject"]: s for s in httpx.get(api_base(base) + "/api/subjects", timeout=20, trust_env="127.0.0.1" not in base).json()}
+    path = "/api/subjects.json" if os.environ.get("SANDTWIN_STATIC") == "1" else "/api/subjects"
+    subj = {s["subject"]: s for s in httpx.get(api_base(base) + path, timeout=20, trust_env="127.0.0.1" not in base).json()}
     held, memos = subj["flaskr"]["held_out"], subj["memos"]
     c, p, _ = open_page(browser, base)
     body = p.inner_text("main")

@@ -1,0 +1,31 @@
+name: pages
+# Static deploy of the UI + the read-only API answers as JSON (scripts/export_static.py) to GitHub Pages. $0, no card.
+on:
+  push:
+    branches: [main, build/v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd ui && npm ci --no-fund && VITE_STATIC=1 npm run build
+      - run: pip install -r requirements.txt && python scripts/export_static.py ui/dist
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: ui/dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

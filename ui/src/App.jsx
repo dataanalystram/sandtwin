@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 
-const get = (p) => fetch(p).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${p}: HTTP ${r.status}`))))
+// Static hosting (GitHub Pages) serves the same answers as files: /api/x → api/x.json, relative to the page.
+const STATIC = import.meta.env.VITE_STATIC === '1'
+const get = (p) => fetch(STATIC ? `${p.slice(1)}.json` : p).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${p}: HTTP ${r.status}`))))
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Reading({ value, of, label, source }) {

@@ -1,0 +1,131 @@
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+
+const get = (p) => fetch(p).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${p}: HTTP ${r.status}`))))
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function Reading({ value, of, label, source }) {
+  return (
+    <div className="reading-block">
+      <div className="reading">{value} <span className="den">/ {of}</span></div>
+      <div className="label">{label}</div>
+      {source && <div className="source mono">{source}</div>}
+    </div>
+  )
+}
+
+function Scale({ v, threshold = 0.95, name }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!ref.current) return
+    const w = `${Math.max(0, Math.min(1, v)) * 100}%`
+    if (reduced()) { ref.current.style.width = w; return }
+    gsap.fromTo(ref.current, { width: '0%' }, { width: w, duration: 0.4, ease: 'power2.out' })
+  }, [v])
+  const pass = v >= threshold
+  return (
+    <div className="scale" role="img" aria-label={`${name} ${v.toFixed(3)}, threshold ${threshold}, ${pass ? 'pass' : 'fail'}`}>
+      <div className={`fill ${pass ? 'ok' : 'bad'}`} ref={ref} />
+      <div className="threshold" style={{ left: `${threshold * 100}%` }} />
+    </div>
+  )
+}
+
+function StepTable({ report }) {
+  return (
+    <table className="steps">
+      <caption className="sr">Per-step fidelity</caption>
+      <thead><tr><th>#</th><th>action</th><th>route (orig → twin)</th><th>SSIM</th><th>text</th><th>verdict</th></tr></thead>
+      <tbody>
+        {report.steps.map((s) => (
+          <tr key={s.index} className={s.passed ? '' : 'miss'}>
+            <td className="mono">{s.index}</td>
+            <td className="mono">{s.action}</td>
+            <td className="mono">{s.orig_route} → {s.twin_route}</td>
+            <td><Scale v={s.ssim} name="SSIM" /><span className="mono small">{s.ssim.toFixed(3)}</span></td>
+            <td><Scale v={s.text_sim} name="text similarity" /><span className="mono small">{s.text_sim.toFixed(3)}</span></td>
+            <td className={`stamp ${s.passed ? 'pass' : 'fail'}`}>{s.passed ? 'pass' : 'miss'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+function Tasks({ suite }) {
+  const label = { oracle: 'correct run', noop: 'no-op', ui_only: 'fake: UI only', stale: 'fake: stale row', near_miss: 'fake: near miss', wrong_target: 'fake: wrong record' }
+  return (
+    <ul className="tasks">
+      {suite.checks.map((c) => (
+        <li key={c.task_id} className="task">
+          <div className="mono">{c.task_id}</div>
+          <div className="stamps">
+            {c.episodes.map((e) => {
+              const good = (e.actor === 'oracle') === e.passed
+              return <span key={e.actor} className={`chip ${good ? 'pass' : 'fail'}`} title={e.reason}>{label[e.actor] || e.actor}: {e.passed ? 'passes' : 'fails'}</span>
+            })}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Episodes({ eps }) {
+  return (
+    <div className="eps">
+      {eps.map((e) => (
+        <article key={e.task_id} className={`ep ${e.false_pass ? 'falsepass' : ''}`}>
+          <header className="mono">{e.task_id} · {e.steps.length} steps</header>
+          <p>Agent said: <b>{e.claimed_done ? '“done”' : 'gave up'}</b></p>
+          <p>Verifier: <b className={e.verified ? 'okt' : 'badt'}>{e.verified ? 'state changed as asked' : 'not done'}</b></p>
+          <p className="mono small">{e.reason}</p>
+          {e.false_pass && <div className="stamp-big">FALSE PASS CAUGHT</div>}
+          <footer className="small">responses: {[...new Set(e.steps.map((s) => s.source))].join(', ')}</footer>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+export default function App() {
+  const [d, setD] = useState(null)
+  const [err, setErr] = useState('')
+  useEffect(() => {
+    Promise.all([get('/api/subjects'), get('/api/fidelity/flaskr/held_out'), get('/api/tasks/flaskr'), get('/api/episodes/flaskr')])
+      .then(([subjects, held, suite, eps]) => setD({ subjects, held, suite, eps }))
+      .catch((e) => setErr(String(e)))
+  }, [])
+  if (err) return <main className="wrap"><p role="alert">Could not load results: {err}</p></main>
+  if (!d) return <main className="wrap"><p>Loading measured results…</p></main>
+  const fl = d.subjects.find((s) => s.subject === 'flaskr')
+  const me = d.subjects.find((s) => s.subject === 'memos')
+  return (
+    <main className="wrap">
+      <header className="top">
+        <h1>Sandtwin</h1>
+        <p className="lede">A safe double of your web app for AI agents to rehearse on. Every number below is measured, with its file.</p>
+      </header>
+      <section aria-labelledby="h-bench" className="bench">
+        <h2 id="h-bench">Bench · Flaskr</h2>
+        <div className="readings">
+          <Reading value={fl.held_out.passed} of={fl.held_out.steps} label="steps reproduce on the twin (held-out workflow)" source={fl.sources.held_out} />
+          <Reading value={fl.in_sample.passed} of={fl.in_sample.steps} label="steps reproduce (in-sample)" source={fl.sources.in_sample} />
+          <Reading value={fl.tasks.sound} of={fl.tasks.sound + fl.tasks.rejected} label="generated tasks passed the soundness gate" source={fl.sources.tasks} />
+          {me && <Reading value={me.in_sample.passed} of={me.in_sample.steps} label="Memos steps (SPA + binary RPC: not covered yet)" source={me.sources.in_sample} />}
+        </div>
+        <StepTable report={d.held} />
+      </section>
+      <section aria-labelledby="h-tasks">
+        <h2 id="h-tasks">Tasks · three-way soundness checks</h2>
+        <Tasks suite={d.suite} />
+      </section>
+      <section aria-labelledby="h-runs">
+        <h2 id="h-runs">Runs · the verifier decides, not the agent</h2>
+        <p className="note">These episodes use scripted placeholder responses (no Token Factory key yet). They show the harness, not model performance.</p>
+        <Episodes eps={d.eps} />
+      </section>
+      <footer className="foot small">Model path: nvidia/Nemotron-3.5-Super-VL on Nebius Token Factory (live calls pending key). MIT licence.</footer>
+    </main>
+  )
+}

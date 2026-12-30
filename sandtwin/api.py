@@ -121,6 +121,11 @@ def create_api(root: str | Path = ".", per_minute: int = 60) -> FastAPI:
     def export(subject: str) -> str:
         return path_for(subject, "export").read_text()
 
+    ui = root / "ui" / "dist"
+    if ui.is_dir():  # built React UI (ui/), served from the same origin so it needs no CORS
+        from fastapi.staticfiles import StaticFiles
+
+        app.mount("/", StaticFiles(directory=ui, html=True), name="ui")
     return app
 
 

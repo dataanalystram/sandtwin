@@ -10,10 +10,13 @@ rm -rf "$PROFILE"
 python3 - "$OUT" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1]))
-print({k: round(v["score"] * 100) for k, v in d["categories"].items()})
+scores = {k: round(v["score"] * 100) for k, v in d["categories"].items()}
+print(scores)
 for k, v in d["categories"].items():
     for r in v["auditRefs"]:
         a = d["audits"][r["id"]]
         if a["score"] is not None and a["score"] < 0.9 and r["weight"] > 0:
             print(" ", k, r["id"], a["score"], a.get("displayValue", ""))
+low = {k: v for k, v in scores.items() if v < int(__import__("os").environ.get("LH_MIN", "0"))}
+sys.exit(f"below LH_MIN: {low}" if low else 0)
 PY

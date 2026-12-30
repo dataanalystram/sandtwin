@@ -38,12 +38,24 @@ def base():
         srv.stop()
 
 
+def _proxy():
+    """Deployed-URL runs from a sandbox behind an authenticating egress proxy (HTTPS_PROXY=http://user:pass@host:port)."""
+    raw = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    if not raw or not os.environ.get("SANDTWIN_URL"):
+        return None
+    u = urlparse(raw)
+    px = {"server": f"{u.scheme}://{u.hostname}:{u.port}"}
+    if u.username:
+        px.update(username=u.username, password=u.password or "")
+    return px
+
+
 @pytest.fixture(scope="module")
 def browser():
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path=chromium_path(), args=["--no-sandbox"])
+        b = pw.chromium.launch(executable_path=chromium_path(), args=["--no-sandbox"], proxy=_proxy())
         yield b
         b.close()
 

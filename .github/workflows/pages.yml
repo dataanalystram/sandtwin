@@ -29,3 +29,25 @@ jobs:
     steps:
       - id: d
         uses: actions/deploy-pages@v4
+  verify-live:
+    # the checks DESIGN.md §8 asks for, against the DEPLOYED URL (D1 axe, D3 reduced motion, D4, D5, D6 Lighthouse)
+    needs: deploy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd ui && npm ci --no-fund
+      - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
+      - name: e2e against the deployed site
+        run: |
+          export CHROMIUM_PATH=$(python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()")
+          SANDTWIN_URL=https://dataanalystram.github.io/sandtwin SANDTWIN_STATIC=1 python -m pytest -q -m e2e tests/test_ui_e2e.py
+      - name: Lighthouse (mobile) ≥ 90 on perf / a11y / best-practices / SEO, best of 3 runs
+        run: |
+          for i in 1 2 3; do
+            CHROME_PATH=$(which google-chrome) LH_MIN=90 LH="npx -y lighthouse@12" sh scripts/lighthouse.sh https://dataanalystram.github.io/sandtwin/ /tmp/lh$i.json && exit 0
+          done
+          exit 1

@@ -59,6 +59,9 @@ def create_api(root: str | Path = ".", per_minute: int = 60) -> FastAPI:
     root = Path(root).resolve()
     app = FastAPI(title="Sandtwin API", version=__version__, docs_url=None, redoc_url=None)
     limiter = RateLimiter(per_minute)
+    from fastapi.middleware.gzip import GZipMiddleware
+
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
 
     @app.middleware("http")
     async def limit(request: Request, call_next):  # noqa: ANN001, ANN202
@@ -67,7 +70,8 @@ def create_api(root: str | Path = ".", per_minute: int = 60) -> FastAPI:
             return JSONResponse({"error": "rate limited"}, status_code=429, headers={"Retry-After": str(int(wait) + 1)})
         resp = await call_next(request)
         resp.headers["X-Content-Type-Options"] = "nosniff"
-        resp.headers["Cache-Control"] = "public, max-age=60"
+        immutable = request.url.path.startswith("/assets/")  # Vite content-hashed file names
+        resp.headers["Cache-Control"] = "public, max-age=31536000, immutable" if immutable else "public, max-age=60"
         return resp
 
     def path_for(subject: str, kind: str) -> Path:

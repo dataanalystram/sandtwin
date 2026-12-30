@@ -16,7 +16,7 @@ table.steps { width: 100%; border-collapse: collapse; font-size: 14px; }
 .steps td { border-bottom: 1px solid var(--rule); padding: 6px; vertical-align: middle; }
 .steps tr.miss td { background: rgba(232, 67, 26, 0.12); }
 .scale { position: relative; height: 8px; width: 120px; background: #2a2a27; display: inline-block; margin-right: 8px; vertical-align: middle; }
-.fill { height: 100%; } .fill.ok { background: var(--pass); } .fill.bad { background: var(--signal); }
+.fill { height: 100%; width: 100%; transform-origin: left center; will-change: transform; } .fill.ok { background: var(--pass); } .fill.bad { background: var(--signal); }
 .threshold { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--paper); }
 .stamp { font: 600 12px var(--mono); text-transform: uppercase; } .stamp.pass { color: var(--pass); } .stamp.fail { color: var(--signal-ink); }
 .tasks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }

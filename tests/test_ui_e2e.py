@@ -95,7 +95,7 @@ def _writes_per_bar(browser, base, mode):
 
 
 def test_d3_reduced_motion_jumps_to_end_state(browser, base):
-    assert _writes_per_bar(browser, base, "reduce") <= 1.0  # one write: straight to the measured value
+    assert _writes_per_bar(browser, base, "reduce") == 0  # rendered at the measured value; no tween writes
 
 
 def test_d3_motion_runs_when_allowed(browser, base):

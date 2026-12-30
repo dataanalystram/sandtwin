@@ -16,16 +16,16 @@ function Reading({ value, of, label, source }) {
 
 function Scale({ v, threshold = 0.95, name }) {
   const ref = useRef(null)
+  const x = Math.max(0, Math.min(1, v))
   useEffect(() => {
-    if (!ref.current) return
-    const w = `${Math.max(0, Math.min(1, v)) * 100}%`
-    if (reduced()) { ref.current.style.width = w; return }
-    gsap.fromTo(ref.current, { width: '0%' }, { width: w, duration: 0.4, ease: 'power2.out' })
+    // transform only (no layout per frame); reduced motion: the measured value is rendered directly, nothing animates
+    if (!ref.current || reduced()) return
+    gsap.from(ref.current, { scaleX: 0, duration: 0.4, ease: 'power2.out' })
   }, [v])
   const pass = v >= threshold
   return (
     <div className="scale" role="img" aria-label={`${name} ${v.toFixed(3)}, threshold ${threshold}, ${pass ? 'pass' : 'fail'}`}>
-      <div className={`fill ${pass ? 'ok' : 'bad'}`} ref={ref} />
+      <div className={`fill ${pass ? 'ok' : 'bad'}`} ref={ref} style={{ transform: `scaleX(${x})` }} />
       <div className="threshold" style={{ left: `${threshold * 100}%` }} />
     </div>
   )
@@ -88,6 +88,13 @@ function Episodes({ eps }) {
   )
 }
 
+const Top = () => (
+  <header className="top">
+    <h1>Sandtwin</h1>
+    <p className="lede">A safe double of your web app for AI agents to rehearse on. Every number below is measured, with its file.</p>
+  </header>
+)
+
 export default function App() {
   const [d, setD] = useState(null)
   const [err, setErr] = useState('')
@@ -96,16 +103,13 @@ export default function App() {
       .then(([subjects, held, suite, eps]) => setD({ subjects, held, suite, eps }))
       .catch((e) => setErr(String(e)))
   }, [])
-  if (err) return <main className="wrap"><p role="alert">Could not load results: {err}</p></main>
-  if (!d) return <main className="wrap"><p>Loading measured results…</p></main>
+  if (err) return <main className="wrap"><Top /><p role="alert">Could not load results: {err}</p></main>
+  if (!d) return <main className="wrap"><Top /><p>Loading measured results…</p></main>
   const fl = d.subjects.find((s) => s.subject === 'flaskr')
   const me = d.subjects.find((s) => s.subject === 'memos')
   return (
     <main className="wrap">
-      <header className="top">
-        <h1>Sandtwin</h1>
-        <p className="lede">A safe double of your web app for AI agents to rehearse on. Every number below is measured, with its file.</p>
-      </header>
+      <Top />
       <section aria-labelledby="h-bench" className="bench">
         <h2 id="h-bench">Bench · Flaskr</h2>
         <div className="readings">

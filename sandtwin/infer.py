@@ -246,6 +246,22 @@ class Inferrer:
         return ItemTemplate(entity=entity, route=route, container_path=container_path, item_sig=sig(root),
                             separator=sep, html=str(item), fields=fields)
 
+    def separator(self, tpl: ItemTemplate) -> str:
+        """Tag of non-item siblings that sit *between* items (e.g. <hr>), seen in any snapshot."""
+        for i, st in enumerate(self.rec.steps):
+            if norm_route(st.url_after) != tpl.route:
+                continue
+            par = select_path(self.soups[i], tpl.container_path)
+            if par is None:
+                continue
+            kids = [c for c in par.children if isinstance(c, Tag)]
+            pos = [k for k, c in enumerate(kids) if sig(c) == tpl.item_sig]
+            for a, b in zip(pos, pos[1:]):
+                between = kids[a + 1:b]
+                if len(between) == 1:
+                    return between[0].name
+        return ""
+
     # 3. record extraction ---------------------------------------------------------------------
     def extract(self, step: int, tpl: ItemTemplate) -> list[dict[str, Any]] | None:
         soup = self.soups[step]
@@ -348,7 +364,8 @@ class Inferrer:
         unknowns: list[str] = []
         for s in subs:
             vals = {k: v for k, v in s.body.items() if isinstance(v, str) and len(v) >= 3 and not SECRET_RE.match(v)}
-            if not vals or s.redirect_route == s.page_route and s.route == s.page_route and False:
+            has_secret = any(isinstance(v, str) and SECRET_RE.match(v) for v in s.body.values())
+            if not vals or has_secret:
                 continue
             for v in vals.values():
                 root = self.find_item_root(v, s.redirect_route)
@@ -357,6 +374,8 @@ class Inferrer:
                     break
             if tpl:
                 break
+        if tpl is not None and not tpl.separator:
+            tpl.separator = self.separator(tpl)
         if tpl is None:
             unknowns.append("no list structure found: needs Nemotron analysis")
         self.classify(subs, tpl, username)

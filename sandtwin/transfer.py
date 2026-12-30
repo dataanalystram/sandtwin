@@ -71,6 +71,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--max-steps", type=int, default=14)
     ap.add_argument("--mode", choices=["live", "record", "fixture"], default=None)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--dialogs", choices=["accept", "dismiss"], default="accept")
     a = ap.parse_args(argv)
     exit_on_sigterm()
     out = Path(a.out)
@@ -94,13 +95,13 @@ def main(argv: list[str] | None = None) -> None:
             for side, env in (("twin", TwinEnv(twin, "agent_" + t.id.replace("-", "_")[:50])), ("real", RealFlaskrEnv(real, db))):
                 try:
                     ep = run_agent_episode(twin if side == "twin" else real, t, spec, policy, a.max_steps,
-                                           shots_dir=out / "shots" / side / t.id, env=env)
+                                           shots_dir=out / "shots" / side / t.id, env=env, dialogs=a.dialogs)
                     row[side] = ep.to_dict()
                 except Exception as e:  # noqa: BLE001 - recorded, run continues
                     row[side + "_error"] = f"{type(e).__name__}: {str(e)[:200]}"
             rows = [r for r in rows if r["task_id"] != t.id] + [row]
             res_path.write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "mode": client.mode,
-                                            "provider": client.provider, "model_requested": client.model,
+                                            "provider": client.provider, "model_requested": client.model, "dialogs": a.dialogs,
                                             "summary": summarise(rows), "rows": rows}, indent=2))
             print(json.dumps({"task": t.id, "twin": row.get("twin", {}).get("verified"), "real": row.get("real", {}).get("verified"),
                               "fp": [row.get(s, {}).get("false_pass") for s in ("twin", "real")]}), flush=True)

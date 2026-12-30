@@ -1,0 +1,29 @@
+{
+  "name": "memos-crud-train",
+  "description": "TRAINING workflow for the Memos SPA twin with edit, delete and search: sign up, write three memos, edit one, delete one, search, reload.",
+  "steps": [
+    {"action": "goto", "url": "/"},
+    {"action": "fill", "selector": "input[type=\"text\"]", "value": "ada"},
+    {"action": "fill", "selector": "input[type=\"password\"]", "value": "correct-horse-42"},
+    {"action": "click", "selector": "button[type=\"submit\"]"},
+    {"action": "click", "selector": "[role=\"dialog\"] button:has-text(\"Skip\")"},
+    {"action": "click", "selector": ".memo-editor-root"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Ship the twin builder by Friday."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Two veggie wraps for lunch."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Water the basil on the windowsill."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "click", "selector": "button[aria-label=\"More\"] >> nth=1"},
+    {"action": "click", "selector": "[role=\"menuitem\"]:has-text(\"Edit\")"},
+    {"action": "fill", "selector": ".memo-editor-root >> nth=1", "value": "Two veggie wraps and a mango lassi."},
+    {"action": "click", "selector": "button:has-text(\"Update\")"},
+    {"action": "click", "selector": "button[aria-label=\"More\"] >> nth=2"},
+    {"action": "click", "selector": "[role=\"menuitem\"]:has-text(\"Delete\")"},
+    {"action": "click", "selector": "[role=\"dialog\"] button:has-text(\"Delete\"), [role=\"alertdialog\"] button:has-text(\"Delete\")"},
+    {"action": "click", "selector": "button[aria-label=\"Search\"]"},
+    {"action": "fill", "selector": "input[placeholder=\"Search Memos\"]", "value": "basil"},
+    {"action": "press", "selector": "input[placeholder=\"Search Memos\"]", "value": "Enter"},
+    {"action": "goto", "url": "/"}
+  ]
+}

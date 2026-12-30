@@ -144,7 +144,54 @@ def learn(rec: Recorded) -> dict[str, Any]:
         if changes_state(path, e["status"]):
             phase.add(path)
     return {"calls": calls, "list_fields": list_fields, "list_order": list_order, "creates": created,
-            "aggregates": _learn_aggregates([o for o in obs if o[0] not in list_fields]), "global_values": _global_values(rec, created, list_fields)}
+            "aggregates": _learn_aggregates([o for o in obs if o[0] not in list_fields]), "global_values": _global_values(rec, created, list_fields),
+            "list_filters": _learn_filters(rec, list_fields)}
+
+
+def _learn_filters(rec: Recorded, list_fields: dict[str, Any]) -> dict[str, list[dict[str, str]]]:
+    """Learn a search filter from one recorded example, with no knowledge of the filter language.
+
+    For a list RPC, the most common request string is the baseline. A request that differs from it by an inserted
+    fragment X holding a quoted token T, whose response items ALL contain T (and are fewer than the baseline's),
+    teaches the template X-with-T-as-a-slot. At serve time a request carrying that template filters the store to
+    items containing the new token. Anything else is unchanged."""
+    out: dict[str, list[dict[str, str]]] = {}
+    for path, lf in list_fields.items():
+        calls = [e for e in rec.entries if is_rpc(e) and e["path"] == path and 200 <= e["status"] < 300]
+        reqs = []
+        for e in calls:
+            r, resp = _decode(rec.blob(e["req"])), _decode(rec.blob(e["resp"]))
+            if r is None or resp is None:
+                continue
+            reqs.append(([v for _, v in pw.strings(r.fields)], resp))
+        if len(reqs) < 2:
+            continue
+        common: dict[tuple[str, ...], int] = defaultdict(int)
+        for strs, _ in reqs:
+            common[tuple(strs)] += 1
+        base = max(common, key=lambda k: common[k])
+        base_n = max((sum(1 for g in resp.fields if g.num == lf["field"]) for strs, resp in reqs if tuple(strs) == base), default=0)
+        for strs, resp in reqs:
+            if tuple(strs) == base or len(strs) != len(base):
+                continue
+            got = [g.value for g in resp.fields if g.num == lf["field"] and g.kind == "msg"]
+            for b, v in zip(base, strs):
+                if b == v:
+                    continue
+                i = 0
+                while i < min(len(b), len(v)) and b[i] == v[i]:
+                    i += 1
+                j = 0
+                while j < min(len(b), len(v)) - i and b[-1 - j] == v[-1 - j]:
+                    j += 1
+                frag = v[i:len(v) - j]
+                for tok in re.findall(r'"([^"]+)"', frag):
+                    if got and len(got) < base_n and all(any(tok in sv for _, sv in pw.strings(m)) for m in got):  # type: ignore[arg-type]
+                        a, z = frag.split(f'"{tok}"', 1)
+                        rx = re.escape(a) + r'"((?:[^"\\]|\\.)+)"' + re.escape(z)
+                        if not any(f["regex"] == rx for f in out.get(path, [])):
+                            out.setdefault(path, []).append({"regex": rx, "learned_from": tok})
+    return out
 
 
 def _learn_aggregates(obs) -> list[dict[str, Any]]:  # noqa: ANN001
@@ -430,8 +477,14 @@ class SpaTwin:
                 keep = [f for f in resp.fields if f.num != lf["field"]]
                 order = self.model["list_order"].get(path, "newest_first")
                 if not self._empty_view(path, req):
-                    keep = [pw.Field(lf["field"], pw.LEN, m.copy().fields, "msg")
-                            for m in self._ordered(self.store.get(lf["collection"], []), order)] + keep
+                    rows = self._ordered(self.store.get(lf["collection"], []), order)
+                    for flt in self.model.get("list_filters", {}).get(path, []):
+                        for _, sv in pw.strings(req.fields):
+                            m = re.search(flt["regex"], sv)
+                            if m:
+                                tok = m.group(1).replace('\\"', '"')
+                                rows = [r for r in rows if any(tok in x for _, x in pw.strings(r.fields))]
+                    keep = [pw.Field(lf["field"], pw.LEN, m.copy().fields, "msg") for m in rows] + keep
                 return self._proto(keep)
         name = next((v for _, v in pw.strings(req.fields) if NAME.match(v) and self._find(v)), None)
         if name and verb in ("get", "update", "delete") and noun_matches(path, collection_of(name)):

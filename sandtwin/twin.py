@@ -24,7 +24,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from jinja2 import Environment
 
-from .infer import TwinSpec, route_id, select_path, sig, text_nodes
+from .infer import TwinSpec, norm_route, route_id, select_path, sig, text_nodes
 from .workflow import Recording
 
 LB, RB = "\x00LB\x00", "\x00RB\x00"
@@ -96,6 +96,28 @@ def _slot_detail(soup: BeautifulSoup, rid: int, prefill: dict[str, str]) -> None
             t.replace_with(NavigableString(new))
 
 
+def _replay_dialogs(soup: BeautifulSoup, rec, route: str) -> None:  # noqa: ANN001 - workflow.Recording
+    """A confirm() the recording saw (recorder logs every dialog) is re-emitted on the same control in the twin.
+
+    Snapshots are script-free, so without this the twin's Delete button acts at once where the real one asks first —
+    a difference found by the twin-vs-real agent study (an agent that dismisses the dialog deletes on the twin only)."""
+    import ast
+
+    for st in rec.steps:
+        if norm_route(st.url_before) != route:
+            continue
+        evs = st.events if isinstance(st.events, list) else (ast.literal_eval(st.events) if st.events else [])
+        texts = [e.get("text", "") for e in evs if isinstance(e, dict) and e.get("type") == "dialog"]
+        if not texts or not st.selector:
+            continue
+        try:
+            el = soup.select_one(st.selector)
+        except Exception:  # noqa: BLE001 - recorder selectors may use Playwright-only syntax
+            el = None
+        if el is not None:
+            el["onclick"] = "return confirm(" + json.dumps(texts[0][:120]) + ");"
+
+
 def compile_twin(rec_dir: str | Path, spec: TwinSpec, out_dir: str | Path) -> Path:
     rec_dir, out = Path(rec_dir), Path(out_dir)
     (out / "templates").mkdir(parents=True, exist_ok=True)
@@ -144,6 +166,7 @@ def compile_twin(rec_dir: str | Path, spec: TwinSpec, out_dir: str | Path) -> Pa
                 el.string = f"⟦{fld}⟧"
             else:
                 el["value"] = f"⟦{fld}⟧"
+        _replay_dialogs(soup, rec, pv.route)
         for fl in soup.select(".flash"):
             fl.decompose()
         hdr = soup.find("header")

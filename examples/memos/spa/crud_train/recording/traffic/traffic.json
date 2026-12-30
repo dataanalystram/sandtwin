@@ -1,0 +1,4093 @@
+{
+ "origin_scrubbed": true,
+ "started_epoch": 1798661000.5,
+ "entries": [
+  {
+   "seq": 0,
+   "step": 0,
+   "method": "GET",
+   "path": "/",
+   "query": "",
+   "resource_type": "document",
+   "status": 200,
+   "ms": 27,
+   "req_headers": {
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "req": "",
+   "resp": "d4b908d4cb13b771",
+   "set_cookie": []
+  },
+  {
+   "seq": 1,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/index-Gw3_tIqr.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 155,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "f12947b100633055",
+   "set_cookie": []
+  },
+  {
+   "seq": 2,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/rolldown-runtime-COiEfhsA.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 163,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "174e7e98105b0213",
+   "set_cookie": []
+  },
+  {
+   "seq": 3,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/format-aUyhjrNV.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 139,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "164e00b4e77e0fb7",
+   "set_cookie": []
+  },
+  {
+   "seq": 4,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/preload-helper-7y9sWmk5.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 164,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "564eabb7e91110d4",
+   "set_cookie": []
+  },
+  {
+   "seq": 5,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/utils-vendor-3-7E7LVg.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 161,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "674dcca29edfb2ec",
+   "set_cookie": []
+  },
+  {
+   "seq": 6,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/i18n-CSvDl2tL.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 160,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "f928825dd78ca436",
+   "set_cookie": []
+  },
+  {
+   "seq": 7,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/attachment_service_pb-DbwgXmAQ.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 159,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "fb868ffcd67c4d26",
+   "set_cookie": []
+  },
+  {
+   "seq": 8,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/timestamp-DnWKvG20.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 159,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "e1bde6f77a3b2990",
+   "set_cookie": []
+  },
+  {
+   "seq": 9,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/circle-exclamation-point-DGD8qWHB.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 160,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "7846f698f9dc5de1",
+   "set_cookie": []
+  },
+  {
+   "seq": 10,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/x-Cq3vyWD8.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 155,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "951227f6b421e103",
+   "set_cookie": []
+  },
+  {
+   "seq": 11,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/button-B9MIgMBa.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 156,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "e6c81106bfca77f1",
+   "set_cookie": []
+  },
+  {
+   "seq": 12,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/attachment-DvpEf7fU.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 155,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "960628dc9fe20168",
+   "set_cookie": []
+  },
+  {
+   "seq": 13,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/constants-CpS8wNLT.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 150,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "2b9ea705c61ee565",
+   "set_cookie": []
+  },
+  {
+   "seq": 14,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/scrollable-P_ho3Jvn.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 151,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "93c8709fd3b74964",
+   "set_cookie": []
+  },
+  {
+   "seq": 15,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/badge-JdCAl7EN.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 153,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "0791c90f9ac344e6",
+   "set_cookie": []
+  },
+  {
+   "seq": 16,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/useControlled-93kkZubG.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 163,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "495c2f4404a4d9fb",
+   "set_cookie": []
+  },
+  {
+   "seq": 17,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/CompositeRoot-DGp4YEDS.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 169,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "3ce89c8c2a9220ce",
+   "set_cookie": []
+  },
+  {
+   "seq": 18,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/useRender-BLqZq54I.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 171,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "566bef36c75e3ad0",
+   "set_cookie": []
+  },
+  {
+   "seq": 19,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/parts-CUYnuLT4.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 173,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "4c8bbe587f30e815",
+   "set_cookie": []
+  },
+  {
+   "seq": 20,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/useOpenInteractionType-Dp8vGlpb.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 174,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "b657d3f5ebcb8153",
+   "set_cookie": []
+  },
+  {
+   "seq": 21,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/useLabelableId-DAcqA5H_.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 179,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "aa9c162f2752c1cb",
+   "set_cookie": []
+  },
+  {
+   "seq": 22,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/users-DdQTvDan.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 181,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "6314083ba34d2731",
+   "set_cookie": []
+  },
+  {
+   "seq": 23,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/utils-Q787Ypke.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 185,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "b058c4dfdb9e503c",
+   "set_cookie": []
+  },
+  {
+   "seq": 24,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/useMemoQueries-D2gabuay.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 187,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "d3b1c5e06af9e612",
+   "set_cookie": []
+  },
+  {
+   "seq": 25,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/error-CEbE-_pt.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 195,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "904fd008d52a3579",
+   "set_cookie": []
+  },
+  {
+   "seq": 26,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/AuthContext-DjHlql2l.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 219,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "646cef966f3f74a0",
+   "set_cookie": []
+  },
+  {
+   "seq": 27,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/FieldItemContext-D_bYUWqi.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 170,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "93b1df197928246d",
+   "set_cookie": []
+  },
+  {
+   "seq": 28,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/CustomIcon-6U1yF2Iu.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 174,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "a60bbf6af6893e37",
+   "set_cookie": []
+  },
+  {
+   "seq": 29,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/pencil-DOREPdjH.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 180,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "086cc95b18457bc4",
+   "set_cookie": []
+  },
+  {
+   "seq": 30,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/map-pin-DvWXlKkJ.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 181,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "10d4e50b87a531d0",
+   "set_cookie": []
+  },
+  {
+   "seq": 31,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/sun-B0bLO4xR.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 183,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "d23426b5f45dae0d",
+   "set_cookie": []
+  },
+  {
+   "seq": 32,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/combobox-CigUI0uv.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 189,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "bfa87d505c3142a6",
+   "set_cookie": []
+  },
+  {
+   "seq": 33,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/palette-CW-wVeQq.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 189,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "a239d49f4371c5d7",
+   "set_cookie": []
+  },
+  {
+   "seq": 34,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/index-ClcWdnrE.css",
+   "query": "",
+   "resource_type": "stylesheet",
+   "status": 200,
+   "ms": 186,
+   "req_headers": {
+    "accept": "text/css,*/*;q=0.1"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/css; charset=utf-8"
+   },
+   "req": "",
+   "resp": "d84ac3388f5db999",
+   "set_cookie": []
+  },
+  {
+   "seq": 35,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/en-BomwhioA.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 14,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "c4f652103cd6f7f2",
+   "set_cookie": []
+  },
+  {
+   "seq": 36,
+   "step": 0,
+   "method": "POST",
+   "path": "/memos.api.AuthService/RefreshToken",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 401,
+   "ms": 17,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "content-type": "application/json"
+   },
+   "req": "",
+   "resp": "d4923858f17f914c",
+   "set_cookie": []
+  },
+  {
+   "seq": 37,
+   "step": 0,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/BatchGetInstanceSettings",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 15,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "425f0f35ee78d5e3",
+   "resp": "91c0157539a88681",
+   "set_cookie": []
+  },
+  {
+   "seq": 38,
+   "step": 0,
+   "method": "GET",
+   "path": "/favicon.svg",
+   "query": "v=bird-blue",
+   "resource_type": "other",
+   "status": 200,
+   "ms": 15,
+   "req_headers": {
+    "accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=3600",
+    "content-type": "image/svg+xml"
+   },
+   "req": "",
+   "resp": "2da22ccc5bd61db8",
+   "set_cookie": []
+  },
+  {
+   "seq": 39,
+   "step": 0,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/GetInstanceProfile",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 21,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "",
+   "resp": "5dc215d056e4a031",
+   "set_cookie": []
+  },
+  {
+   "seq": 40,
+   "step": 0,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/GetInstanceSetting",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 21,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "45e96f7faba19b42",
+   "resp": "89ec2e123bfa402d",
+   "set_cookie": []
+  },
+  {
+   "seq": 41,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/SignIn-DkEE4rhc.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 17,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "9da07c4739ac024e",
+   "set_cookie": []
+  },
+  {
+   "seq": 42,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/CredentialFields-C4jcKXo0.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 9,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "c65fed94121b01e4",
+   "set_cookie": []
+  },
+  {
+   "seq": 43,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/AuthPageLayout-Ctvri2Zi.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 9,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "4439469dced01e02",
+   "set_cookie": []
+  },
+  {
+   "seq": 44,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/PasswordSignInForm-nNIXo3ud.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 18,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "8ce9a26adc748f88",
+   "set_cookie": []
+  },
+  {
+   "seq": 45,
+   "step": 0,
+   "method": "GET",
+   "path": "/favicon.svg",
+   "query": "v=bird-blue",
+   "resource_type": "other",
+   "status": 200,
+   "ms": 15,
+   "req_headers": {
+    "accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=3600",
+    "content-type": "image/svg+xml"
+   },
+   "req": "",
+   "resp": "2da22ccc5bd61db8",
+   "set_cookie": []
+  },
+  {
+   "seq": 46,
+   "step": 0,
+   "method": "GET",
+   "path": "/assets/SignUp-5THwK4lq.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 14,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "50f136249b0a61f9",
+   "set_cookie": []
+  },
+  {
+   "seq": 47,
+   "step": 0,
+   "method": "GET",
+   "path": "/favicon.svg",
+   "query": "v=bird-blue",
+   "resource_type": "other",
+   "status": 200,
+   "ms": 13,
+   "req_headers": {
+    "accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=3600",
+    "content-type": "image/svg+xml"
+   },
+   "req": "",
+   "resp": "2da22ccc5bd61db8",
+   "set_cookie": []
+  },
+  {
+   "seq": 48,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.UserService/CreateUser",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 99,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "7b0fa761bd4808e1",
+   "resp": "e95c88f6d3ac94eb",
+   "set_cookie": []
+  },
+  {
+   "seq": 49,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.AuthService/SignIn",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 98,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "fa0880bca665b8c3",
+   "resp": "ba1b6b47ca9258f3",
+   "set_cookie": [
+    "memos_refresh=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA; Path=/; HttpOnly; Expires=Fri, 29 Jan 2027 20:03:23 GMT; SameSite=Lax"
+   ]
+  },
+  {
+   "seq": 50,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.AuthService/GetCurrentUser",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 7,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "",
+   "resp": "203ed7652861181f",
+   "set_cookie": []
+  },
+  {
+   "seq": 51,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserSettings",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 15,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "ae7a3748e5982f96",
+   "set_cookie": []
+  },
+  {
+   "seq": 52,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/GetInstanceProfile",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 45,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "",
+   "resp": "941b6ac1a9d10f31",
+   "set_cookie": []
+  },
+  {
+   "seq": 53,
+   "step": 3,
+   "method": "GET",
+   "path": "/favicon.svg",
+   "query": "v=bird-blue",
+   "resource_type": "other",
+   "status": 200,
+   "ms": 18,
+   "req_headers": {
+    "accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=3600",
+    "content-type": "image/svg+xml"
+   },
+   "req": "",
+   "resp": "2da22ccc5bd61db8",
+   "set_cookie": []
+  },
+  {
+   "seq": 54,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/GetInstanceProfile",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 26,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "",
+   "resp": "941b6ac1a9d10f31",
+   "set_cookie": []
+  },
+  {
+   "seq": 55,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/BatchGetInstanceSettings",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 24,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "425f0f35ee78d5e3",
+   "resp": "91c0157539a88681",
+   "set_cookie": []
+  },
+  {
+   "seq": 56,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/Home-DuAWSn6k.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 48,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "c49571c3d5919465",
+   "set_cookie": []
+  },
+  {
+   "seq": 57,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/deriveDefaultCreateTime-BHaYvPAh.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 52,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "2b09f4d025b8672d",
+   "set_cookie": []
+  },
+  {
+   "seq": 58,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/MemoView-DzOaIsiQ.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 54,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "dd884e4c4391d933",
+   "set_cookie": []
+  },
+  {
+   "seq": 59,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/image-plus-CVchAYbt.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 58,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "8b7a534a3bccf61f",
+   "set_cookie": []
+  },
+  {
+   "seq": 60,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/NewMemoContext-Z1f-Hpbe.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 60,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "66bcaa09edb7aeca",
+   "set_cookie": []
+  },
+  {
+   "seq": 61,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/AudioAttachmentItem-CW-f2d4O.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 67,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "b63f937817c87419",
+   "set_cookie": []
+  },
+  {
+   "seq": 62,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/PagedMemoList-BL8-Yahb.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 57,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "76104dea74087aed",
+   "set_cookie": []
+  },
+  {
+   "seq": 63,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/constants-B8rAgDR0.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 72,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "db851ad816948a1e",
+   "set_cookie": []
+  },
+  {
+   "seq": 64,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/Placeholder-CL79GhYG.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 61,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "0b52c5456af5cedb",
+   "set_cookie": []
+  },
+  {
+   "seq": 65,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/code-xml-CbtGiDeo.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 51,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "9a7a98780a134b82",
+   "set_cookie": []
+  },
+  {
+   "seq": 66,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/WelcomeGuide-Cd9KwNnK.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 60,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "010df62ad3f67803",
+   "set_cookie": []
+  },
+  {
+   "seq": 67,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/MemoListError-TIFUMgsH.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 62,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "ff56435c79541a60",
+   "set_cookie": []
+  },
+  {
+   "seq": 68,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/EditSession-DfY5--hp.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 53,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "a7a2e86877f574db",
+   "set_cookie": []
+  },
+  {
+   "seq": 69,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/message-square-DY6Wx8gV.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 58,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "67b2e064912c9c78",
+   "set_cookie": []
+  },
+  {
+   "seq": 70,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/EditSession-c947LVF3.css",
+   "query": "",
+   "resource_type": "stylesheet",
+   "status": 200,
+   "ms": 50,
+   "req_headers": {
+    "accept": "text/css,*/*;q=0.1"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/css; charset=utf-8"
+   },
+   "req": "",
+   "resp": "cdee4a9fc2ba4419",
+   "set_cookie": []
+  },
+  {
+   "seq": 71,
+   "step": 3,
+   "method": "GET",
+   "path": "/assets/platform-DN0MWs4b.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 53,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "8fd3b508d61449ab",
+   "set_cookie": []
+  },
+  {
+   "seq": 72,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListMemoViews",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 34,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 73,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.SpaceService/ListSpaces",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 25,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "deb77c7005027d67",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 74,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 32,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "db7fe2d5c8bc0f05",
+   "set_cookie": []
+  },
+  {
+   "seq": 75,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 19,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 76,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 20,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "db7fe2d5c8bc0f05",
+   "set_cookie": []
+  },
+  {
+   "seq": 77,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 47,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 78,
+   "step": 3,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserNotifications",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 38,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 79,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.MemoService/CreateMemo",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 23,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b135a146548550d0",
+   "resp": "517f619dbc0b65b5",
+   "set_cookie": []
+  },
+  {
+   "seq": 80,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 13,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "f559963cf3fc5e12",
+   "set_cookie": []
+  },
+  {
+   "seq": 81,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 19,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "025d4c10eb834970",
+   "set_cookie": []
+  },
+  {
+   "seq": 82,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 22,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "ce1f6861dfc9e0d0",
+   "set_cookie": []
+  },
+  {
+   "seq": 83,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 24,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "ce1f6861dfc9e0d0",
+   "set_cookie": []
+  },
+  {
+   "seq": 84,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 13,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "f559963cf3fc5e12",
+   "set_cookie": []
+  },
+  {
+   "seq": 85,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 12,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "ce1f6861dfc9e0d0",
+   "set_cookie": []
+  },
+  {
+   "seq": 86,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 23,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "025d4c10eb834970",
+   "set_cookie": []
+  },
+  {
+   "seq": 87,
+   "step": 7,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 24,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "ce1f6861dfc9e0d0",
+   "set_cookie": []
+  },
+  {
+   "seq": 88,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.MemoService/CreateMemo",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 8,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "96c52483f4d22940",
+   "resp": "267d87cec77a6e63",
+   "set_cookie": []
+  },
+  {
+   "seq": 89,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 42,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "5fbbbf52759cbb1b",
+   "set_cookie": []
+  },
+  {
+   "seq": 90,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 40,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "176a6c3dd81d47be",
+   "set_cookie": []
+  },
+  {
+   "seq": 91,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 34,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "07e6ae9f60557fe6",
+   "set_cookie": []
+  },
+  {
+   "seq": 92,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 37,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "07e6ae9f60557fe6",
+   "set_cookie": []
+  },
+  {
+   "seq": 93,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 27,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "5fbbbf52759cbb1b",
+   "set_cookie": []
+  },
+  {
+   "seq": 94,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 28,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "176a6c3dd81d47be",
+   "set_cookie": []
+  },
+  {
+   "seq": 95,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 28,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "07e6ae9f60557fe6",
+   "set_cookie": []
+  },
+  {
+   "seq": 96,
+   "step": 9,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 30,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "07e6ae9f60557fe6",
+   "set_cookie": []
+  },
+  {
+   "seq": 97,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.MemoService/CreateMemo",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 10,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "c1c448e15e0f4845",
+   "resp": "6b8c40e5a3c82944",
+   "set_cookie": []
+  },
+  {
+   "seq": 98,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 27,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "f0e7cdaf0793c6f9",
+   "set_cookie": []
+  },
+  {
+   "seq": 99,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 19,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "6210a903864a66a6",
+   "set_cookie": []
+  },
+  {
+   "seq": 100,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 24,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "c133d4baf18dc207",
+   "set_cookie": []
+  },
+  {
+   "seq": 101,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 22,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "6210a903864a66a6",
+   "set_cookie": []
+  },
+  {
+   "seq": 102,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 15,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "f0e7cdaf0793c6f9",
+   "set_cookie": []
+  },
+  {
+   "seq": 103,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 15,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "c133d4baf18dc207",
+   "set_cookie": []
+  },
+  {
+   "seq": 104,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 17,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "6210a903864a66a6",
+   "set_cookie": []
+  },
+  {
+   "seq": 105,
+   "step": 11,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 20,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "6210a903864a66a6",
+   "set_cookie": []
+  },
+  {
+   "seq": 106,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.MemoService/GetMemo",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 12,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "3d2a29b32ce62d18",
+   "resp": "267d87cec77a6e63",
+   "set_cookie": []
+  },
+  {
+   "seq": 107,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.MemoService/UpdateMemo",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 7,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "03a417c6e845b76d",
+   "resp": "89a06c1b95e769a9",
+   "set_cookie": []
+  },
+  {
+   "seq": 108,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 11,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "fc116626ab24dd93",
+   "set_cookie": []
+  },
+  {
+   "seq": 109,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 22,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "0c98f92ccd4359c2",
+   "set_cookie": []
+  },
+  {
+   "seq": 110,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 10,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "447ea87a75fe9b7b",
+   "set_cookie": []
+  },
+  {
+   "seq": 111,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 18,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "447ea87a75fe9b7b",
+   "set_cookie": []
+  },
+  {
+   "seq": 112,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 14,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "0c98f92ccd4359c2",
+   "set_cookie": []
+  },
+  {
+   "seq": 113,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 19,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "447ea87a75fe9b7b",
+   "set_cookie": []
+  },
+  {
+   "seq": 114,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 22,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "447ea87a75fe9b7b",
+   "set_cookie": []
+  },
+  {
+   "seq": 115,
+   "step": 15,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 22,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "fc116626ab24dd93",
+   "set_cookie": []
+  },
+  {
+   "seq": 116,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.MemoService/DeleteMemo",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 18,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b20f7e5af7f56012",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 117,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 15,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "3a055bc285060c5a",
+   "set_cookie": []
+  },
+  {
+   "seq": 118,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 15,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "04925409f34c441c",
+   "set_cookie": []
+  },
+  {
+   "seq": 119,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 19,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "04925409f34c441c",
+   "set_cookie": []
+  },
+  {
+   "seq": 120,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 26,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "c97abeea4040ac14",
+   "set_cookie": []
+  },
+  {
+   "seq": 121,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 17,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "c97abeea4040ac14",
+   "set_cookie": []
+  },
+  {
+   "seq": 122,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 22,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "3a055bc285060c5a",
+   "set_cookie": []
+  },
+  {
+   "seq": 123,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 14,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "3a055bc285060c5a",
+   "set_cookie": []
+  },
+  {
+   "seq": 124,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 26,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "04925409f34c441c",
+   "set_cookie": []
+  },
+  {
+   "seq": 125,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 23,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "04925409f34c441c",
+   "set_cookie": []
+  },
+  {
+   "seq": 126,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 32,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "04925409f34c441c",
+   "set_cookie": []
+  },
+  {
+   "seq": 127,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 28,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "04925409f34c441c",
+   "set_cookie": []
+  },
+  {
+   "seq": 128,
+   "step": 18,
+   "method": "POST",
+   "path": "/memos.api.MemoService/GetMemo",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 404,
+   "ms": 7,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "content-type": "application/json"
+   },
+   "req": "b20f7e5af7f56012",
+   "resp": "b3b82612d0e4ad23",
+   "set_cookie": []
+  },
+  {
+   "seq": 129,
+   "step": 21,
+   "method": "GET",
+   "path": "/favicon.svg",
+   "query": "v=bird-blue",
+   "resource_type": "other",
+   "status": 200,
+   "ms": 5,
+   "req_headers": {
+    "accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=3600",
+    "content-type": "image/svg+xml"
+   },
+   "req": "",
+   "resp": "2da22ccc5bd61db8",
+   "set_cookie": []
+  },
+  {
+   "seq": 130,
+   "step": 21,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 226,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "551973bd89033a29",
+   "resp": "1a9bc8972868dfc6",
+   "set_cookie": []
+  },
+  {
+   "seq": 131,
+   "step": 22,
+   "method": "GET",
+   "path": "/",
+   "query": "",
+   "resource_type": "document",
+   "status": 200,
+   "ms": 7,
+   "req_headers": {
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "text/html; charset=utf-8"
+   },
+   "req": "",
+   "resp": "d4b908d4cb13b771",
+   "set_cookie": []
+  },
+  {
+   "seq": 132,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/index-Gw3_tIqr.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 99,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "f12947b100633055",
+   "set_cookie": []
+  },
+  {
+   "seq": 133,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/rolldown-runtime-COiEfhsA.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 107,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "174e7e98105b0213",
+   "set_cookie": []
+  },
+  {
+   "seq": 134,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/preload-helper-7y9sWmk5.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 107,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "564eabb7e91110d4",
+   "set_cookie": []
+  },
+  {
+   "seq": 135,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/utils-vendor-3-7E7LVg.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 107,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "674dcca29edfb2ec",
+   "set_cookie": []
+  },
+  {
+   "seq": 136,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/i18n-CSvDl2tL.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 107,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "f928825dd78ca436",
+   "set_cookie": []
+  },
+  {
+   "seq": 137,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/attachment_service_pb-DbwgXmAQ.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 108,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "fb868ffcd67c4d26",
+   "set_cookie": []
+  },
+  {
+   "seq": 138,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/attachment-DvpEf7fU.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 84,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "960628dc9fe20168",
+   "set_cookie": []
+  },
+  {
+   "seq": 139,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/x-Cq3vyWD8.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 100,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "951227f6b421e103",
+   "set_cookie": []
+  },
+  {
+   "seq": 140,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/circle-exclamation-point-DGD8qWHB.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 105,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "7846f698f9dc5de1",
+   "set_cookie": []
+  },
+  {
+   "seq": 141,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/AuthContext-DjHlql2l.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 130,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "646cef966f3f74a0",
+   "set_cookie": []
+  },
+  {
+   "seq": 142,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/timestamp-DnWKvG20.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 137,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "e1bde6f77a3b2990",
+   "set_cookie": []
+  },
+  {
+   "seq": 143,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/button-B9MIgMBa.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 134,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "e6c81106bfca77f1",
+   "set_cookie": []
+  },
+  {
+   "seq": 144,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/format-aUyhjrNV.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 123,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "164e00b4e77e0fb7",
+   "set_cookie": []
+  },
+  {
+   "seq": 145,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/constants-CpS8wNLT.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 130,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "2b9ea705c61ee565",
+   "set_cookie": []
+  },
+  {
+   "seq": 146,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/error-CEbE-_pt.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 125,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "904fd008d52a3579",
+   "set_cookie": []
+  },
+  {
+   "seq": 147,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/useMemoQueries-D2gabuay.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 125,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "d3b1c5e06af9e612",
+   "set_cookie": []
+  },
+  {
+   "seq": 148,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/utils-Q787Ypke.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 125,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "b058c4dfdb9e503c",
+   "set_cookie": []
+  },
+  {
+   "seq": 149,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/users-DdQTvDan.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 141,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "6314083ba34d2731",
+   "set_cookie": []
+  },
+  {
+   "seq": 150,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/badge-JdCAl7EN.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 130,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "0791c90f9ac344e6",
+   "set_cookie": []
+  },
+  {
+   "seq": 151,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/useControlled-93kkZubG.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 135,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "495c2f4404a4d9fb",
+   "set_cookie": []
+  },
+  {
+   "seq": 152,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/CompositeRoot-DGp4YEDS.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 137,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "3ce89c8c2a9220ce",
+   "set_cookie": []
+  },
+  {
+   "seq": 153,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/useRender-BLqZq54I.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 145,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "566bef36c75e3ad0",
+   "set_cookie": []
+  },
+  {
+   "seq": 154,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/parts-CUYnuLT4.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 146,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "4c8bbe587f30e815",
+   "set_cookie": []
+  },
+  {
+   "seq": 155,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/useOpenInteractionType-Dp8vGlpb.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 161,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "b657d3f5ebcb8153",
+   "set_cookie": []
+  },
+  {
+   "seq": 156,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/useLabelableId-DAcqA5H_.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 162,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "aa9c162f2752c1cb",
+   "set_cookie": []
+  },
+  {
+   "seq": 157,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/FieldItemContext-D_bYUWqi.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 142,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "93b1df197928246d",
+   "set_cookie": []
+  },
+  {
+   "seq": 158,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/pencil-DOREPdjH.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 144,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "086cc95b18457bc4",
+   "set_cookie": []
+  },
+  {
+   "seq": 159,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/map-pin-DvWXlKkJ.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 147,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "10d4e50b87a531d0",
+   "set_cookie": []
+  },
+  {
+   "seq": 160,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/sun-B0bLO4xR.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 150,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "d23426b5f45dae0d",
+   "set_cookie": []
+  },
+  {
+   "seq": 161,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/palette-CW-wVeQq.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 152,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "a239d49f4371c5d7",
+   "set_cookie": []
+  },
+  {
+   "seq": 162,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/combobox-CigUI0uv.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 154,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "bfa87d505c3142a6",
+   "set_cookie": []
+  },
+  {
+   "seq": 163,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/scrollable-P_ho3Jvn.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 155,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "93c8709fd3b74964",
+   "set_cookie": []
+  },
+  {
+   "seq": 164,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/CustomIcon-6U1yF2Iu.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 156,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "a60bbf6af6893e37",
+   "set_cookie": []
+  },
+  {
+   "seq": 165,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/index-ClcWdnrE.css",
+   "query": "",
+   "resource_type": "stylesheet",
+   "status": 200,
+   "ms": 160,
+   "req_headers": {
+    "accept": "text/css,*/*;q=0.1"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/css; charset=utf-8"
+   },
+   "req": "",
+   "resp": "d84ac3388f5db999",
+   "set_cookie": []
+  },
+  {
+   "seq": 166,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/en-BomwhioA.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 7,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "c4f652103cd6f7f2",
+   "set_cookie": []
+  },
+  {
+   "seq": 167,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/GetInstanceProfile",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 21,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "",
+   "resp": "941b6ac1a9d10f31",
+   "set_cookie": []
+  },
+  {
+   "seq": 168,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/BatchGetInstanceSettings",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 19,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "425f0f35ee78d5e3",
+   "resp": "91c0157539a88681",
+   "set_cookie": []
+  },
+  {
+   "seq": 169,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.AuthService/GetCurrentUser",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 20,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "",
+   "resp": "203ed7652861181f",
+   "set_cookie": []
+  },
+  {
+   "seq": 170,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.InstanceService/GetInstanceSetting",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 20,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "45e96f7faba19b42",
+   "resp": "89ec2e123bfa402d",
+   "set_cookie": []
+  },
+  {
+   "seq": 171,
+   "step": 22,
+   "method": "GET",
+   "path": "/favicon.svg",
+   "query": "v=bird-blue",
+   "resource_type": "other",
+   "status": 200,
+   "ms": 12,
+   "req_headers": {
+    "accept": "image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=3600",
+    "content-type": "image/svg+xml"
+   },
+   "req": "",
+   "resp": "2da22ccc5bd61db8",
+   "set_cookie": []
+  },
+  {
+   "seq": 172,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserSettings",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 11,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "ae7a3748e5982f96",
+   "set_cookie": []
+  },
+  {
+   "seq": 173,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/AudioAttachmentItem-CW-f2d4O.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 11,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "b63f937817c87419",
+   "set_cookie": []
+  },
+  {
+   "seq": 174,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/deriveDefaultCreateTime-BHaYvPAh.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 16,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "2b09f4d025b8672d",
+   "set_cookie": []
+  },
+  {
+   "seq": 175,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/Home-DuAWSn6k.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 21,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "c49571c3d5919465",
+   "set_cookie": []
+  },
+  {
+   "seq": 176,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/MemoView-DzOaIsiQ.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 24,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "dd884e4c4391d933",
+   "set_cookie": []
+  },
+  {
+   "seq": 177,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/NewMemoContext-Z1f-Hpbe.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 40,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "66bcaa09edb7aeca",
+   "set_cookie": []
+  },
+  {
+   "seq": 178,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/PagedMemoList-BL8-Yahb.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 39,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "76104dea74087aed",
+   "set_cookie": []
+  },
+  {
+   "seq": 179,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/constants-B8rAgDR0.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 46,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "db851ad816948a1e",
+   "set_cookie": []
+  },
+  {
+   "seq": 180,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/image-plus-CVchAYbt.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 47,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "8b7a534a3bccf61f",
+   "set_cookie": []
+  },
+  {
+   "seq": 181,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/MemoListError-TIFUMgsH.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 41,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "ff56435c79541a60",
+   "set_cookie": []
+  },
+  {
+   "seq": 182,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/Placeholder-CL79GhYG.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 51,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "0b52c5456af5cedb",
+   "set_cookie": []
+  },
+  {
+   "seq": 183,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/WelcomeGuide-Cd9KwNnK.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 43,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "010df62ad3f67803",
+   "set_cookie": []
+  },
+  {
+   "seq": 184,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/code-xml-CbtGiDeo.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 47,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "9a7a98780a134b82",
+   "set_cookie": []
+  },
+  {
+   "seq": 185,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/message-square-DY6Wx8gV.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 46,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "67b2e064912c9c78",
+   "set_cookie": []
+  },
+  {
+   "seq": 186,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/platform-DN0MWs4b.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 43,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "8fd3b508d61449ab",
+   "set_cookie": []
+  },
+  {
+   "seq": 187,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/EditSession-DfY5--hp.js",
+   "query": "",
+   "resource_type": "script",
+   "status": 200,
+   "ms": 49,
+   "req_headers": {
+    "accept": "*/*"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/javascript; charset=utf-8"
+   },
+   "req": "",
+   "resp": "a7a2e86877f574db",
+   "set_cookie": []
+  },
+  {
+   "seq": 188,
+   "step": 22,
+   "method": "GET",
+   "path": "/assets/EditSession-c947LVF3.css",
+   "query": "",
+   "resource_type": "stylesheet",
+   "status": 200,
+   "ms": 44,
+   "req_headers": {
+    "accept": "text/css,*/*;q=0.1"
+   },
+   "resp_headers": {
+    "cache-control": "public, max-age=2592000, immutable",
+    "content-type": "text/css; charset=utf-8"
+   },
+   "req": "",
+   "resp": "cdee4a9fc2ba4419",
+   "set_cookie": []
+  },
+  {
+   "seq": 189,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListMemoViews",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 25,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 190,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 26,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "045d40eb379b6de9",
+   "resp": "3a055bc285060c5a",
+   "set_cookie": []
+  },
+  {
+   "seq": 191,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 21,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "04925409f34c441c",
+   "set_cookie": []
+  },
+  {
+   "seq": 192,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.UserService/GetUserStats",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 33,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "5e2f4cd635979c49",
+   "resp": "04925409f34c441c",
+   "set_cookie": []
+  },
+  {
+   "seq": 193,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.UserService/ListUserNotifications",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 40,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "1be30abffd6c5fd7",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 194,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.SpaceService/ListSpaces",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 37,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "deb77c7005027d67",
+   "resp": "",
+   "set_cookie": []
+  },
+  {
+   "seq": 195,
+   "step": 22,
+   "method": "POST",
+   "path": "/memos.api.MemoService/ListMemos",
+   "query": "",
+   "resource_type": "fetch",
+   "status": 200,
+   "ms": 39,
+   "req_headers": {
+    "accept": "*/*",
+    "connect-protocol-version": "1",
+    "content-type": "application/proto"
+   },
+   "resp_headers": {
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-type": "application/proto"
+   },
+   "req": "b0c2b6c591526c08",
+   "resp": "c97abeea4040ac14",
+   "set_cookie": []
+  }
+ ],
+ "scrub_counts": {
+  "secret": 2,
+  "token": 1,
+  "cookie": 1
+ }
+}

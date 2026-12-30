@@ -237,9 +237,10 @@ def _act(page, act: dict[str, Any], base_url: str) -> None:  # noqa: ANN001 - pl
 
 
 def run_agent_episode(srv, task: Task, spec: TwinSpec, policy: Policy, max_steps: int = 20, max_errors: int = 4,  # noqa: ANN001
-                      shots_dir: str | Path | None = None, env=None) -> AgentEpisode:  # noqa: ANN001
+                      shots_dir: str | Path | None = None, env=None, dialogs: str = "accept") -> AgentEpisode:  # noqa: ANN001
     """One episode. ``env`` (``envs.TwinEnv`` by default, or ``envs.RealFlaskrEnv``) resets and reads state out of
-    band; the browser never gets a control token."""
+    band; the browser never gets a control token. ``dialogs``: "accept" (default) accepts a confirm()/alert() and tells
+    the agent on its next turn; "dismiss" is Playwright's default (what the first transfer run used)."""
     from playwright.sync_api import sync_playwright
 
     from .envs import TwinEnv
@@ -258,6 +259,13 @@ def run_agent_episode(srv, task: Task, spec: TwinSpec, policy: Policy, max_steps
                                   extra_http_headers=env.browser_headers())
         page = ctx.new_page()
         page.set_default_timeout(5000)
+        seen_dialogs: list[str] = []
+
+        def on_dialog(d) -> None:  # noqa: ANN001 - playwright Dialog
+            seen_dialogs.append(d.message[:120])
+            d.accept() if dialogs == "accept" else d.dismiss()
+
+        page.on("dialog", on_dialog)
         page.goto(env.url + "/", wait_until="load")
         error, errors = "", 0
         for i in range(max_steps):
@@ -270,6 +278,10 @@ def run_agent_episode(srv, task: Task, spec: TwinSpec, policy: Policy, max_steps
             png = draw_marks(page.screenshot(), marks)
             if shots:
                 (shots / f"{i:03d}.png").write_bytes(png)
+            if seen_dialogs:
+                note = f'browser dialog "{seen_dialogs[-1]}" was {"accepted" if dialogs == "accept" else "dismissed"}'
+                error = f"{error}; {note}" if error else note
+                seen_dialogs.clear()
             obs = Observation(page.url.replace(env.url, "") or "/", marks, png, error)
             act, meta = policy.decide(task, obs, i)
             step = AgentStep(i, obs.url, act, True, "", meta.get("source", ""), meta.get("model", ""), meta.get("provider", ""),

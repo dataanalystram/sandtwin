@@ -1,0 +1,31 @@
+{
+  "name": "memos-crud-heldout",
+  "description": "HELD-OUT for the Memos SPA twin with edit, delete and search: other user and password, four different memos, edit a different one, delete a different one, search a different word, reload.",
+  "steps": [
+    {"action": "goto", "url": "/"},
+    {"action": "fill", "selector": "input[type=\"text\"]", "value": "grace"},
+    {"action": "fill", "selector": "input[type=\"password\"]", "value": "lovelace-1843-notes"},
+    {"action": "click", "selector": "button[type=\"submit\"]"},
+    {"action": "click", "selector": "[role=\"dialog\"] button:has-text(\"Skip\")"},
+    {"action": "click", "selector": ".memo-editor-root"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Book the dentist for Tuesday morning."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Renew the passport before March."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Call the bank about the card limit."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Pick up the bike from the shop."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "click", "selector": "button[aria-label=\"More\"] >> nth=0"},
+    {"action": "click", "selector": "[role=\"menuitem\"]:has-text(\"Edit\")"},
+    {"action": "fill", "selector": ".memo-editor-root >> nth=1", "value": "Pick up the bike and a new helmet."},
+    {"action": "click", "selector": "button:has-text(\"Update\")"},
+    {"action": "click", "selector": "button[aria-label=\"More\"] >> nth=3"},
+    {"action": "click", "selector": "[role=\"menuitem\"]:has-text(\"Delete\")"},
+    {"action": "click", "selector": "[role=\"dialog\"] button:has-text(\"Delete\"), [role=\"alertdialog\"] button:has-text(\"Delete\")"},
+    {"action": "click", "selector": "button[aria-label=\"Search\"]"},
+    {"action": "fill", "selector": "input[placeholder=\"Search Memos\"]", "value": "passport"},
+    {"action": "press", "selector": "input[placeholder=\"Search Memos\"]", "value": "Enter"},
+    {"action": "goto", "url": "/"}
+  ]
+}

@@ -138,7 +138,8 @@ class Image_:
         return cls(png=data, width=w, height=h)
 
     def data_url(self) -> str:
-        return "data:image/png;base64," + base64.b64encode(self.png).decode()
+        mime = "image/jpeg" if self.png[:3] == b"\xff\xd8\xff" else "image/png"
+        return f"data:{mime};base64," + base64.b64encode(self.png).decode()
 
 
 def _canonical(payload: dict[str, Any]) -> str:
@@ -240,7 +241,7 @@ class NemotronClient:
             self.last_call = {"role": role, "mode": "fixture", "provider": rec.get("provider", self.provider),
                               "host": rec.get("host", self.host), "model_requested": self.model, "model_served": rec.get("model"),
                               "usage": rec.get("usage"), "cost_usd": 0.0, "recorded_cost_usd": rec.get("cost_usd"),
-                              "latency_s": rec.get("latency_s"), "image": image is not None, "key": key}
+                              "latency_s": rec.get("latency_s"), "image": image is not None, "req_sha": key}
             self.ledger.add({"ts": time.time(), **self.last_call})
             return parse_json_content(rec["content"])
 
@@ -265,7 +266,7 @@ class NemotronClient:
                           "usage": usage, "cost_usd": round(cost, 6),
                           "cost_basis": "Token Factory list price ($0.30/$0.06/$0.90 per 1M in/cached/out)",
                           "billed_usd": None if self.provider == "nebius-token-factory" else 0.0,
-                          "projected_usd": round(projected, 6), "latency_s": latency, "image": image is not None, "key": key}
+                          "projected_usd": round(projected, 6), "latency_s": latency, "image": image is not None, "req_sha": key}
         self.ledger.add({"ts": time.time(), **self.last_call})
         if self.mode == "record":
             self.fixtures.mkdir(parents=True, exist_ok=True)

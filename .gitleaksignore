@@ -3,3 +3,4 @@
 tests/test_redact.py:jwt:7
 # Memos frontend bundle (recorded, MIT): a docs example string 'Authorization: Bearer memos_pat_...' (literal placeholder, no token)
 examples/memos/spa/train/recording/traffic/blobs/f12947b100633055:curl-auth-header:141
+examples/memos/spa/crud_train/recording/traffic/blobs/f12947b100633055:curl-auth-header:141

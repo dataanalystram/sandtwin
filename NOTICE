@@ -1,0 +1,13 @@
+Sandtwin — third-party notices
+
+Sandtwin's own code is MIT (see LICENSE). The web UI (ui/) ships these third-party packages in its built bundle:
+
+- GSAP 3.13.0 — GreenSock "Standard No Charge" License, https://gsap.com/standard-license
+  (fetched 30 Dec 2026). Permits use in any website or web application, including commercial use; it is NOT an
+  OSI-approved licence, so GSAP remains under its own terms and is not relicensed under MIT. The only prohibited use
+  is in no-code visual animation builders that compete with Webflow; Sandtwin is not one.
+- React 19.2.3 and React DOM 19.2.3 — MIT, Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Used only in tests (not shipped in the UI bundle):
+- axe-core 4.14.1 — Mozilla Public License 2.0, https://github.com/dequelabs/axe-core (accessibility checks).
+- Playwright — Apache-2.0.

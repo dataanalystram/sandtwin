@@ -4,12 +4,16 @@ permissions:
   contents: read
 jobs:
   gates:
-    runs-on: ubuntu-latest
+    # pinned: Playwright 1.57 has no browser build for the ubuntu-latest (26.04) image
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd ui && npm ci --no-fund && npm audit --omit=dev --audit-level=high && npm run build
       - run: pip install -r requirements-dev.txt
       - run: python -m ruff check .
       - run: python -m pytest -q
@@ -18,11 +22,14 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: gates
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd ui && npm ci --no-fund && npm run build
       - run: pip install -r requirements-dev.txt && python -m playwright install --with-deps chromium
       - run: CHROMIUM_PATH=$(python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()") python -m pytest -q -m e2e

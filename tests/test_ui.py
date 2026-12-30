@@ -26,9 +26,17 @@ def _ratio(a, b):
 
 
 def test_d2_text_tokens_meet_wcag_aa_on_bench_and_panel():
-    for fg in ("paper", "muted", "signal", "pass"):
-        for bg in ("bench", "panel"):
-            assert _ratio(_hex(fg), _hex(bg)) >= 4.5, (fg, bg, round(_ratio(_hex(fg), _hex(bg)), 2))
+    miss_row = "#2C1812"  # --signal at 12% over --bench (table row of a missed step), as measured by axe
+    for fg in ("paper", "muted", "signal-ink", "pass"):
+        for bg in (_hex("bench"), _hex("panel"), miss_row):
+            assert _ratio(_hex(fg), bg) >= 4.5, (fg, bg, round(_ratio(_hex(fg), bg), 2))
+
+
+def test_d2_signal_is_only_used_for_non_text_and_meets_3_to_1():
+    # WCAG 1.4.11: borders/fills need 3:1; text in the accent colour uses --signal-ink instead
+    for bg in ("bench", "panel"):
+        assert _ratio(_hex("signal"), _hex(bg)) >= 3.0
+    assert not re.search(r"[^-]color:\s*var\(--signal\)", CSS)
 
 
 def test_built_ui_is_served_and_has_no_external_urls():

@@ -30,7 +30,8 @@ Colours are the same values the fidelity composite already uses (sandtwin/fideli
 | `--paper` | `#EFEDE6` | primary text on bench; light readout panels |
 | `--rule` | `#3A3A36` | hairlines, ticks |
 | `--muted` | `#9A978C` | secondary text (contrast ≥ 4.5:1 on `--bench`, checked in §8) |
-| `--signal` | `#E8431A` | the ONE accent: failures, false-pass catches, the threshold line |
+| `--signal` | `#E8431A` | the ONE accent: failures, false-pass catches, the threshold line (borders/fills only: 4.27:1 on `--panel` is below 4.5:1 for text) |
+| `--signal-ink` | `#EE5A35` | the same accent for TEXT (≥ 4.9:1 on bench, panel and the missed-row tint; found by axe, 30 Dec) |
 | `--pass` | `#7FB069` | passed readings (never the only signal: always paired with text "pass") |
 
 Type (all free licences, self-hosted, no Google Fonts CDN): **General Sans** (Fontshare, ITF Free Font Licence) for

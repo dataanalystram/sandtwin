@@ -9,8 +9,10 @@ End: the twin's state is read out of band and ``tasks.verify`` decides. If the a
 verifier failed, the episode is a FALSE PASS — the failure Sandtwin exists to catch.
 
 Policies:
-- ``NemotronPolicy``: NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory (``llm.NemotronClient``), one
-  composite image per request. Live needs NEBIUS_API_KEY; ``record`` mode saves responses as fixtures.
+- ``NemotronPolicy``: NVIDIA Nemotron 3.5 Super VL (``llm.NemotronClient``; provider chosen by base URL and
+  recorded on every step), one marked screenshot per request plus the numbered mark list. If the provider
+  refuses images (``VisionUnavailable``) the policy continues on the numbered mark list alone and labels every
+  such step ``modality: text-marks``. ``record`` mode saves responses as fixtures.
 - ``RecordedPolicy``: replays a JSONL of responses. Every line carries ``source``: ``nemotron-recorded`` for
   responses saved from Token Factory, or ``scripted-placeholder`` for hand-written stand-ins used before a
   key exists. Placeholders are never reported as model performance.
@@ -70,6 +72,12 @@ SYSTEM = (
     "mark with value, select an option, goto a same-site path, or done when the task is complete. Never claim done "
     "unless the page shows the change was saved."
 )
+SYSTEM_TEXT = (
+    "You operate a web app through numbered marks. Each turn you get the task, the page URL, the numbered list of "
+    "interactive elements on the page (no screenshot), your previous actions, and the last error if any. Reply with ONE "
+    "JSON action: click a mark, fill a mark with value, select an option, goto a same-site path, or done when the task "
+    "is complete. Never claim done unless the page shows the change was saved."
+)
 
 
 @dataclass
@@ -91,6 +99,9 @@ class AgentStep:
     model: str = ""
     provider: str = ""
     cost_usd: float = 0.0
+    modality: str = ""
+    tokens: int = 0
+    latency_s: float = 0.0
 
 
 @dataclass
@@ -145,19 +156,38 @@ def prompt_text(task: Task, obs: Observation) -> str:
 class NemotronPolicy:
     name = "nemotron"
 
-    def __init__(self, client) -> None:  # noqa: ANN001 - llm.NemotronClient
+    def __init__(self, client, vision: bool = True) -> None:  # noqa: ANN001 - llm.NemotronClient
         self.client = client
+        self.vision = vision
+        self.history: dict[str, list[str]] = {}
 
     def decide(self, task: Task, obs: Observation, step: int) -> tuple[dict[str, Any], dict[str, Any]]:
-        from .llm import Image_
+        from .llm import Image_, VisionUnavailable
 
-        im = Image.open(io.BytesIO(obs.screenshot))
-        img = Image_(png=obs.screenshot, width=im.width, height=im.height)
-        before = self.client.ledger.spent()
-        act = self.client.chat_json("agent", SYSTEM, prompt_text(task, obs), ACTION_SCHEMA, image=img, max_tokens=200)
+        hist = self.history.setdefault(task.id, [])
+        if step == 0:
+            hist.clear()
+        text = prompt_text(task, obs) + ("\nPREVIOUS ACTIONS:\n" + "\n".join(hist[-8:]) if hist else "")
+        act = None
+        modality = "text-marks"
+        if self.vision:
+            im = Image.open(io.BytesIO(obs.screenshot))
+            img = Image_(png=obs.screenshot, width=im.width, height=im.height)
+            try:
+                act = self.client.chat_json("agent", SYSTEM, text, ACTION_SCHEMA, image=img, max_tokens=200)
+                modality = "image+marks"
+            except VisionUnavailable:
+                self.vision = False
+        if act is None:
+            act = self.client.chat_json("agent", SYSTEM_TEXT, text, ACTION_SCHEMA, max_tokens=200)
+        hist.append(f"{step}: {json.dumps({k: act.get(k) for k in ('action', 'mark', 'value') if k in act})} at {obs.url}")
+        lc = self.client.last_call
         src = "nemotron-recorded" if self.client.mode == "fixture" else "nemotron-live"
-        return act, {"source": src, "model": self.client.model, "provider": "nebius-token-factory",
-                     "cost_usd": round(self.client.ledger.spent() - before, 6)}
+        u = lc.get("usage") or {}
+        return act, {"source": src, "model": lc.get("model_served") or self.client.model, "provider": lc.get("provider", self.client.provider),
+                     "cost_usd": float(lc.get("cost_usd") or lc.get("recorded_cost_usd") or 0.0), "modality": modality,
+                     "tokens": int(u.get("total_tokens") or (u.get("prompt_tokens", 0) + u.get("completion_tokens", 0))),
+                     "latency_s": float(lc.get("latency_s") or 0.0)}
 
 
 class RecordedPolicy:
@@ -205,28 +235,28 @@ def _act(page, act: dict[str, Any], base_url: str) -> None:  # noqa: ANN001 - pl
 
 
 def run_agent_episode(srv, task: Task, spec: TwinSpec, policy: Policy, max_steps: int = 20, max_errors: int = 4,  # noqa: ANN001
-                      shots_dir: str | Path | None = None) -> AgentEpisode:
-    """One episode on a running twin (``serve.Server``). The browser has no control token."""
+                      shots_dir: str | Path | None = None, env=None) -> AgentEpisode:  # noqa: ANN001
+    """One episode. ``env`` (``envs.TwinEnv`` by default, or ``envs.RealFlaskrEnv``) resets and reads state out of
+    band; the browser never gets a control token."""
     from playwright.sync_api import sync_playwright
 
+    from .envs import TwinEnv
     from .recorder import chromium_path
 
+    env = env or TwinEnv(srv, "agent_" + task.id.replace("-", "_")[:50])
     t0 = time.monotonic()
     ep = AgentEpisode(task.id, policy.name)
-    sid = "agent_" + task.id.replace("-", "_")[:50]
-    with httpx.Client(base_url=srv.url, headers=srv.control_headers(sid), timeout=10, trust_env=False) as ctl:
-        ctl.post("/__twin/reset", json={"seed": task.seed, "clock": task.clock}).raise_for_status()
-        before = ctl.get("/__twin/state").json()
+    before = env.reset(task)
     shots = Path(shots_dir) if shots_dir else None
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=chromium_path(), args=["--no-sandbox"])
         ctx = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1,
-                                  extra_http_headers={"X-Twin-Sid": sid})
+                                  extra_http_headers=env.browser_headers())
         page = ctx.new_page()
         page.set_default_timeout(5000)
-        page.goto(srv.url + "/", wait_until="load")
+        page.goto(env.url + "/", wait_until="load")
         error, errors = "", 0
         for i in range(max_steps):
             try:
@@ -238,16 +268,17 @@ def run_agent_episode(srv, task: Task, spec: TwinSpec, policy: Policy, max_steps
             png = draw_marks(page.screenshot(), marks)
             if shots:
                 (shots / f"{i:03d}.png").write_bytes(png)
-            obs = Observation(page.url.replace(srv.url, "") or "/", marks, png, error)
+            obs = Observation(page.url.replace(env.url, "") or "/", marks, png, error)
             act, meta = policy.decide(task, obs, i)
             step = AgentStep(i, obs.url, act, True, "", meta.get("source", ""), meta.get("model", ""), meta.get("provider", ""),
-                             float(meta.get("cost_usd", 0.0)))
+                             float(meta.get("cost_usd", 0.0)), meta.get("modality", ""), int(meta.get("tokens", 0)),
+                             float(meta.get("latency_s", 0.0)))
             if act.get("action") == "done":
                 ep.claimed_done = not act.get("giveup", False)
                 ep.steps.append(step)
                 break
             try:
-                _act(page, act, srv.url)
+                _act(page, act, env.url)
                 try:
                     page.wait_for_load_state("networkidle", timeout=1500)
                 except Exception:  # noqa: BLE001
@@ -261,8 +292,7 @@ def run_agent_episode(srv, task: Task, spec: TwinSpec, policy: Policy, max_steps
                 break
         ctx.close()
         browser.close()
-    with httpx.Client(base_url=srv.url, headers=srv.control_headers(sid), timeout=10, trust_env=False) as ctl:
-        after = ctl.get("/__twin/state").json()
+    after = env.state()
     ep.verified, ep.reason = verify(task, before, after)
     ep.seconds = round(time.monotonic() - t0, 1)
     return ep
@@ -270,7 +300,7 @@ def run_agent_episode(srv, task: Task, spec: TwinSpec, policy: Policy, max_steps
 
 def main(argv: list[str] | None = None) -> None:
     """python -m sandtwin.agent --rec REC --responses R.jsonl --out DIR [--tasks ID,ID]  (recorded mode)
-    python -m sandtwin.agent --rec REC --live --out DIR   (needs NEBIUS_API_KEY; spends credits under the cap)"""
+    python -m sandtwin.agent --rec REC --live --out DIR   (provider from SANDTWIN_LLM_BASE_URL; spend cap applies)"""
     import argparse
 
     from .infer import infer
@@ -283,6 +313,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--responses")
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--record", action="store_true", help="with --live: save responses as fixtures for CI")
     ap.add_argument("--tasks", default="")
     ap.add_argument("--max-steps", type=int, default=20)
     a = ap.parse_args(argv)
@@ -294,7 +325,7 @@ def main(argv: list[str] | None = None) -> None:
     if a.live:
         from .llm import NemotronClient
 
-        policy: Policy = NemotronPolicy(NemotronClient(mode="live"))
+        policy: Policy = NemotronPolicy(NemotronClient(mode="record" if a.record else "live"))
     else:
         policy = RecordedPolicy(a.responses)
     out = Path(a.out)

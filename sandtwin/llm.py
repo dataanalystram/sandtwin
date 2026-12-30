@@ -1,8 +1,15 @@
-"""Nebius Token Factory client for NVIDIA Nemotron 3.5 Super VL — the only model path in Sandtwin.
+"""Nemotron 3.5 Super VL client — the only model path in Sandtwin. Provider-switchable by base URL.
+
+Two OpenAI-compatible providers are allowed, chosen ONLY by ``SANDTWIN_LLM_BASE_URL`` (legacy ``NEBIUS_BASE_URL``):
+- ``https://api.tokenfactory.nebius.com/v1/`` → provider ``nebius-token-factory`` (key ``NEBIUS_API_KEY``,
+  model ``nvidia/Nemotron-3.5-Super-VL``). This is the hackathon's required runtime path.
+- ``https://integrate.api.nvidia.com/v1/``    → provider ``nvidia-api-catalog`` (key ``NVIDIA_API_KEY``,
+  model ``nvidia/nemotron-3.5-super-vl-120b-a12b``), used while no Token Factory key exists.
+Every ledger line and every result is labelled with the provider, host, requested model and served model,
+so a result produced on one provider is never presented as coming from the other.
 
 Guarantees (each covered by tests/test_llm.py):
-- Direct call to Token Factory (OpenAI-compatible ``/chat/completions``); the base URL must be a
-  ``*.nebius.com`` host, so no third-party router can be configured by accident.
+- Direct call to one of the two hosts above; anything else (routers, http, look-alike hosts) is refused.
 - PII guard: every text part is scanned before sending; a request that still contains an e-mail,
   key, token or card number is refused (recordings are redacted upstream; this is the backstop).
 - Hard spend cap: the projected cost of a call (text ≈ chars/4, images via ``vision_tokens``, plus
@@ -34,6 +41,12 @@ from .vision_tokens import image_tokens
 
 DEFAULT_BASE_URL = "https://api.tokenfactory.nebius.com/v1/"
 DEFAULT_MODEL = "nvidia/Nemotron-3.5-Super-VL"
+NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1/"
+# host → (provider label, key env var, default model id, min seconds between calls)
+PROVIDERS: dict[str, tuple[str, str, str, float]] = {
+    "nebius": ("nebius-token-factory", "NEBIUS_API_KEY", DEFAULT_MODEL, 0.0),
+    "integrate.api.nvidia.com": ("nvidia-api-catalog", "NVIDIA_API_KEY", "nvidia/nemotron-3.5-super-vl-120b-a12b", 1.6),
+}
 PRICE_IN = 0.30 / 1_000_000   # USD per input token (nebius.com/models/nvidia/Nemotron-3.5-Super-VL, 30 Dec 2026)
 PRICE_CACHED = 0.06 / 1_000_000
 PRICE_OUT = 0.90 / 1_000_000
@@ -50,6 +63,34 @@ class PIIRefused(RuntimeError):
 
 class FixtureMissing(RuntimeError):
     pass
+
+
+class VisionUnavailable(RuntimeError):
+    """The provider refused an image request for a provider-side reason (e.g. its content-safety screen is down)."""
+
+
+def provider_for(base_url: str) -> tuple[str, str, str, float]:
+    u = urlparse(base_url)
+    host = u.hostname or ""
+    if u.scheme != "https":
+        raise ValueError("LLM base URL must be https")
+    if host == "nebius.com" or host.endswith(ALLOWED_HOST_SUFFIX):
+        return PROVIDERS["nebius"]
+    if host in PROVIDERS:
+        return PROVIDERS[host]
+    raise ValueError("LLM base URL must be Nebius Token Factory or integrate.api.nvidia.com (no third-party routers)")
+
+
+def parse_json_content(content: str) -> dict[str, Any]:
+    t = (content or "").strip()
+    if t.startswith("```"):
+        t = t.strip("`")
+        t = t[t.find("{"):] if "{" in t else t
+    if "{" in t and not t.startswith("{"):
+        t = t[t.find("{"):]
+    if "}" in t:
+        t = t[: t.rfind("}") + 1]
+    return json.loads(t or "{}")
 
 
 class Ledger:
@@ -116,12 +157,14 @@ class NemotronClient:
         transport: httpx.BaseTransport | None = None,
         max_retries: int = 4,
     ) -> None:
-        self.api_key = api_key if api_key is not None else os.environ.get("NEBIUS_API_KEY", "")
-        self.base_url = (base_url or os.environ.get("NEBIUS_BASE_URL") or DEFAULT_BASE_URL).rstrip("/") + "/"
-        host = urlparse(self.base_url).hostname or ""
-        if urlparse(self.base_url).scheme != "https" or not (host == "nebius.com" or host.endswith(ALLOWED_HOST_SUFFIX)):
-            raise ValueError("NEBIUS_BASE_URL must be an https Nebius Token Factory host (no third-party routers)")
-        self.model = model or os.environ.get("SANDTWIN_MODEL", DEFAULT_MODEL)
+        self.base_url = (base_url or os.environ.get("SANDTWIN_LLM_BASE_URL") or os.environ.get("NEBIUS_BASE_URL")
+                         or DEFAULT_BASE_URL).rstrip("/") + "/"
+        self.provider, key_env, default_model, self.min_interval = provider_for(self.base_url)
+        self.host = urlparse(self.base_url).hostname or ""
+        self.api_key = api_key if api_key is not None else os.environ.get(key_env, "")
+        self.model = model or os.environ.get("SANDTWIN_MODEL", default_model)
+        self.last_call: dict[str, Any] = {}
+        self._last_t = 0.0
         self.mode = mode or os.environ.get("SANDTWIN_LLM_MODE") or ("live" if self.api_key else "fixture")
         if self.mode not in {"live", "record", "fixture"}:
             raise ValueError("mode must be live, record or fixture")
@@ -172,7 +215,10 @@ class NemotronClient:
         temperature: float = 0.2,
         reasoning: bool = False,
     ) -> dict[str, Any]:
-        """Structured-output call. ``role`` labels the ledger line (analyse, judge, patch, agent)."""
+        """Structured-output call. ``role`` labels the ledger line (synth, judge, agent).
+
+        After the call ``self.last_call`` holds the honest label for the result: provider, host, requested and
+        served model, mode (live / record / fixture), tokens, latency and cost at Token Factory list price."""
         messages = self.build_messages(system, text, image)
         self.pii_check(messages)
         payload: dict[str, Any] = {
@@ -191,29 +237,45 @@ class NemotronClient:
             if not fixture.exists():
                 raise FixtureMissing(f"no recorded response for {role} ({key}); run with NEBIUS_API_KEY in record mode")
             rec = json.loads(fixture.read_text())
-            self.ledger.add({"ts": time.time(), "role": role, "mode": "fixture", "model": rec.get("model"), "cost_usd": 0.0,
-                             "usage": rec.get("usage"), "key": key})
-            return json.loads(rec["content"])
+            self.last_call = {"role": role, "mode": "fixture", "provider": rec.get("provider", self.provider),
+                              "host": rec.get("host", self.host), "model_requested": self.model, "model_served": rec.get("model"),
+                              "usage": rec.get("usage"), "cost_usd": 0.0, "recorded_cost_usd": rec.get("cost_usd"),
+                              "latency_s": rec.get("latency_s"), "image": image is not None, "key": key}
+            self.ledger.add({"ts": time.time(), **self.last_call})
+            return parse_json_content(rec["content"])
 
         projected = self.projected_cost(messages, max_tokens, [image] if image else [])
         self.ledger.check(projected)
-        data = self._post(payload)
+        wait = self.min_interval - (time.monotonic() - self._last_t)
+        if wait > 0:
+            time.sleep(wait)  # free-tier rate limit: stay under ~40 requests/minute
+        t0 = time.monotonic()
+        try:
+            data = self._post(payload, has_image=image is not None)
+        finally:
+            self._last_t = time.monotonic()
+        latency = round(time.monotonic() - t0, 2)
         usage = data.get("usage") or {}
         pin, pout = int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0))
         cached = int((usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0)
         cost = (pin - cached) * PRICE_IN + cached * PRICE_CACHED + pout * PRICE_OUT
         content = data["choices"][0]["message"].get("content") or "{}"
-        self.ledger.add({"ts": time.time(), "role": role, "mode": self.mode, "model": data.get("model", self.model),
-                         "provider": "nebius-token-factory", "usage": usage, "cost_usd": round(cost, 6),
-                         "projected_usd": round(projected, 6), "key": key})
+        self.last_call = {"role": role, "mode": self.mode, "provider": self.provider, "host": self.host,
+                          "model_requested": self.model, "model_served": data.get("model", self.model), "model": data.get("model", self.model),
+                          "usage": usage, "cost_usd": round(cost, 6),
+                          "cost_basis": "Token Factory list price ($0.30/$0.06/$0.90 per 1M in/cached/out)",
+                          "billed_usd": None if self.provider == "nebius-token-factory" else 0.0,
+                          "projected_usd": round(projected, 6), "latency_s": latency, "image": image is not None, "key": key}
+        self.ledger.add({"ts": time.time(), **self.last_call})
         if self.mode == "record":
             self.fixtures.mkdir(parents=True, exist_ok=True)
-            fixture.write_text(json.dumps({"model": data.get("model"), "usage": usage, "content": content}, indent=1))
-        return json.loads(content)
+            fixture.write_text(json.dumps({"provider": self.provider, "host": self.host, "model": data.get("model"), "usage": usage,
+                                           "cost_usd": round(cost, 6), "latency_s": latency, "content": content}, indent=1))
+        return parse_json_content(content)
 
-    def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def _post(self, payload: dict[str, Any], has_image: bool = False) -> dict[str, Any]:
         if not self.api_key:
-            raise RuntimeError("NEBIUS_API_KEY is not set")
+            raise RuntimeError(f"no API key for {self.provider}")
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         last = ""
         with httpx.Client(base_url=self.base_url, timeout=120.0, transport=self.transport, trust_env=False) as c:
@@ -222,10 +284,12 @@ class NemotronClient:
                 if r.status_code == 200:
                     return r.json()
                 last = f"{r.status_code}"
+                if has_image and r.status_code == 503 and "content safety" in r.text.lower():
+                    raise VisionUnavailable(f"{self.provider}: image requests refused (content safety screening unavailable)")
                 if r.status_code in (429, 529) or r.status_code >= 500:
                     retry_after = r.headers.get("retry-after")
                     wait = float(retry_after) if retry_after and retry_after.replace(".", "", 1).isdigit() else (2**attempt)
                     time.sleep(min(30.0, wait) * (0.5 + random.random() / 2))  # noqa: S311 - jitter, not crypto
                     continue
                 break
-        raise RuntimeError(f"Token Factory call failed: HTTP {last}")
+        raise RuntimeError(f"{self.provider} call failed: HTTP {last}")

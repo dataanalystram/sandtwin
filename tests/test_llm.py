@@ -113,3 +113,36 @@ def test_image_is_sent_as_data_url_and_budgeted(tmp_path):
     part = body["messages"][1]["content"][1]
     assert part["type"] == "image_url" and part["image_url"]["url"].startswith("data:image/png;base64,")
     assert L.NemotronClient.projected_cost(body["messages"], 0, [img]) == pytest.approx((len("s") + len("t")) / 4 * 0.30e-6 + 1000 * 0.30e-6)
+
+
+def test_provider_is_chosen_by_base_url_and_labelled(tmp_path, monkeypatch):
+    seen = {}
+
+    def h(req):
+        seen["url"] = str(req.url)
+        return ok_response()
+
+    monkeypatch.setenv("SANDTWIN_LLM_BASE_URL", "https://integrate.api.nvidia.com/v1")
+    c = L.NemotronClient(api_key="k", mode="live", fixtures_dir=tmp_path / "fx", ledger=L.Ledger(tmp_path / "l.jsonl", 1.0),
+                         transport=httpx.MockTransport(h))
+    c.min_interval = 0
+    assert c.provider == "nvidia-api-catalog" and c.model == "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    c.chat_json("synth", "sys", "hello", SCHEMA)
+    assert seen["url"] == "https://integrate.api.nvidia.com/v1/chat/completions"
+    line = json.loads((tmp_path / "l.jsonl").read_text().splitlines()[0])
+    assert line["provider"] == "nvidia-api-catalog" and line["billed_usd"] == 0.0 and line["host"] == "integrate.api.nvidia.com"
+    assert c.last_call["model_requested"] == "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    monkeypatch.setenv("SANDTWIN_LLM_BASE_URL", "https://api.tokenfactory.nebius.com/v1/")
+    c2 = L.NemotronClient(api_key="k", ledger=L.Ledger(tmp_path / "l2", 1))
+    assert c2.provider == "nebius-token-factory" and c2.model == "nvidia/Nemotron-3.5-Super-VL"
+
+
+def test_image_refused_by_content_safety_raises_vision_unavailable(tmp_path):
+    c = make(tmp_path, lambda r: httpx.Response(503, json={"error": {"message": "content safety screening is temporarily unavailable"}}))
+    img = L.Image_(png=b"x", width=10, height=10)
+    with pytest.raises(L.VisionUnavailable):
+        c.chat_json("judge", "sys", "t", SCHEMA, image=img)
+
+
+def test_json_in_code_fence_is_parsed():
+    assert L.parse_json_content('```json\n{"a": 1}\n```') == {"a": 1}

@@ -1,0 +1,247 @@
+{
+  "summary": {
+    "steps": 13,
+    "replayed": 13,
+    "visual_pass": 13,
+    "text_pass": 13,
+    "all_pass": 13,
+    "ssim_mean": 1.0,
+    "ssim_min": 1.0,
+    "text_sim_mean": 1.0,
+    "seconds": 31.0,
+    "twin": "spa (recorded frontend + faked RPC backend), mode=full",
+    "reference": "live re-recording in this environment",
+    "coverage_gaps": [],
+    "twin_state": {
+      "collections": {
+        "users": [
+          {
+            "1": "users/grace",
+            "2": "grace",
+            "8": 1,
+            "9": 1
+          }
+        ],
+        "memos": [
+          {
+            "1": "memos/sYKDvAmANUqTqyAuLl1HVC",
+            "2": "users/grace",
+            "4": "Book the dentist for Tuesday morning.\n",
+            "6": 1,
+            "7": 1,
+            "14": "",
+            "15": "Book the dentist for Tuesday morning."
+          },
+          {
+            "1": "memos/oYt2YpVMeVSZGsPM6I2uBs",
+            "2": "users/grace",
+            "4": "Renew the passport before March.\n",
+            "6": 1,
+            "7": 1,
+            "14": "",
+            "15": "Renew the passport before March."
+          },
+          {
+            "1": "memos/u3PFo8XcOQkBSFzrBWLqVU",
+            "2": "users/grace",
+            "4": "Call the bank about the card limit.\n",
+            "6": 1,
+            "7": 1,
+            "14": "",
+            "15": "Call the bank about the card limit."
+          }
+        ]
+      },
+      "phase": [
+        "/memos.api.AuthService/SignIn",
+        "/memos.api.MemoService/CreateMemo",
+        "/memos.api.UserService/CreateUser"
+      ]
+    },
+    "held_out": true
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "goto",
+      "selector": "/",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/auth/signup",
+      "twin_route": "/auth/signup",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "action": "fill",
+      "selector": "input[type=\"text\"]",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/auth/signup",
+      "twin_route": "/auth/signup",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "selector": "input[type=\"password\"]",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/auth/signup",
+      "twin_route": "/auth/signup",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 3,
+      "action": "click",
+      "selector": "button[type=\"submit\"]",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 4,
+      "action": "click",
+      "selector": "[role=\"dialog\"] button:has-text(\"Skip\")",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 5,
+      "action": "click",
+      "selector": ".memo-editor-root",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 6,
+      "action": "fill",
+      "selector": ".memo-editor-root",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 7,
+      "action": "click",
+      "selector": "button:has-text(\"Save\")",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 8,
+      "action": "fill",
+      "selector": ".memo-editor-root",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 9,
+      "action": "click",
+      "selector": "button:has-text(\"Save\")",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 10,
+      "action": "fill",
+      "selector": ".memo-editor-root",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 11,
+      "action": "click",
+      "selector": "button:has-text(\"Save\")",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 12,
+      "action": "goto",
+      "selector": "/",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    }
+  ]
+}

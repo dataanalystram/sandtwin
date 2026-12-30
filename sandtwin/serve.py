@@ -115,6 +115,16 @@ def start_twin(twin_dir: str | Path, data_dir: str | Path | None = None, port: i
     return _spawn(argv, f"http://127.0.0.1:{port}", "/__twin/health", log_dir, {"SANDTWIN_CONTROL_TOKEN": token}, timeout, token)
 
 
+def start_spa_twin(twin_dir: str | Path, port: int | None = None, log_dir: Path | None = None, timeout: float = 20.0,
+                   mode: str = "full") -> Server:
+    """SPA twin (sandtwin.spa_twin): the app's recorded frontend + a backend faked from recorded RPC traffic."""
+    port = port or free_port()
+    argv = [sys.executable, "-m", "sandtwin.spa_twin", "serve", "--dir", str(Path(twin_dir).resolve()), "--port", str(port)]
+    token = secrets.token_urlsafe(24)
+    return _spawn(argv, f"http://127.0.0.1:{port}", "/__twin/health", log_dir, {"SANDTWIN_CONTROL_TOKEN": token, "SANDTWIN_SPA_MODE": mode},
+                  timeout, token)
+
+
 def start_flaskr(db: str | Path | None = None, port: int | None = None, log_dir: Path | None = None, timeout: float = 20.0) -> Server:
     port = port or free_port()
     db = Path(db or Path(tempfile.mkdtemp(prefix="sdtw_flaskr_")) / "flaskr.sqlite")

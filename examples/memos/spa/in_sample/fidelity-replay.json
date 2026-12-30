@@ -1,0 +1,196 @@
+{
+  "summary": {
+    "steps": 10,
+    "replayed": 10,
+    "visual_pass": 10,
+    "text_pass": 10,
+    "all_pass": 10,
+    "ssim_mean": 1.0,
+    "ssim_min": 1.0,
+    "text_sim_mean": 1.0,
+    "seconds": 12.9,
+    "twin": "spa (recorded frontend + faked RPC backend), mode=full",
+    "reference": "examples/memos/spa/train/recording",
+    "coverage_gaps": [],
+    "twin_state": {
+      "collections": {
+        "users": [
+          {
+            "1": "users/ada",
+            "2": "ada",
+            "8": 1,
+            "9": 1
+          }
+        ],
+        "memos": [
+          {
+            "1": "memos/sYKDvAmANUqTqyAuLl1HVC",
+            "2": "users/ada",
+            "4": "Ship the twin builder by Friday.\n",
+            "6": 1,
+            "7": 1,
+            "14": "",
+            "15": "Ship the twin builder by Friday."
+          },
+          {
+            "1": "memos/oYt2YpVMeVSZGsPM6I2uBs",
+            "2": "users/ada",
+            "4": "Two veggie wraps for lunch.\n",
+            "6": 1,
+            "7": 1,
+            "14": "",
+            "15": "Two veggie wraps for lunch."
+          }
+        ]
+      },
+      "phase": [
+        "/memos.api.AuthService/SignIn",
+        "/memos.api.MemoService/CreateMemo",
+        "/memos.api.UserService/CreateUser"
+      ]
+    },
+    "held_out": false
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "goto",
+      "selector": "/",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/auth/signup",
+      "twin_route": "/auth/signup",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 1,
+      "action": "fill",
+      "selector": "input[type=\"text\"]",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/auth/signup",
+      "twin_route": "/auth/signup",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 2,
+      "action": "fill",
+      "selector": "input[type=\"password\"]",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/auth/signup",
+      "twin_route": "/auth/signup",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 3,
+      "action": "click",
+      "selector": "button[type=\"submit\"]",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 4,
+      "action": "click",
+      "selector": "[role=\"dialog\"] button:has-text(\"Skip\")",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 5,
+      "action": "click",
+      "selector": ".memo-editor-root",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 6,
+      "action": "fill",
+      "selector": ".memo-editor-root",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 7,
+      "action": "click",
+      "selector": "button:has-text(\"Save\")",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 8,
+      "action": "fill",
+      "selector": ".memo-editor-root",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    },
+    {
+      "index": 9,
+      "action": "click",
+      "selector": "button:has-text(\"Save\")",
+      "replay_ok": true,
+      "route_match": true,
+      "ssim": 1.0,
+      "diff_pct": 0.0,
+      "text_sim": 1.0,
+      "orig_route": "/",
+      "twin_route": "/",
+      "error": "",
+      "passed": true
+    }
+  ]
+}

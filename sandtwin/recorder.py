@@ -33,6 +33,14 @@ PII_LOCATE_JS = r"""
 }
 """
 
+# DOM-quiet settle: SPAs keep rendering after the network goes idle (e.g. a list re-rendered from a cache update).
+# Snapshots wait until the DOM has not changed for 300 ms (max 2 s), the same rule on the real app and the twin.
+DOM_QUIET_JS = """
+window.__sdtwLastMut = performance.now();
+new MutationObserver(() => { window.__sdtwLastMut = performance.now(); })
+  .observe(document, {subtree: true, childList: true, attributes: true, characterData: true});
+"""
+
 MAX_BODY = 200_000  # bytes kept per request/response body
 
 
@@ -157,11 +165,15 @@ def record(
     idle_timeout_ms: int = 5000,
     max_steps: int | None = None,
     action_timeout_ms: int = 30000,
+    traffic_dir: str | Path | None = None,
+    clock: str | None = None,
 ) -> Recording:
     """Run ``workflow`` against ``base_url`` and write a redacted recording to ``out_dir``.
 
     ``idle_timeout_ms`` caps the network-idle wait after each action (use ~1500 on twins, which
     have no background traffic). ``max_steps`` replays only a prefix, for debugging in pieces.
+    ``traffic_dir``: also capture full request/response bytes (scrubbed) for an SPA twin (sandtwin.traffic).
+    ``clock``: ISO time to pin the browser clock to (SPAs render relative times like "2 minutes ago").
     """
     from playwright.sync_api import sync_playwright
 
@@ -178,7 +190,16 @@ def record(
             ctx.tracing.start(screenshots=True, snapshots=True)
         ctx.expose_binding("__sandtwin_push", lambda source, ev: events.append(ev))
         ctx.add_init_script(RECORDER_JS)
+        ctx.add_init_script(DOM_QUIET_JS)
+        cap = None
+        if traffic_dir is not None:
+            from .traffic import TrafficCapture
+
+            cap = TrafficCapture(base_url)
+            ctx.route("**/*", cap.handle)
         page = ctx.new_page()
+        if clock:
+            page.clock.set_fixed_time(clock)
         page.set_default_timeout(action_timeout_ms)  # twins: a missing element should fail fast, not hang 30 s
         net = StepNetwork(base_url)
         page.on("response", net.on_response)
@@ -186,6 +207,8 @@ def record(
 
         for i, st in enumerate(workflow.steps[:max_steps]):
             url_before = page.url
+            if cap is not None:
+                cap.step = i
             events.clear()
             ok, err = True, ""
             input_type, field_name = "", ""
@@ -214,6 +237,10 @@ def record(
                     page.wait_for_load_state("networkidle", timeout=idle_timeout_ms)
                 except Exception:  # noqa: BLE001 - long-polling apps never go idle
                     time.sleep(0.3)
+                try:
+                    page.wait_for_function("() => performance.now() - (window.__sdtwLastMut || 0) > 300", timeout=2000, polling=100)
+                except Exception:  # noqa: BLE001 - an animated page never goes quiet; snapshot anyway
+                    pass
             except Exception as e:  # noqa: BLE001 - recorded as a failed step, not a crash
                 ok, err = False, f"{type(e).__name__}: {str(e)[:200]}"
 
@@ -271,6 +298,10 @@ def record(
             ctx.tracing.stop(path=str(out / "trace.local.zip"))
         ctx.close()
         browser.close()
+    if cap is not None:
+        scrub = cap.write(traffic_dir, red.extra_values)
+        for k, v in scrub.items():
+            red.counts[f"traffic_{k}"] = red.counts.get(f"traffic_{k}", 0) + v
 
     rec = Recording(
         app=app_name,

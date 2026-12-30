@@ -1,0 +1,19 @@
+{
+  "name": "memos-heldout-other-user-three-memos-reload",
+  "description": "HELD-OUT for the Memos SPA twin: a different admin name and password, three different memos (one more than the training workflow), then a full page reload to check the memos persist.",
+  "steps": [
+    {"action": "goto", "url": "/"},
+    {"action": "fill", "selector": "input[type=\"text\"]", "value": "grace"},
+    {"action": "fill", "selector": "input[type=\"password\"]", "value": "lovelace-1843-notes"},
+    {"action": "click", "selector": "button[type=\"submit\"]"},
+    {"action": "click", "selector": "[role=\"dialog\"] button:has-text(\"Skip\")"},
+    {"action": "click", "selector": ".memo-editor-root"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Book the dentist for Tuesday morning."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Renew the passport before March."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "fill", "selector": ".memo-editor-root", "value": "Call the bank about the card limit."},
+    {"action": "click", "selector": "button:has-text(\"Save\")"},
+    {"action": "goto", "url": "/"}
+  ]
+}

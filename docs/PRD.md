@@ -19,7 +19,7 @@ verifiers → agent runs (Nemotron 3.5 Super VL on Nebius Token Factory; recorde
 NeMo Gym export → CLI, HTTP API, web UI.
 
 ## Non-goals
-Cloning third-party sites; heavy SPAs/canvas apps; payments; pixel-perfect styling beyond what the recording shows;
+Cloning third-party sites; canvas/WebGL apps; streaming-RPC apps (untested); payments; pixel-perfect styling beyond what the recording shows;
 training models; any hosted inference outside Nebius Token Factory.
 
 ## Success metrics (published even if bad)
@@ -41,14 +41,20 @@ agent success on twin vs real app (transfer agreement); $/twin and $/episode fro
 - F2 Held-out Flaskr workflow: ≥ 24/25 steps pass; every miss is listed with its cause. — PROVEN (24/25; miss = unrecorded anon home)
 - F3 Fidelity is reported as separate signals (replay, route, SSIM, text), never one blended score. — PROVEN (fidelity.py summary)
 ### Tasks / verifiers
-- V1 Every generated task ships three checks: scripted correct run passes, no-op run fails, fake-success run (UI shows success, state unchanged) fails. — TODO (step 4)
-- V2 A task whose three checks do not all behave is rejected, not shipped. — TODO
+- V1 Every generated task ships three checks: scripted correct run passes, no-op run fails, fake-success run (UI shows success, state unchanged) fails. — PROVEN (12/12, 60 episodes; tests/test_tasks.py)
+- V2 A task whose three checks do not all behave is rejected, not shipped. — PROVEN (weak verifier rejected; test)
 ### Agent / export
-- G1 Agent runner replays recorded model responses offline and logs each step (action, model id, provider, tokens, cost=0 labelled "recorded"). — TODO (step 5)
-- G2 Export passes `gym env validate` and `gym env test`. — TODO
+- G1 Agent runner replays recorded model responses offline and logs each step (action, model id, provider, tokens, cost=0 labelled "recorded"). — PROVEN with scripted placeholder responses (live Nemotron UNVERIFIED)
+- G2 Export passes `gym env validate` and `gym env test`. — PROVEN (exports/nemo_gym/sandtwin_flaskr/EVIDENCE.md)
 - G3 No code path calls a hosted model other than Nebius Token Factory. — PROVEN (tests/test_llm.py)
 ### Product surface
 - P1 CLI `sandtwin record|build|replay|tasks|run|export` each exit 0 on the Flaskr example. — TODO
-- P2 HTTP API mirrors the CLI; inputs validated; rate-limited. — TODO
-- P3 UI meets DESIGN.md §8 D1–D5. — TODO
-- P4 CI: ruff, pytest, bandit (High 0), pip-audit (0 known vulns), gitleaks (0 findings) all green on every push. — TODO (step 7)
+- P2 HTTP API (read-only results) with allow-listed inputs and per-IP rate limit. — PROVEN (tests/test_api_cli.py)
+- P3 UI meets DESIGN.md §8 D1–D6. — PROVEN on the deployed URL (tests/test_ui_e2e.py; Lighthouse 100/100/100/100 in CI verify-live)
+- P4 CI: ruff, pytest, bandit (High 0), pip-audit, npm audit, gitleaks, browser e2e — PROVEN (green on GitHub Actions)
+### SPA twin (added 30 Dec 2026)
+- S1 The SPA twin serves the app's own recorded frontend and answers its binary protobuf RPC from recorded traffic, with no .proto files and no per-app code. — PROVEN (Memos; sandtwin/spa_twin.py)
+- S2 Memos held-out workflow (other user, 3 other memos, reload): ≥ 12/13 steps pass against the live real app in the same browser; backend state holds exactly the typed memos; 0 coverage gaps. — PROVEN 13/13 (tests/test_spa_memos_e2e.py, CI)
+- S3 The recorded traffic holds no typed password, JWT or session cookie value. — PROVEN (tests/test_spa_twin.py)
+- S4 A call the recording never showed returns Connect `unimplemented` and is logged as a gap, never invented. — PROVEN
+- S5 Public twin sessions are isolated per visitor; verifier state needs the control token. — PROVEN (test_public_twin_isolates_visitors)

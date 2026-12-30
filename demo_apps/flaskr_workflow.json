@@ -1,0 +1,26 @@
+{
+  "name": "flaskr-publish-and-edit",
+  "description": "Register, log in, publish two posts, edit one, delete one.",
+  "steps": [
+    {"action": "goto", "url": "/auth/register"},
+    {"action": "fill", "selector": "#username", "value": "ada"},
+    {"action": "fill", "selector": "#password", "value": "correct-horse-42"},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "fill", "selector": "#username", "value": "ada"},
+    {"action": "fill", "selector": "#password", "value": "correct-horse-42"},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "click", "selector": "a.action"},
+    {"action": "fill", "selector": "#title", "value": "Quarterly plan"},
+    {"action": "fill", "selector": "#body", "value": "Ship the twin builder by Friday."},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "click", "selector": "header > a.action"},
+    {"action": "fill", "selector": "#title", "value": "Lunch order"},
+    {"action": "fill", "selector": "#body", "value": "Two veggie wraps."},
+    {"action": "click", "selector": "input[type=\"submit\"]"},
+    {"action": "click", "selector": "article:nth-of-type(2) a.action"},
+    {"action": "fill", "selector": "#body", "value": "Ship the twin builder by Thursday."},
+    {"action": "click", "selector": "input[value=\"Save\"]"},
+    {"action": "click", "selector": "article:nth-of-type(1) a.action"},
+    {"action": "click", "selector": "input.danger"}
+  ]
+}

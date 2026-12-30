@@ -15,6 +15,7 @@ Rate limit: token bucket per client IP (default 60 requests / minute) → 429 wi
 from __future__ import annotations
 
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -152,4 +153,5 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--port", type=int, default=8090)
     ap.add_argument("--host", default="127.0.0.1")
     a = ap.parse_args(argv)
-    uvicorn.run(create_api(a.root), host=a.host, port=a.port, log_level="warning")
+    port = int(os.environ.get("PORT", a.port))  # hosting platforms (Render) pass the port in $PORT
+    uvicorn.run(create_api(a.root), host=a.host, port=port, log_level="warning", proxy_headers=True)

@@ -1,0 +1,28 @@
+# Render Blueprint — free instances only ($0, no card needed for free web services). Both spin down when idle.
+services:
+  - type: web
+    name: sandtwin-memos-twin
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: build/v1
+    buildCommand: pip install -r requirements.txt && python -m sandtwin.spa_twin build --traffic examples/memos/spa/train/recording/traffic --out runs/memos-twin
+    startCommand: python -m sandtwin.spa_twin serve --dir runs/memos-twin --host 0.0.0.0
+    healthCheckPath: /__twin/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SANDTWIN_CONTROL_TOKEN
+        generateValue: true
+  - type: web
+    name: sandtwin-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: build/v1
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m sandtwin api --host 0.0.0.0
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8

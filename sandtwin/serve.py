@@ -121,7 +121,7 @@ def start_spa_twin(twin_dir: str | Path, port: int | None = None, log_dir: Path 
     port = port or free_port()
     argv = [sys.executable, "-m", "sandtwin.spa_twin", "serve", "--dir", str(Path(twin_dir).resolve()), "--port", str(port)]
     token = secrets.token_urlsafe(24)
-    return _spawn(argv, f"http://127.0.0.1:{port}", "/__twin/health", log_dir, {"SANDTWIN_CONTROL_TOKEN": token, "SANDTWIN_SPA_MODE": mode},
+    return _spawn(argv, f"http://127.0.0.1:{port}", "/__twin/health", log_dir, {"SANDTWIN_CONTROL_TOKEN": token, "SANDTWIN_SPA_MODE": mode, "SANDTWIN_SINGLE_SESSION": "1"},
                   timeout, token)
 
 

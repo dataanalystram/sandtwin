@@ -133,3 +133,21 @@ def test_replay_only_ablation_leaks_the_recorded_user(twin, tmp_path):
     t = SpaTwin(twin[0].dir, mode="replay_only")
     out = _replay_as(t, "grace", ["x one.", "x two."])
     assert b"users/ada" in b"".join(b for _, _, _, b in out)  # why the ablation scores 7/13 on the held-out run
+
+
+def test_public_twin_isolates_visitors(twin):
+    from starlette.testclient import TestClient
+
+    from sandtwin.spa_twin import create_app
+
+    app = create_app(twin[0].dir, control_token="tok", single_session=False)
+    create = next(e for e in RPC if e["path"].endswith("CreateMemo"))
+    a, b = TestClient(app), TestClient(app)
+    assert a.get("/").status_code == 200 and b.get("/").status_code == 200  # each gets its own sdtw_sid cookie
+    hdr = {"content-type": "application/proto"}
+    assert a.post(create["path"], content=blob(create["req"]), headers=hdr).status_code == 200
+    sa = a.get("/__twin/state", headers={"x-twin-control": "tok"}).json()["collections"]
+    sb = b.get("/__twin/state", headers={"x-twin-control": "tok"}).json()["collections"]
+    assert len(sa.get("memos", [])) == 1 and sb.get("memos", []) == []
+    assert a.get("/__twin/state").status_code == 403  # verifier state needs the control token
+    assert a.get("/some/client/route", headers={"accept": "text/html"}).text == b.get("/").text  # SPA fallback

@@ -529,36 +529,76 @@ class SpaTwin:
         return {"collections": out, "phase": sorted(self.phase)}
 
 
-def create_app(twin_dir: str | Path, control_token: str | None = None):  # noqa: ANN201
+SID = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
+
+
+def create_app(twin_dir: str | Path, control_token: str | None = None, single_session: bool | None = None,
+               max_sessions: int = 64):  # noqa: ANN201
+    """ASGI app. Public deployments give every visitor their own twin state (cookie ``sdtw_sid``, LRU of
+    ``max_sessions``), so one judge's memos never show up for another. ``single_session`` (local replays) keeps one."""
+    from collections import OrderedDict
+
     from starlette.applications import Starlette
     from starlette.requests import Request
     from starlette.responses import JSONResponse, Response, StreamingResponse
     from starlette.routing import Route
 
-    twin = SpaTwin(twin_dir, os.environ.get("SANDTWIN_SPA_MODE", "full"))
-    index = twin.static.get(("/", "")) or next((e for e in twin.rec.entries if e["resource_type"] == "document"), None)
+    if single_session is None:
+        single_session = os.environ.get("SANDTWIN_SINGLE_SESSION", "0") == "1"
+    mode = os.environ.get("SANDTWIN_SPA_MODE", "full")
+    proto = SpaTwin(twin_dir, mode)
+    sessions: OrderedDict[str, SpaTwin] = OrderedDict()
+    slock = threading.Lock()
+    index = proto.static.get(("/", "")) or next((e for e in proto.rec.entries if e["resource_type"] == "document"), None)
+
+    def session(req: Request) -> tuple[SpaTwin, str | None]:
+        """(twin, new_sid_to_set_or_None)."""
+        if single_session:
+            return proto, None
+        sid = req.cookies.get("sdtw_sid") or req.headers.get("x-twin-sid") or ""
+        new = None
+        if not SID.match(sid):
+            sid = new = secrets_token()
+        with slock:
+            t = sessions.get(sid)
+            if t is None:
+                t = SpaTwin(twin_dir, mode)
+                sessions[sid] = t
+                while len(sessions) > max_sessions:
+                    sessions.popitem(last=False)
+            sessions.move_to_end(sid)
+        return t, new
+
+    def finish(resp: Response, new_sid: str | None) -> Response:
+        if new_sid:
+            resp.set_cookie("sdtw_sid", new_sid, httponly=True, samesite="lax", path="/", max_age=6 * 3600)
+        return resp
 
     def control_ok(req: Request) -> bool:
         return not control_token or hmac.compare_digest(req.headers.get("x-twin-control", ""), control_token)
 
     async def health(_: Request) -> Response:
-        return JSONResponse({"ok": True, "kind": "spa", "mode": twin.mode, "calls": len(twin.model["calls"])})
+        return JSONResponse({"ok": True, "kind": "spa", "mode": mode, "calls": len(proto.model["calls"]),
+                             "sessions": "single" if single_session else len(sessions)})
 
     async def state(req: Request) -> Response:
         if not control_ok(req):
             return JSONResponse({"error": "control token required"}, status_code=403)
-        return JSONResponse(twin.state())
+        t, new = session(req)
+        return finish(JSONResponse(t.state()), new)
 
     async def gaps(req: Request) -> Response:
         if not control_ok(req):
             return JSONResponse({"error": "control token required"}, status_code=403)
-        return JSONResponse(twin.gaps)
+        t, new = session(req)
+        return finish(JSONResponse(t.gaps), new)
 
     async def reset(req: Request) -> Response:
-        if not control_ok(req):
-            return JSONResponse({"error": "control token required"}, status_code=403)
-        twin.reset()
-        return JSONResponse({"ok": True})
+        t, new = session(req)
+        if not single_session or control_ok(req):  # a visitor may reset THEIR OWN session; the shared one needs the token
+            t.reset()
+            return finish(JSONResponse({"ok": True}), new)
+        return JSONResponse({"error": "control token required"}, status_code=403)
 
     async def sse(_: Request) -> Response:
         async def gen():  # noqa: ANN202 - keep the stream open like the real server; send nothing
@@ -569,30 +609,41 @@ def create_app(twin_dir: str | Path, control_token: str | None = None):  # noqa:
 
     async def anything(req: Request) -> Response:
         path = req.url.path
-        if req.method == "POST" and path in twin.by_path:
-            status, headers, body = twin.rpc(path, await req.body())
-            await asyncio.sleep(twin.latency_s(path))
+        t, new = session(req)
+        if req.method == "POST" and path in t.by_path:
+            body = await req.body()
+            if len(body) > 1_000_000:
+                return Response(b"too large", status_code=413)
+            status, headers, out = t.rpc(path, body)
+            await asyncio.sleep(t.latency_s(path))
             cookies = json.loads(headers.pop("__set_cookie", "[]"))
-            resp = Response(body, status_code=status, headers=headers)
+            resp = Response(out, status_code=status, headers=headers)
             for c in cookies:
                 resp.headers.append("set-cookie", c)
-            return resp
+            return finish(resp, new)
         if req.method == "POST" and "proto" in (req.headers.get("content-type") or ""):
-            status, headers, body = twin._gap(path, "never recorded")
-            return Response(body, status_code=status, headers=headers)
+            status, headers, out = t._gap(path, "never recorded")
+            return finish(Response(out, status_code=status, headers=headers), new)
         if req.method == "GET":
-            e = twin.static.get((path, req.url.query)) or twin.static.get((path, ""))
+            e = t.static.get((path, req.url.query)) or t.static.get((path, ""))
             if e is None and "text/html" in (req.headers.get("accept") or "") and index is not None:
                 e = index  # SPA fallback: client-side routes all load the app shell
             if e is not None:
                 h = {k: v for k, v in e["resp_headers"].items() if k.lower() in ("content-type", "cache-control")}
-                return Response(twin.rec.blob(e["resp"]), status_code=200 if e["status"] >= 300 else e["status"], headers=h)
+                h["x-sandtwin"] = "recorded frontend (Memos, MIT) served by a twin"
+                return finish(Response(t.rec.blob(e["resp"]), status_code=200 if e["status"] >= 300 else e["status"], headers=h), new)
         return Response(b"not recorded", status_code=404)
 
     routes = [Route("/__twin/health", health), Route("/__twin/state", state), Route("/__twin/gaps", gaps),
               Route("/__twin/reset", reset, methods=["POST"]), Route("/api/sse", sse),
               Route("/{p:path}", anything, methods=["GET", "POST", "PUT", "PATCH", "DELETE"])]
     return Starlette(routes=routes)
+
+
+def secrets_token() -> str:
+    import secrets
+
+    return secrets.token_urlsafe(18)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -614,9 +665,11 @@ def main(argv: list[str] | None = None) -> None:
 
     from .serve import _die_with_parent
 
-    if os.environ.get("SANDTWIN_DIE_WITH_PARENT", "1") == "1":
+    if os.environ.get("SANDTWIN_DIE_WITH_PARENT", "1") == "1" and not os.environ.get("PORT"):
         _die_with_parent()
-    uvicorn.run(create_app(a.dir, os.environ.get("SANDTWIN_CONTROL_TOKEN") or None), host=a.host, port=a.port, log_level="warning")
+    port = int(os.environ.get("PORT", a.port))  # Render & co. pass the port in $PORT
+    uvicorn.run(create_app(a.dir, os.environ.get("SANDTWIN_CONTROL_TOKEN") or None), host=a.host, port=port, log_level="warning",
+                proxy_headers=True)
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 import re
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from sandtwin.api import create_api
@@ -39,6 +40,7 @@ def test_d2_signal_is_only_used_for_non_text_and_meets_3_to_1():
     assert not re.search(r"[^-]color:\s*var\(--signal\)", CSS)
 
 
+@pytest.mark.skipif(not Path("ui/dist/index.html").exists(), reason="UI not built (cd ui && npm ci && npm run build)")
 def test_built_ui_is_served_and_has_no_external_urls():
     c = TestClient(create_api("."))
     html = c.get("/").text

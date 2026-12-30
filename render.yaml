@@ -6,7 +6,7 @@ services:
     plan: free
     region: frankfurt
     branch: build/v1
-    buildCommand: pip install -r requirements.txt && python -m sandtwin.spa_twin build --traffic examples/memos/spa/train/recording/traffic --out runs/memos-twin
+    buildCommand: pip install -r requirements.txt && python -m sandtwin.spa_twin build --traffic examples/memos/spa/crud_train/recording/traffic --out runs/memos-twin
     startCommand: python -m sandtwin.spa_twin serve --dir runs/memos-twin --host 0.0.0.0
     healthCheckPath: /__twin/health
     envVars:
@@ -14,6 +14,8 @@ services:
         value: 3.12.8
       - key: SANDTWIN_CONTROL_TOKEN
         generateValue: true
+      - key: SANDTWIN_JUDGE_BAR
+        value: "1"
   - type: web
     name: sandtwin-api
     runtime: python

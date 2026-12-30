@@ -151,3 +151,31 @@ def test_public_twin_isolates_visitors(twin):
     assert len(sa.get("memos", [])) == 1 and sb.get("memos", []) == []
     assert a.get("/__twin/state").status_code == 403  # verifier state needs the control token
     assert a.get("/some/client/route", headers={"accept": "text/html"}).text == b.get("/").text  # SPA fallback
+
+
+def test_judge_bar_is_opt_in_and_resets_only_this_session(monkeypatch, tmp_path):
+    from starlette.testclient import TestClient
+
+    from sandtwin import spa_twin as ST
+
+    tw = tmp_path / "tw"
+    ST.build("examples/memos/spa/crud_train/recording/traffic", tw)
+    for flag, want in (("0", False), ("1", True)):
+        monkeypatch.setenv("SANDTWIN_JUDGE_BAR", flag)
+        monkeypatch.setenv("SANDTWIN_SINGLE_SESSION", "0")
+        c = TestClient(ST.create_app(tw, control_token="t"))
+        html = c.get("/", headers={"accept": "text/html"}).text
+        assert ("sandtwin-reset" in html) is want
+    assert c.post("/__twin/reset", json={}).json() == {"ok": True}
+
+
+def test_search_filter_is_learned_from_one_recorded_example(tmp_path):
+    from sandtwin import spa_twin as ST
+
+    m = ST.build("examples/memos/spa/crud_train/recording/traffic", tmp_path / "tw")
+    (flt,) = m["list_filters"]["/memos.api.MemoService/ListMemos"]
+    assert flt["learned_from"] == "basil"
+    import re
+
+    got = re.search(flt["regex"], '((creator == "users/x")) && ((parent == null) && (content.contains("passport")))')
+    assert got and got.group(1) == "passport"

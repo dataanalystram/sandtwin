@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 186,
+  "completion_tokens": 34,
+  "total_tokens": 220,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 8.6e-05,
+ "latency_s": 1.47,
+ "content": "{\"action\": \"click\", \"mark\": 2, \"value\": \"\", \"reason\": \"Click the Log In link to begin the login process.\"}"
+}

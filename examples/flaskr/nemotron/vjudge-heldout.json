@@ -1,0 +1,162 @@
+{
+  "label": "Flaskr held-out, live reference",
+  "generated_at": "2026-12-30T20:19:21Z",
+  "provider": "nvidia-api-catalog",
+  "model_requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "steps": 25,
+  "judged": 0,
+  "agreement": "n/a",
+  "vision_unavailable": "nvidia-api-catalog: image requests refused (content safety screening unavailable)",
+  "rows": [
+    {
+      "step": 0,
+      "deterministic": "match",
+      "image": "step-000.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 1,
+      "deterministic": "match",
+      "image": "step-001.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 2,
+      "deterministic": "match",
+      "image": "step-002.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 3,
+      "deterministic": "match",
+      "image": "step-003.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 4,
+      "deterministic": "match",
+      "image": "step-004.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 5,
+      "deterministic": "match",
+      "image": "step-005.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 6,
+      "deterministic": "match",
+      "image": "step-006.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 7,
+      "deterministic": "match",
+      "image": "step-007.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 8,
+      "deterministic": "match",
+      "image": "step-008.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 9,
+      "deterministic": "match",
+      "image": "step-009.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 10,
+      "deterministic": "match",
+      "image": "step-010.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 11,
+      "deterministic": "match",
+      "image": "step-011.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 12,
+      "deterministic": "match",
+      "image": "step-012.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 13,
+      "deterministic": "match",
+      "image": "step-013.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 14,
+      "deterministic": "match",
+      "image": "step-014.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 15,
+      "deterministic": "match",
+      "image": "step-015.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 16,
+      "deterministic": "match",
+      "image": "step-016.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 17,
+      "deterministic": "match",
+      "image": "step-017.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 18,
+      "deterministic": "match",
+      "image": "step-018.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 19,
+      "deterministic": "match",
+      "image": "step-019.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 20,
+      "deterministic": "match",
+      "image": "step-020.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 21,
+      "deterministic": "match",
+      "image": "step-021.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 22,
+      "deterministic": "match",
+      "image": "step-022.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 23,
+      "deterministic": "match",
+      "image": "step-023.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    },
+    {
+      "step": 24,
+      "deterministic": "mismatch",
+      "image": "step-024.jpg",
+      "error": "nvidia-api-catalog: image requests refused (content safety screening unavailable)"
+    }
+  ]
+}

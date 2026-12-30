@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 432,
+  "completion_tokens": 47,
+  "total_tokens": 479,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000172,
+ "latency_s": 1.52,
+ "content": "{\"action\": \"done\", \"value\": \"\", \"reason\": \"The post titled 'Weekend hike' with body 'Trail near the lake.' has been successfully created and is now visible on the page.\"}"
+}

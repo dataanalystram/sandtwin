@@ -584,6 +584,24 @@ class SpaTwin:
 
 SID = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
+# Opt-in (SANDTWIN_JUDGE_BAR=1, set on the public deploy only; fidelity runs never set it, so screenshots are unchanged):
+# a small fixed bar that says what this is and resets only the visitor's own session.
+JUDGE_BAR = (
+    b'<div id="sandtwin-bar" role="region" aria-label="Sandtwin" style="position:fixed;right:12px;bottom:12px;z-index:2147483647;'
+    b'background:#121211;color:#EFEDE6;font:13px/1.4 ui-monospace,Menlo,monospace;padding:8px 10px;border:1px solid #E8431A;'
+    b'border-radius:2px;max-width:360px">Sandtwin replica of Memos (MIT) &middot; your private session, nothing reaches a real server '
+    b'&middot; <button type="button" id="sandtwin-reset" style="font:inherit;color:#121211;background:#EFEDE6;border:0;padding:2px 8px;'
+    b'cursor:pointer">Reset my data</button> <a href="https://dataanalystram.github.io/sandtwin/" style="color:#EFEDE6">what is this?</a></div>'
+    b"<script>document.getElementById('sandtwin-reset').onclick=function(){fetch('/__twin/reset',{method:'POST',"
+    b"headers:{'content-type':'application/json'},body:'{}'}).then(function(){try{localStorage.clear();sessionStorage.clear()}catch(e){}"
+    b"location.href='/'})}</script>"
+)
+
+
+def with_judge_bar(html: bytes) -> bytes:
+    i = html.rfind(b"</body>")
+    return html[:i] + JUDGE_BAR + html[i:] if i >= 0 else html + JUDGE_BAR
+
 
 def create_app(twin_dir: str | Path, control_token: str | None = None, single_session: bool | None = None,
                max_sessions: int = 64):  # noqa: ANN201
@@ -599,6 +617,7 @@ def create_app(twin_dir: str | Path, control_token: str | None = None, single_se
     if single_session is None:
         single_session = os.environ.get("SANDTWIN_SINGLE_SESSION", "0") == "1"
     mode = os.environ.get("SANDTWIN_SPA_MODE", "full")
+    judge_bar = os.environ.get("SANDTWIN_JUDGE_BAR") == "1"
     proto = SpaTwin(twin_dir, mode)
     sessions: OrderedDict[str, SpaTwin] = OrderedDict()
     slock = threading.Lock()
@@ -684,7 +703,10 @@ def create_app(twin_dir: str | Path, control_token: str | None = None, single_se
             if e is not None:
                 h = {k: v for k, v in e["resp_headers"].items() if k.lower() in ("content-type", "cache-control")}
                 h["x-sandtwin"] = "recorded frontend (Memos, MIT) served by a twin"
-                return finish(Response(t.rec.blob(e["resp"]), status_code=200 if e["status"] >= 300 else e["status"], headers=h), new)
+                body = t.rec.blob(e["resp"])
+                if judge_bar and "text/html" in h.get("content-type", h.get("Content-Type", "")):
+                    body = with_judge_bar(body)
+                return finish(Response(body, status_code=200 if e["status"] >= 300 else e["status"], headers=h), new)
         return Response(b"not recorded", status_code=404)
 
     routes = [Route("/__twin/health", health), Route("/__twin/state", state), Route("/__twin/gaps", gaps),

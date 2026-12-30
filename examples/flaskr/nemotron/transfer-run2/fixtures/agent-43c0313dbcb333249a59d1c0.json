@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 447,
+  "completion_tokens": 39,
+  "total_tokens": 486,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000169,
+ "latency_s": 1.48,
+ "content": "{\"action\": \"done\", \"value\": \"\", \"reason\": \"The post titled 'Tax folder' has been updated with the body 'Receipts from April.' and saved.\"}"
+}

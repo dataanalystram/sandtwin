@@ -8,6 +8,8 @@ Endpoints (GET only; every name is checked against a fixed allow-list, never use
   /api/fidelity/{subject}/{split}   → per-step fidelity report (split: in_sample | held_out | form_twin | ablation_replay_only | deployed)
   /api/tasks/{subject}              → task suite with soundness checks
   /api/episodes/{subject}           → agent episodes (labelled by response source)
+  /api/results/{subject}/{kind}     → Nemotron jobs and Memos tasks (kind: synth | synth_run1 | transfer | transfer_run1 | vjudge | memos_tasks)
+  /media/{name}/{file}              → composites and agent step strips (allow-listed folders, jpg/png only)
   /api/export/{subject}             → NeMo Gym export evidence (markdown)
 Rate limit: token bucket per client IP (default 60 requests / minute) → 429 with Retry-After.
 """
@@ -33,6 +35,12 @@ FILES: dict[str, dict[str, str]] = {
         "tasks": "examples/flaskr/tasks/suite.json",
         "episodes": "examples/flaskr/agent/episodes.json",
         "export": "exports/nemo_gym/sandtwin_flaskr/EVIDENCE.md",
+        "held_out_live": "examples/flaskr/heldout/fidelity-replay-live.json",
+        "synth": "examples/flaskr/nemotron/synth.json",
+        "synth_run1": "examples/flaskr/nemotron/synth-run1.json",
+        "transfer": "examples/flaskr/nemotron/transfer-run2/transfer.json",
+        "transfer_run1": "examples/flaskr/nemotron/transfer-run1/transfer.json",
+        "vjudge": "examples/flaskr/nemotron/vjudge-heldout.json",
     },
     "memos": {
         "form_twin": "examples/memos/fidelity-replay.json",  # the honest "before": form-app twin on an SPA
@@ -40,9 +48,21 @@ FILES: dict[str, dict[str, str]] = {
         "held_out": "examples/memos/spa/heldout/fidelity-replay.json",
         "ablation_replay_only": "examples/memos/spa/ablation_replay_only/fidelity-replay.json",
         "deployed": "examples/memos/spa/deployed/fidelity-replay.json",  # the public Render twin, scored over the internet
+        "crud_held_out": "examples/memos/spa/crud_heldout/fidelity-replay.json",  # edit + delete + search, held-out
+        "crud_before_filter": "examples/memos/spa/crud_heldout/fidelity-replay-before-search-filter.json",
+        "memos_tasks": "examples/memos/spa/tasks/memos_tasks.json",
     },
 }
-SPLITS = ("in_sample", "held_out", "form_twin", "ablation_replay_only", "deployed")
+SPLITS = ("in_sample", "held_out", "form_twin", "ablation_replay_only", "deployed", "held_out_live", "crud_held_out", "crud_before_filter")
+RESULTS = ("synth", "synth_run1", "transfer", "transfer_run1", "vjudge", "memos_tasks")  # Nemotron jobs + Memos tasks
+# image folders the UI may show (composites, agent step strips); served read-only under /media/<name>/<file>
+MEDIA: dict[str, str] = {
+    "flaskr-heldout": "examples/flaskr/heldout/composites",
+    "memos-crud": "examples/memos/spa/crud_heldout/composites",
+    "memos-heldout": "examples/memos/spa/heldout/composites",
+    "transfer-run1": "examples/flaskr/nemotron/transfer-run1/strips",
+    "transfer-run2": "examples/flaskr/nemotron/transfer-run2/strips",
+}
 
 
 class RateLimiter:
@@ -131,6 +151,25 @@ def create_api(root: str | Path = ".", per_minute: int = 60) -> FastAPI:
     @app.get("/api/episodes/{subject}")
     def episodes(subject: str) -> Any:
         return load(subject, "episodes")
+
+    @app.get("/api/results/{subject}/{kind}")
+    def results(subject: str, kind: str) -> Any:
+        if kind not in RESULTS:
+            raise HTTPException(400, f"kind must be one of {', '.join(RESULTS)}")
+        return load(subject, kind)
+
+    @app.get("/media/{name}/{rest:path}")
+    def media(name: str, rest: str) -> Any:
+        from fastapi.responses import FileResponse
+
+        base = MEDIA.get(name)
+        if base is None or not rest.endswith((".jpg", ".png")):
+            raise HTTPException(404, "no such media")
+        d = (root / base).resolve()
+        p = (d / rest).resolve()
+        if d not in p.parents or not p.is_file():
+            raise HTTPException(404, "no such media")
+        return FileResponse(p, headers={"Cache-Control": "public, max-age=86400"})
 
     @app.get("/api/export/{subject}", response_class=PlainTextResponse)
     def export(subject: str) -> str:

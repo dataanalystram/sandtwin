@@ -99,7 +99,7 @@ def _writes_per_bar(browser, base, mode):
     c.add_init_script(COUNT_WIDTH_WRITES)
     p = c.new_page()
     p.goto(base + "/")
-    p.wait_for_selector(".scale .fill", timeout=15000)
+    p.wait_for_selector(".scale .fill", state="attached", timeout=15000)  # a bar animating from scaleX(0) has no box yet
     time.sleep(0.8)  # longer than the 400 ms max transition
     bars = p.locator(".scale .fill").count()
     writes = p.evaluate("window.__widthWrites")
@@ -137,14 +137,39 @@ def test_numbers_on_screen_match_the_api(browser, base):
     held, memos = subj["flaskr"]["held_out"], subj["memos"]
     c, p, _ = open_page(browser, base)
     body = p.inner_text("main")
-    rows = [p.locator(f"#{sec} ~ table.steps tbody tr").count() for sec in ("h-bench", "h-spa")]
+    rows = [p.locator(f"#{tid} tbody tr").count() for tid in ("t-flaskr", "t-memos")]
     c.close()
     assert f"{held['passed']} / {held['steps']}" in body
     assert subj["flaskr"]["sources"]["held_out"] in body
     for split in ("held_out", "ablation_replay_only", "form_twin"):
         assert f"{memos[split]['passed']} / {memos[split]['steps']}" in body and memos["sources"][split] in body
     assert rows == [held["steps"], memos["held_out"]["steps"]]
-    assert "placeholder" in body.lower()  # honesty label: episodes are not model output
+    assert "placeholder" in body.lower()  # honesty label: the old scripted episodes are not model output
+    assert "not yet verified" in body  # honesty label: no Token Factory runtime call yet
+    for k in ("synth", "transfer"):
+        rp = f"/api/results/flaskr/{k}.json" if os.environ.get("SANDTWIN_STATIC") == "1" else f"/api/results/flaskr/{k}"
+        r = httpx.get(api_base(base) + rp, timeout=20, trust_env="127.0.0.1" not in base)
+        if r.status_code == 200 and k == "synth":
+            assert f"{r.json()['kept']} / {r.json()['proposed']} kept" in body
+
+
+@pytest.mark.parametrize("viewport", [{"width": 390, "height": 844}, {"width": 360, "height": 740}], ids=["390", "360"])
+def test_no_horizontal_overflow_on_phones(browser, base, viewport):
+    c, p, _ = open_page(browser, base, viewport=viewport)
+    w = p.evaluate("document.documentElement.scrollWidth")
+    c.close()
+    assert w <= viewport["width"], w
+
+
+def test_composites_and_step_strips_load(browser, base):
+    c, p, _ = open_page(browser, base, viewport={"width": 1280, "height": 900})
+    bad = []
+    p.on("response", lambda r: bad.append(r.url) if "/media/" in r.url and r.status >= 400 else None)
+    p.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
+    p.wait_for_load_state("networkidle")
+    n = p.evaluate("[...document.querySelectorAll('img')].filter(i => i.complete && i.naturalWidth > 0).length")
+    c.close()
+    assert n >= 4 and bad == []
 
 
 def test_api_down_shows_an_error_not_a_blank_page(browser, base):

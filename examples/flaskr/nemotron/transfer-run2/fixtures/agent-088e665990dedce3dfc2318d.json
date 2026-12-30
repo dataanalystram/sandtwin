@@ -1,0 +1,19 @@
+{
+ "provider": "nvidia-api-catalog",
+ "host": "integrate.api.nvidia.com",
+ "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+ "usage": {
+  "prompt_tokens": 260,
+  "completion_tokens": 41,
+  "total_tokens": 301,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "cost_usd": 0.000115,
+ "latency_s": 3.72,
+ "content": "{\"action\": \"fill\", \"mark\": 4, \"value\": \"pw-498873\", \"reason\": \"Fill the password field with the provided password.\"}"
+}

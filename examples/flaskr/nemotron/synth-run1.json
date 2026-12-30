@@ -36,7 +36,7 @@
       "projected_usd": 0.000952,
       "latency_s": 3.3,
       "image": false,
-      "key": "f6d3f7c76ef5a7eab744cd9c"
+      "req_sha": "f6d3f7c76ef5a7eab744cd9c"
     },
     {
       "role": "synth",
@@ -63,7 +63,7 @@
       "projected_usd": 0.000952,
       "latency_s": 3.39,
       "image": false,
-      "key": "fbbd35ff176203fd2b2db176"
+      "req_sha": "fbbd35ff176203fd2b2db176"
     },
     {
       "role": "synth",
@@ -90,7 +90,7 @@
       "projected_usd": 0.000951,
       "latency_s": 3.02,
       "image": false,
-      "key": "c4821b358d93f5fc06a73af2"
+      "req_sha": "c4821b358d93f5fc06a73af2"
     },
     {
       "role": "synth",
@@ -117,7 +117,7 @@
       "projected_usd": 0.00095,
       "latency_s": 2.66,
       "image": false,
-      "key": "7f492a2e6c93e7e893c81762"
+      "req_sha": "7f492a2e6c93e7e893c81762"
     }
   ],
   "tokens": 3115,

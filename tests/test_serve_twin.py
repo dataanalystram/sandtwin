@@ -103,3 +103,19 @@ def test_clock_freezes_created_date_and_is_validated(twin):
         c.post("/auth/login", data={"username": "ada", "password": "pw-123456"})
         c.post("/create", data={"title": "dated", "body": "x"})
         assert c.get("/__twin/state").json()["records"][0]["created"] == "2026-12-30"
+
+
+def test_unsafe_field_names_in_a_spec_are_refused(tmp_path):
+    import json
+
+    from sandtwin.twin import TwinStore, create_twin_app
+
+    with pytest.raises(ValueError):
+        TwinStore(tmp_path / "d", ["title", 'x" TEXT); DROP TABLE users; --'])
+    d = tmp_path / "t"
+    compile_twin(REC, infer(REC), d)
+    spec = json.loads((d / "twinspec.json").read_text())
+    spec["fields"].append("bad name")
+    (d / "twinspec.json").write_text(json.dumps(spec))
+    with pytest.raises(ValueError):
+        create_twin_app(d)

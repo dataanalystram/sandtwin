@@ -1,0 +1,137 @@
+"""Read-only HTTP API over Sandtwin results (what the UI and judges read). No model calls, no browser here.
+
+    python -m sandtwin api [--port 8090] [--root .]
+
+Endpoints (GET only; every name is checked against a fixed allow-list, never used as a raw path):
+  /api/health                       → {"ok": true, "version"}
+  /api/subjects                     → subjects with their headline numbers and source files
+  /api/fidelity/{subject}/{split}   → per-step fidelity report (split: in_sample | held_out)
+  /api/tasks/{subject}              → task suite with soundness checks
+  /api/episodes/{subject}           → agent episodes (labelled by response source)
+  /api/export/{subject}             → NeMo Gym export evidence (markdown)
+Rate limit: token bucket per client IP (default 60 requests / minute) → 429 with Retry-After.
+"""
+
+from __future__ import annotations
+
+import json
+import threading
+import time
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse, PlainTextResponse
+
+from . import __version__
+
+FILES: dict[str, dict[str, str]] = {
+    "flaskr": {
+        "in_sample": "examples/flaskr/fidelity-replay.json",
+        "held_out": "examples/flaskr/heldout/fidelity-replay.json",
+        "tasks": "examples/flaskr/tasks/suite.json",
+        "episodes": "examples/flaskr/agent/episodes.json",
+        "export": "exports/nemo_gym/sandtwin_flaskr/EVIDENCE.md",
+    },
+    "memos": {"in_sample": "examples/memos/fidelity-replay.json"},
+}
+
+
+class RateLimiter:
+    def __init__(self, per_minute: int = 60) -> None:
+        self.rate, self.cap = per_minute / 60.0, float(per_minute)
+        self.buckets: dict[str, tuple[float, float]] = {}
+        self.lock = threading.Lock()
+
+    def allow(self, key: str) -> tuple[bool, float]:
+        now = time.monotonic()
+        with self.lock:
+            tokens, last = self.buckets.get(key, (self.cap, now))
+            tokens = min(self.cap, tokens + (now - last) * self.rate)
+            if tokens >= 1:
+                self.buckets[key] = (tokens - 1, now)
+                return True, 0.0
+            self.buckets[key] = (tokens, now)
+            return False, (1 - tokens) / self.rate
+
+
+def create_api(root: str | Path = ".", per_minute: int = 60) -> FastAPI:
+    root = Path(root).resolve()
+    app = FastAPI(title="Sandtwin API", version=__version__, docs_url=None, redoc_url=None)
+    limiter = RateLimiter(per_minute)
+
+    @app.middleware("http")
+    async def limit(request: Request, call_next):  # noqa: ANN001, ANN202
+        ok, wait = limiter.allow(request.client.host if request.client else "?")
+        if not ok:
+            return JSONResponse({"error": "rate limited"}, status_code=429, headers={"Retry-After": str(int(wait) + 1)})
+        resp = await call_next(request)
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["Cache-Control"] = "public, max-age=60"
+        return resp
+
+    def path_for(subject: str, kind: str) -> Path:
+        rel = FILES.get(subject, {}).get(kind)
+        if rel is None:
+            raise HTTPException(404, f"no {kind} for {subject!r}")
+        p = (root / rel).resolve()
+        if root not in p.parents or not p.exists():
+            raise HTTPException(404, f"{kind} for {subject!r} not generated yet")
+        return p
+
+    def load(subject: str, kind: str) -> Any:
+        return json.loads(path_for(subject, kind).read_text())
+
+    @app.get("/api/health")
+    def health() -> dict[str, Any]:
+        return {"ok": True, "version": __version__}
+
+    @app.get("/api/subjects")
+    def subjects() -> list[dict[str, Any]]:
+        out = []
+        for name, files in FILES.items():
+            row: dict[str, Any] = {"subject": name, "sources": {}}
+            for split in ("in_sample", "held_out"):
+                if split in files and (root / files[split]).exists():
+                    s = load(name, split)["summary"]
+                    row[split] = {"passed": s["all_pass"], "steps": s["steps"]}
+                    row["sources"][split] = files[split]
+            if "tasks" in files and (root / files["tasks"]).exists():
+                t = load(name, "tasks")
+                row["tasks"] = {"sound": len(t["tasks"]), "rejected": len(t["rejected"])}
+                row["sources"]["tasks"] = files["tasks"]
+            out.append(row)
+        return out
+
+    @app.get("/api/fidelity/{subject}/{split}")
+    def fidelity(subject: str, split: str) -> Any:
+        if split not in {"in_sample", "held_out"}:
+            raise HTTPException(400, "split must be in_sample or held_out")
+        return load(subject, split)
+
+    @app.get("/api/tasks/{subject}")
+    def tasks(subject: str) -> Any:
+        return load(subject, "tasks")
+
+    @app.get("/api/episodes/{subject}")
+    def episodes(subject: str) -> Any:
+        return load(subject, "episodes")
+
+    @app.get("/api/export/{subject}", response_class=PlainTextResponse)
+    def export(subject: str) -> str:
+        return path_for(subject, "export").read_text()
+
+    return app
+
+
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+
+    import uvicorn
+
+    ap = argparse.ArgumentParser(prog="sandtwin api")
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--port", type=int, default=8090)
+    ap.add_argument("--host", default="127.0.0.1")
+    a = ap.parse_args(argv)
+    uvicorn.run(create_api(a.root), host=a.host, port=a.port, log_level="warning")

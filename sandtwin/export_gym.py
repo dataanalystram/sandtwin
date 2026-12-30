@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import tempfile
 import subprocess  # nosec B404 - fixed argv
 from pathlib import Path
 from typing import Any
@@ -237,7 +238,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--gym", required=True, help="NeMo Gym checkout root")
     ap.add_argument("--name", default="sandtwin_flaskr")
     ap.add_argument("--out", default="exports/nemo_gym")
-    ap.add_argument("--work", default="/tmp/sdtw_export")
+    ap.add_argument("--work", default=str(Path(tempfile.gettempdir()) / "sdtw_export"))
     a = ap.parse_args(argv)
     from .serve import exit_on_sigterm
 

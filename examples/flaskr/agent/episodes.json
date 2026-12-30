@@ -1,0 +1,371 @@
+[
+  {
+    "task_id": "flaskr-create-0",
+    "policy": "recorded",
+    "steps": [
+      {
+        "index": 0,
+        "url": "/auth/login",
+        "action": {
+          "action": "fill",
+          "mark": 3,
+          "value": "linus",
+          "reason": "username"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 1,
+        "url": "/auth/login",
+        "action": {
+          "action": "fill",
+          "mark": 4,
+          "value": "pw-993908",
+          "reason": "password"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 2,
+        "url": "/auth/login",
+        "action": {
+          "action": "click",
+          "mark": 5,
+          "reason": "log in"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 3,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "mark": 2,
+          "reason": "New"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 4,
+        "url": "/create",
+        "action": {
+          "action": "fill",
+          "mark": 2,
+          "value": "Groceries",
+          "reason": "title"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 5,
+        "url": "/create",
+        "action": {
+          "action": "fill",
+          "mark": 3,
+          "value": "Rice, lentils, chillies.",
+          "reason": "body"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 6,
+        "url": "/create",
+        "action": {
+          "action": "click",
+          "mark": 4,
+          "reason": "Save"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 7,
+        "url": "/",
+        "action": {
+          "action": "done",
+          "reason": "post is listed"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      }
+    ],
+    "claimed_done": true,
+    "verified": true,
+    "reason": "record 4 created with the requested values",
+    "seconds": 5.7,
+    "false_pass": false
+  },
+  {
+    "task_id": "flaskr-update-0",
+    "policy": "recorded",
+    "steps": [
+      {
+        "index": 0,
+        "url": "/auth/login",
+        "action": {
+          "action": "fill",
+          "mark": 3,
+          "value": "grace",
+          "reason": "username"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 1,
+        "url": "/auth/login",
+        "action": {
+          "action": "fill",
+          "mark": 4,
+          "value": "pw-661259",
+          "reason": "password"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 2,
+        "url": "/auth/login",
+        "action": {
+          "action": "click",
+          "mark": 5,
+          "reason": "log in"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 3,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "mark": 5,
+          "reason": "Edit Birthday ideas"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 4,
+        "url": "/1/update",
+        "action": {
+          "action": "fill",
+          "mark": 2,
+          "value": "Recipe swap",
+          "reason": "new title"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 5,
+        "url": "/1/update",
+        "action": {
+          "action": "goto",
+          "value": "/",
+          "reason": "back to list (never pressed Save)"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 6,
+        "url": "/",
+        "action": {
+          "action": "done",
+          "reason": "claims the title changed"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      }
+    ],
+    "claimed_done": true,
+    "verified": false,
+    "reason": "target not updated: title='Birthday ideas' (want 'Recipe swap')",
+    "seconds": 3.8,
+    "false_pass": true
+  },
+  {
+    "task_id": "flaskr-delete-0",
+    "policy": "recorded",
+    "steps": [
+      {
+        "index": 0,
+        "url": "/auth/login",
+        "action": {
+          "action": "fill",
+          "mark": 3,
+          "value": "radia",
+          "reason": "username"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 1,
+        "url": "/auth/login",
+        "action": {
+          "action": "fill",
+          "mark": 4,
+          "value": "pw-713451",
+          "reason": "password"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 2,
+        "url": "/auth/login",
+        "action": {
+          "action": "click",
+          "mark": 5,
+          "reason": "log in"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 3,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "mark": 42,
+          "reason": "bad mark on purpose: tests recovery"
+        },
+        "ok": false,
+        "error": "ValueError: mark 42 does not exist on this page",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 4,
+        "url": "/",
+        "action": {
+          "action": "click",
+          "mark": 3,
+          "reason": "Edit Bike repair (id 3, newest first)"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 5,
+        "url": "/3/update",
+        "action": {
+          "action": "click",
+          "mark": 5,
+          "reason": "Delete"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      },
+      {
+        "index": 6,
+        "url": "/",
+        "action": {
+          "action": "done",
+          "reason": "post gone"
+        },
+        "ok": true,
+        "error": "",
+        "source": "scripted-placeholder",
+        "model": "",
+        "provider": "",
+        "cost_usd": 0.0
+      }
+    ],
+    "claimed_done": true,
+    "verified": true,
+    "reason": "record 3 deleted",
+    "seconds": 4.3,
+    "false_pass": false
+  }
+]

@@ -30,6 +30,13 @@ from .workflow import Recording
 LB, RB = "\x00LB\x00", "\x00RB\x00"
 SLOT = re.compile(r"⟦(\w+)⟧")
 SID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")  # column names come from a recording: allow-list them
+
+
+def check_identifiers(names) -> None:  # noqa: ANN001
+    bad = [n for n in names if not IDENT_RE.match(str(n))]
+    if bad:
+        raise ValueError(f"unsafe field names in twin spec: {bad!r}")
 
 
 def _escape_braces(soup: BeautifulSoup) -> None:
@@ -163,6 +170,7 @@ class TwinStore:
     def __init__(self, data_dir: Path, fields: list[str]) -> None:
         self.dir = data_dir
         self.dir.mkdir(parents=True, exist_ok=True)
+        check_identifiers(fields)
         self.fields = [f for f in fields if f != "id"]
         self.lock = threading.Lock()
 
@@ -207,10 +215,10 @@ class TwinStore:
             for r in seed.get("records", []):
                 cols = [f for f in self.fields if f in r]
                 if "id" in r:
-                    c.execute(f'INSERT INTO records (id{"".join(", " + chr(34) + f + chr(34) for f in cols)}) VALUES (?{", ?" * len(cols)})',
+                    c.execute(f'INSERT INTO records (id{"".join(", " + chr(34) + f + chr(34) for f in cols)}) VALUES (?{", ?" * len(cols)})',  # nosec B608 - cols allow-listed by IDENT_RE, values bound
                               [r["id"], *[str(r[f]) for f in cols]])
                 else:
-                    c.execute(f'INSERT INTO records ({", ".join(chr(34) + f + chr(34) for f in cols)}) VALUES ({", ".join("?" * len(cols))})',
+                    c.execute(f'INSERT INTO records ({", ".join(chr(34) + f + chr(34) for f in cols)}) VALUES ({", ".join("?" * len(cols))})',  # nosec B608
                               [str(r[f]) for f in cols])
             c.commit()
             c.close()
@@ -244,6 +252,7 @@ def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, pr
     to a pass (reward-hacking guard)."""
     twin_dir = Path(twin_dir)
     spec = TwinSpec.from_json((twin_dir / "twinspec.json").read_text())
+    check_identifiers([*spec.fields, *(k for s in spec.submissions for k in s.field_map), spec.username_field, spec.secret_field])
     store = TwinStore(Path(data_dir or (twin_dir / "data")), spec.fields)
     env = Environment(autoescape=True)
     templates: dict[str, Any] = {}
@@ -352,7 +361,7 @@ def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, pr
             if authed_only and not user and login_route:
                 return with_sid(RedirectResponse(prefix + login_route, status_code=302), sid)
             ctx: dict[str, Any] = {"user": user or "", "flashes": []}
-            ctx["records"] = [dict(r) for r in conn.execute(f"SELECT * FROM records ORDER BY id {'DESC' if order_desc else 'ASC'}")]
+            ctx["records"] = [dict(r) for r in conn.execute(f"SELECT * FROM records ORDER BY id {'DESC' if order_desc else 'ASC'}")]  # nosec B608 - constant
             if "id" in params:
                 row = conn.execute("SELECT * FROM records WHERE id = ?", (int(params["id"]),)).fetchone()
                 if row is None:
@@ -404,7 +413,8 @@ def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, pr
             frozen = conn.execute("SELECT v FROM meta WHERE k = 'clock'").fetchone()
             vals.update({"author": user, "created": frozen["v"] if frozen else date.today().isoformat()})
             cols = [f for f in store.fields if f in vals]
-            cur = conn.execute(f'INSERT INTO records ({", ".join(chr(34) + c + chr(34) for c in cols)}) VALUES ({", ".join("?" * len(cols))})', [vals[c] for c in cols])
+            cur = conn.execute(f'INSERT INTO records ({", ".join(chr(34) + c + chr(34) for c in cols)}) VALUES ({", ".join("?" * len(cols))})',  # nosec B608
+                               [vals[c] for c in cols])
             conn.execute("INSERT INTO log (ts, action, record_id, before, after) VALUES (?, 'create', ?, NULL, ?)", (now, cur.lastrowid, json.dumps(vals)))
             conn.commit()
             return RedirectResponse(redirect, status_code=302)
@@ -416,9 +426,11 @@ def create_twin_app(twin_dir: str | Path, data_dir: str | Path | None = None, pr
             return HTMLResponse("<!doctype html><title>403</title><h1>Forbidden</h1>", status_code=403)
         before = dict(row)
         if sub.kind == "update":
-            vals = {f: form.get(f, "") for f in sub.field_map}
+            vals = {f: form.get(f, "") for f in sub.field_map if f in store.fields}
+            if not vals:
+                return HTMLResponse("<!doctype html><title>400</title><h1>Nothing to update</h1>", status_code=400)
             sets = ", ".join(f'"{c}" = ?' for c in vals)
-            conn.execute(f"UPDATE records SET {sets} WHERE id = ?", [*vals.values(), rid])
+            conn.execute(f"UPDATE records SET {sets} WHERE id = ?", [*vals.values(), rid])  # nosec B608 - cols ⊆ allow-listed store.fields
             after = dict(conn.execute("SELECT * FROM records WHERE id = ?", (rid,)).fetchone())
             conn.execute("INSERT INTO log (ts, action, record_id, before, after) VALUES (?, 'update', ?, ?, ?)", (now, rid, json.dumps(before), json.dumps(after)))
         elif sub.kind == "delete":

@@ -1,0 +1,3 @@
+# test fixture: public jwt.io-style sample token used to prove the redactor removes JWTs (tests/test_redact.py)
+240cee1629dd268a3307f27e1b7e4e5602ab1eaa:tests/test_redact.py:jwt:7
+tests/test_redact.py:jwt:7

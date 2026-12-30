@@ -1,0 +1,34 @@
+name: sandtwin_flaskr
+version: 0.1.0
+experimental: true
+kind: environment
+integration_profile: custom-gym-verifier
+domain: agent
+description: "Sandtwin twin of Flaskr (BSD-3-Clause demo app): generated CRUD tasks scored on the twin's backend state and mutation log, never on the agent's claim. Each task passed a soundness gate (oracle passes, no-op fails, fake-success runs fail)."
+modality:
+- text
+licensing: MIT
+authors:
+- dataanalystram
+maintainers:
+- dataanalystram
+capabilities: unknown
+domains: unknown
+requirements:
+  gpu: false
+  network: no-network
+reward:
+  range:
+  - 0.0
+  - 1.0
+  higher_is_better: true
+determinism: unknown
+resources_server: sandtwin_flaskr
+agent_server: simple_agent
+datasets:
+- name: sandtwin_flaskr
+  type: example
+  jsonl_fpath: environments/sandtwin_flaskr/data/example.jsonl
+  num_repeats: 1
+model_server: policy_model
+lifecycle: active

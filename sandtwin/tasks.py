@@ -25,6 +25,7 @@ from typing import Any, Callable
 import httpx
 
 from .infer import TwinSpec
+from .verifier_core import verify_state
 from .workflow import Step, Workflow
 
 TITLES = ["Standup notes", "Groceries", "Trip idea", "Reading list", "Garden plan", "Bike repair", "Recipe swap",
@@ -54,59 +55,9 @@ class Task:
 # --------------------------------------------------------------------------- verifier
 
 
-def _by_id(rows: list[dict[str, Any]]) -> dict[int, dict[str, Any]]:
-    return {int(r["id"]): r for r in rows}
-
-
 def verify(task: Task, before: dict[str, Any], after: dict[str, Any]) -> tuple[bool, str]:
-    """Pure function of (task, state before, state after). Returns (passed, reason)."""
-    b, a = _by_id(before["records"]), _by_id(after["records"])
-    last_seq = max((e["seq"] for e in before.get("log", [])), default=0)
-    new_log = [e for e in after.get("log", []) if e["seq"] > last_seq]
-    exp = task.expect
-    fields = exp.get("fields", {})
-
-    if task.kind == "create":
-        new_ids = sorted(set(a) - set(b))
-        if not new_ids:
-            return False, "no new record was created"
-        if len(new_ids) > 1:
-            return False, f"{len(new_ids)} records created, expected exactly 1"
-        rec = a[new_ids[0]]
-        bad = {k: (rec.get(k), v) for k, v in fields.items() if rec.get(k) != v}
-        if bad:
-            return False, "new record has wrong values: " + ", ".join(f"{k}={got!r} (want {want!r})" for k, (got, want) in bad.items())
-        if exp.get("author") and rec.get("author") != exp["author"]:
-            return False, f"new record author {rec.get('author')!r}, want {exp['author']!r}"
-        changed = [i for i in b if a.get(i) != b[i]]
-        if changed:
-            return False, f"other records changed or removed: {changed}"
-        if not any(e["action"] == "create" and e["record_id"] == new_ids[0] for e in new_log):
-            return False, "no create in the mutation log for this episode"
-        return True, f"record {new_ids[0]} created with the requested values"
-
-    target = int(exp["target_id"])
-    if task.kind == "update":
-        if target not in a:
-            return False, f"target record {target} is gone"
-        bad = {k: (a[target].get(k), v) for k, v in fields.items() if a[target].get(k) != v}
-        if bad:
-            return False, "target not updated: " + ", ".join(f"{k}={got!r} (want {want!r})" for k, (got, want) in bad.items())
-        others = [i for i in b if i != target and a.get(i) != b[i]]
-        if others or set(a) != set(b):
-            return False, f"other records changed, added or removed: {others or sorted(set(a) ^ set(b))}"
-        if not any(e["action"] == "update" and e["record_id"] == target for e in new_log):
-            return False, "no update in the mutation log for this episode"
-        return True, f"record {target} updated"
-
-    if task.kind == "delete":
-        if target in a:
-            return False, f"target record {target} still exists"
-        others = [i for i in b if i != target and a.get(i) != b[i]]
-        if others or set(a) - set(b):
-            return False, f"other records changed, added or removed: {others or sorted(set(a) - set(b))}"
-        return True, f"record {target} deleted"
-    return False, f"unknown task kind {task.kind!r}"
+    """Pure function of (task, state before, state after). Returns (passed, reason). See verifier_core."""
+    return verify_state(task.kind, task.expect, before, after)
 
 
 # --------------------------------------------------------------------------- generation
@@ -248,8 +199,9 @@ class Episode:
     reason: str
 
 
-def run_episode(base_url: str, control_headers: Callable[[str], dict[str, str]], task: Task, spec: TwinSpec, actor: str,
-                seed_override: dict[str, Any] | None = None) -> Episode:
+def run_episode_states(base_url: str, control_headers: Callable[[str], dict[str, str]], task: Task, spec: TwinSpec, actor: str,
+                       seed_override: dict[str, Any] | None = None) -> tuple[dict[str, Any], dict[str, Any], Episode]:
+    """One HTTP-level episode; returns (state before, state after, verdict)."""
     sid = "ep_" + secrets.token_hex(6)
     with httpx.Client(base_url=base_url, headers=control_headers(sid), timeout=10, trust_env=False) as ctl:
         r = ctl.post("/__twin/reset", json={"seed": seed_override or task.seed, "clock": task.clock})
@@ -261,7 +213,12 @@ def run_episode(base_url: str, control_headers: Callable[[str], dict[str, str]],
     with httpx.Client(base_url=base_url, headers=control_headers(sid), timeout=10, trust_env=False) as ctl:
         after = ctl.get("/__twin/state").json()
     ok, why = verify(task, before, after)
-    return Episode(task.id, actor, ok, why)
+    return before, after, Episode(task.id, actor, ok, why)
+
+
+def run_episode(base_url: str, control_headers: Callable[[str], dict[str, str]], task: Task, spec: TwinSpec, actor: str,
+                seed_override: dict[str, Any] | None = None) -> Episode:
+    return run_episode_states(base_url, control_headers, task, spec, actor, seed_override)[2]
 
 
 @dataclass

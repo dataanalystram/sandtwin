@@ -138,6 +138,7 @@ class TwinStore:
 
     def conn(self, sid: str) -> sqlite3.Connection:
         p = self._path(sid)
+        self.dir.mkdir(parents=True, exist_ok=True)
         fresh = not p.exists()
         c = sqlite3.connect(p, check_same_thread=False)
         c.row_factory = sqlite3.Row

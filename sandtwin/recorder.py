@@ -70,6 +70,19 @@ def _form_body(text: str) -> Any:
         return None
 
 
+def _evaluate_settled(page, script: str, tries: int = 6):  # noqa: ANN001
+    """Evaluate after any in-flight navigation settles (a click may navigate a moment later)."""
+    last: Exception | None = None
+    for _ in range(tries):
+        try:
+            page.wait_for_load_state("load", timeout=5000)
+            return page.evaluate(script)
+        except Exception as e:  # noqa: BLE001 - "Execution context was destroyed" during navigation
+            last = e
+            time.sleep(0.25)
+    raise RuntimeError(f"page never settled: {last}")
+
+
 class StepNetwork:
     """Collects same-origin document/xhr/fetch traffic for the current step."""
 
@@ -169,12 +182,12 @@ def record(
             except Exception as e:  # noqa: BLE001 - recorded as a failed step, not a crash
                 ok, err = False, f"{type(e).__name__}: {str(e)[:200]}"
 
-            snap = page.evaluate(SNAPSHOT_JS)
+            snap = _evaluate_settled(page, SNAPSHOT_JS)
             dom_file = f"steps/{i:03d}.html"
             (out / dom_file).write_text(red.text(snap["html"]))
             shot_file = f"steps/{i:03d}.png"
             try:
-                sels = page.evaluate(PII_LOCATE_JS)
+                sels = _evaluate_settled(page, PII_LOCATE_JS)
             except Exception:  # noqa: BLE001
                 sels = []
             masks = [page.locator(s) for s in sels]

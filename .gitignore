@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+runs/tmp/
+.pytest_cache/
+.ruff_cache/
+*.har.zip
+.env
+instance/

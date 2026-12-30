@@ -23,7 +23,7 @@ Status: DONE (proven, evidence linked) · PARTIAL · TODO · NEEDS RAM · UNVERI
 | R11 | Third-party SDK/API/data must be used per their terms | Demo subjects: our own apps + permissively licensed OSS run locally (licence checked per app in docs/research/demo-subjects.md); Playwright Apache-2.0; NeMo Gym Apache-2.0; fonts Fontshare (ITF Free Font Licence) | NOTICE | PARTIAL |
 | R12 | Public repo with "all necessary source code, assets, and instructions … including a README with setup instructions" | README + Makefile + .env.example | — | PARTIAL |
 | R13 | "OSI-approved open source license file … at the root … detectable and visible at the top of the repository page (in the About section)" | MIT LICENSE created with the repo | GitHub API `license.spdx_id = MIT` returned at creation (30 Dec) | DONE (re-check on main at submit) |
-| R14 | "Provide a URL to a working demo, hosted application, or test build" | Cloudflare Pages UI + Render free API | — | TODO |
+| R14 | "Provide a URL to a working demo, hosted application, or test build" | GitHub Pages bench (static UI + API JSON) + Render free: live Memos SPA twin and API | https://dataanalystram.github.io/sandtwin/ · https://sandtwin-memos-twin.onrender.com/ · https://sandtwin-api.onrender.com/api/health — e2e + Lighthouse run against the live URL in CI | DONE (uptime to 9 Apr 2027 still to plan) |
 | R15 | Testing: "available free of charge and without any restriction … until the Judging Period ends"; private site needs login creds | No login; public demo twins; Render free cold start mitigated (wake-up banner + static recorded results) | — | TODO |
 | R16 | Text description incl. "which Nebius products were used and how" | docs/SUBMISSION.md | — | TODO |
 | R17 | Required feedback questions about Nebius products | Draft notes in SUBMISSION.md | — | TODO (Ram answers on form) |
@@ -50,3 +50,4 @@ Status: DONE (proven, evidence linked) · PARTIAL · TODO · NEEDS RAM · UNVERI
 
 ## Re-check log
 - Phase 0 (30 Dec 14:50 GMT): matrix created from fetched rules.
+- 30 Dec 19:40 GMT: R14 hosted URLs live and tested ($0, no card). R4/R5/NV1 still PARTIAL: no live Token Factory call.

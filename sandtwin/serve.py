@@ -1,0 +1,141 @@
+"""Start a twin or a demo subject app as a SEPARATE process on a free port, and stop it by PID.
+
+Why a process and not a thread: Playwright runs in the caller; keeping servers out of that process
+means a hung browser never takes the server down with it (and vice versa), and cleanup is a kill of
+one known process group, never a pattern match.
+
+CLI:  python -m sandtwin.serve twin  --dir TWIN_DIR [--data DATA_DIR] [--port N]
+      python -m sandtwin.serve flaskr [--db PATH] [--port N]
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import signal
+import socket
+import subprocess  # nosec B404 - fixed argv, no shell
+import sys
+import tempfile
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+import httpx
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+@dataclass
+class Server:
+    proc: subprocess.Popen
+    url: str
+    log_path: Path
+
+    @property
+    def pid(self) -> int:
+        return self.proc.pid
+
+    def stop(self, grace: float = 5.0) -> None:
+        if self.proc.poll() is not None:
+            return
+        try:
+            os.killpg(self.proc.pid, signal.SIGTERM)  # own session → only this server's group
+        except ProcessLookupError:
+            return
+        try:
+            self.proc.wait(timeout=grace)
+        except subprocess.TimeoutExpired:
+            os.killpg(self.proc.pid, signal.SIGKILL)
+            self.proc.wait(timeout=grace)
+
+    def __enter__(self) -> Server:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.stop()
+
+
+def wait_ready(url: str, timeout: float = 20.0, proc: subprocess.Popen | None = None) -> None:
+    end = time.monotonic() + timeout
+    last = ""
+    while time.monotonic() < end:
+        if proc is not None and proc.poll() is not None:
+            raise RuntimeError(f"server exited early with code {proc.returncode}")
+        try:
+            r = httpx.get(url, timeout=1.0, trust_env=False)  # local only: never via a proxy
+            if r.status_code < 500:
+                return
+            last = f"HTTP {r.status_code}"
+        except httpx.HTTPError as e:
+            last = type(e).__name__
+        time.sleep(0.15)
+    raise TimeoutError(f"{url} not ready after {timeout}s ({last})")
+
+
+def _spawn(argv: list[str], url: str, ready_path: str, log_dir: Path | None, env: dict[str, str] | None, timeout: float) -> Server:
+    log_dir = Path(log_dir or tempfile.mkdtemp(prefix="sdtw_srv_"))
+    log_dir.mkdir(parents=True, exist_ok=True)
+    log_path = log_dir / f"server-{url.rsplit(':', 1)[1]}.log"
+    fh = open(log_path, "wb")  # noqa: SIM115 - handed to the child
+    proc = subprocess.Popen(argv, stdout=fh, stderr=subprocess.STDOUT, cwd=ROOT, env={**os.environ, **(env or {})},  # nosec B603
+                            start_new_session=True)
+    fh.close()
+    srv = Server(proc, url, log_path)
+    try:
+        wait_ready(url + ready_path, timeout, proc)
+    except Exception:
+        srv.stop()
+        raise
+    return srv
+
+
+def start_twin(twin_dir: str | Path, data_dir: str | Path | None = None, port: int | None = None,
+               log_dir: Path | None = None, timeout: float = 20.0) -> Server:
+    port = port or free_port()
+    argv = [sys.executable, "-m", "sandtwin.serve", "twin", "--dir", str(Path(twin_dir).resolve()), "--port", str(port)]
+    if data_dir:
+        argv += ["--data", str(Path(data_dir).resolve())]
+    return _spawn(argv, f"http://127.0.0.1:{port}", "/__twin/health", log_dir, None, timeout)
+
+
+def start_flaskr(db: str | Path | None = None, port: int | None = None, log_dir: Path | None = None, timeout: float = 20.0) -> Server:
+    port = port or free_port()
+    db = Path(db or Path(tempfile.mkdtemp(prefix="sdtw_flaskr_")) / "flaskr.sqlite")
+    argv = [sys.executable, str(ROOT / "demo_apps" / "run_flaskr.py"), str(port), str(db)]
+    return _spawn(argv, f"http://127.0.0.1:{port}", "/auth/login", log_dir, None, timeout)
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(prog="sandtwin.serve")
+    sub = ap.add_subparsers(dest="kind", required=True)
+    t = sub.add_parser("twin")
+    t.add_argument("--dir", required=True)
+    t.add_argument("--data")
+    t.add_argument("--port", type=int, default=0)
+    f = sub.add_parser("flaskr")
+    f.add_argument("--db")
+    f.add_argument("--port", type=int, default=0)
+    a = ap.parse_args(argv)
+    port = a.port or free_port()
+    if a.kind == "twin":
+        import uvicorn
+
+        from .twin import create_twin_app
+
+        app = create_twin_app(a.dir, a.data, secret=os.environ.get("SANDTWIN_SECRET"))
+        print(f"twin on http://127.0.0.1:{port}", flush=True)
+        uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
+    else:
+        db = a.db or str(Path(tempfile.mkdtemp(prefix="sdtw_flaskr_")) / "flaskr.sqlite")
+        os.execv(sys.executable, [sys.executable, str(ROOT / "demo_apps" / "run_flaskr.py"), str(port), db])  # nosec B606
+
+
+if __name__ == "__main__":
+    main()

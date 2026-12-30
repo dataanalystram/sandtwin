@@ -37,3 +37,14 @@ def test_headers_and_nested_objects():
     o = r.obj({"user": {"email": "z@z.co", "password": "hunter22"}, "tags": ["call 0899472197 now"]})
     assert o["user"]["email"] == "[EMAIL_1]" and o["user"]["password"].startswith("[SECRET_")
     assert "0899472197" not in o["tags"][0]
+
+
+def test_unspaced_phone_numbers_are_redacted():
+    r = Redactor()
+    for raw in ("0899472197", "+353899472197", "014567890"):
+        out = r.text(f"call {raw} now")
+        assert raw not in out and "[PHONE_" in out
+        assert "PHONE" in contains_pii(f"call {raw} now")
+    # things that must survive: dates, short ids, years, a 16-digit non-Luhn order number
+    for keep in ("2026-12-30", "order 12345", "in 2027", "order 4111111111111112", "v1.2.3"):
+        assert Redactor().text(keep) == keep

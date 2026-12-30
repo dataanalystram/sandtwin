@@ -20,6 +20,9 @@ _KEYS = re.compile(
 _IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b")
 _CARD = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
 _PHONE = re.compile(r"(?<![\w])(?:\+\d{1,3}[ .-]?)?(?:\(\d{2,4}\)[ .-]?)?\d{2,4}[ .-]\d{3,4}[ .-]\d{3,4}(?![\w])")
+# Unspaced numbers such as 0899472197 (IE mobile) or +353899472197; 9-11 digits after a trunk 0,
+# or 10-14 after "+". Dates, short order numbers and Luhn card numbers are handled elsewhere.
+_PHONE_UNSPACED = re.compile(r"(?<![\w+])(?:\+\d{10,14}|0\d{8,10})(?![\w])")
 _IPV4 = re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b")
 
 SENSITIVE_HEADERS = {"authorization", "cookie", "set-cookie", "x-api-key", "proxy-authorization", "x-csrf-token"}
@@ -77,6 +80,7 @@ class Redactor:
 
         s = _CARD.sub(card, s)
         s = _PHONE.sub(lambda m: self._token("PHONE", m.group(0)) if sum(c.isdigit() for c in m.group(0)) >= 9 else m.group(0), s)
+        s = _PHONE_UNSPACED.sub(lambda m: self._token("PHONE", m.group(0)), s)
         s = _IPV4.sub(lambda m: self._token("IP", m.group(0)), s)
         return s
 
@@ -115,6 +119,8 @@ def contains_pii(s: str) -> list[str]:
         found.append("TOKEN")
     if _KEYS.search(s):
         found.append("KEY")
+    if _PHONE_UNSPACED.search(s) or any(sum(c.isdigit() for c in m.group(0)) >= 9 for m in _PHONE.finditer(s)):
+        found.append("PHONE")
     for m in _CARD.finditer(s):
         d = re.sub(r"\D", "", m.group(0))
         if 13 <= len(d) <= 19 and luhn_ok(d):
